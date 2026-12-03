@@ -131,7 +131,7 @@ Ver `BRAZE_TRACKING_PLAN.md`. Resumen:
 | **Web Push** | `public/service-worker.js` → `/MindersPay/service-worker.js`, scope `/MindersPay/`. El SW oficial de Braze abre `"/"` cuando el push no trae URL, y en GitHub Pages eso es la landing del dominio. Por eso el SW de Minders Pay envuelve el listener `notificationclick` de Braze y redirige esos casos a `/MindersPay/#/dashboard`; el clic se sigue registrando en Braze. Usa `skipWaiting`/`clients.claim` para que las nuevas versiones apliquen de inmediato. El permiso solo se pide con clic en *Perfil → Configuración → Activar notificaciones* o en la consola. |
 | **Email** | `setEmail` (junto con `setFirstName`, `setLastName` y `setPhoneNumber`) en el registro y en cada edición de Perfil. Envío y suscripción se gestionan en Braze. |
 
-**Ubicación de Content Cards** (key-value `placement` en Braze): `dashboard`, `notifications`, `benefits`. Acepta varios valores separados por coma. Sin key-value, la tarjeta va a `notifications`.
+**Ubicación de Content Cards** (key-value `placement` en Braze): `dashboard`, `notifications`, `benefits`. Acepta varios valores separados por coma. Sin key-value, la tarjeta se muestra en `dashboard` y en `notifications`.
 
 ---
 

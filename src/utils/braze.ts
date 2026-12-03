@@ -424,6 +424,10 @@ export function initBraze(): void {
       });
     });
     braze.subscribeToContentCardsEvents(handleContentCardsEvent);
+    // Al volver a la pestaña (p. ej. tras tocar un push) se piden tarjetas nuevas.
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') void requestContentCardsRefresh();
+    });
     braze.subscribeToBannersEvents(handleBannersEvent);
 
     // 3) Sesión y primera carga de Banners.
@@ -975,7 +979,9 @@ function cardPlacements(card: braze.Card): ContentCardPlacement[] {
     .filter((value): value is ContentCardPlacement =>
       (CONTENT_CARD_PLACEMENTS as readonly string[]).includes(value)
     );
-  return values.length > 0 ? values : ['notifications'];
+  // Sin key-value `placement`: la tarjeta se muestra en el dashboard (destino
+  // habitual al abrir un push o un deep link) y en Notificaciones.
+  return values.length > 0 ? values : ['dashboard', 'notifications'];
 }
 
 function isCardActive(card: braze.Card): boolean {
