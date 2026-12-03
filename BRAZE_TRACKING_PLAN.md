@@ -56,9 +56,18 @@ Ningún otro evento de Amplitude se envía a Braze: KYC, PIN, login, pagos, cré
 - Con `is_activated = true`, las transacciones siguientes no modifican `activation_transaction_type`.
 - `kyc_status` (Amplitude) no se envía a Braze.
 
-### Atributos estándar
+### Atributos estándar (perfil)
 
-`first_name`, `last_name` y `email` se envían solo con la acción explícita de *Perfil → Configuración* y la casilla de datos de demostración autorizados.
+| Atributo Braze | Origen en Minders Pay | Cuándo |
+|---|---|---|
+| `first_name` | Nombres | Registro (*Tus datos*) y edición en *Perfil* |
+| `last_name` | Apellidos | Registro y edición en *Perfil* |
+| `email` | Correo electrónico (debe tener formato válido) | Registro y edición en *Perfil* |
+| `phone` | Celular, normalizado a E.164 (`+573001234567`) | Registro (paso del celular) y edición en *Perfil* |
+
+- Se sincronizan desde `UserContext.updateUser()`, el punto único por donde pasan todos los cambios de perfil.
+- Solo se envía lo que cambió respecto del último envío para ese usuario.
+- No se envían: documento de identidad, PIN ni datos de destinatarios.
 
 ## 3. Limitación de la persistencia local
 

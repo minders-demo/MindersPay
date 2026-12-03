@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, ReactNode } from 'react';
+import { brazeSyncProfile } from '../utils/braze';
 
 interface UserProfile {
   firstName: string;
@@ -28,6 +29,16 @@ export function UserProvider({ children }: { children: ReactNode }) {
 
   const updateUser = (newData: Partial<UserProfile>) => {
     setUser((prev) => ({ ...prev, ...newData }));
+
+    // Todo cambio de perfil (registro o edición en Perfil) se refleja en el
+    // perfil de Braze: nombre, apellido, email y celular. El documento (dni)
+    // nunca se envía. Amplitude no recibe estos datos.
+    brazeSyncProfile({
+      firstName: newData.firstName,
+      lastName: newData.lastName,
+      email: newData.email,
+      phone: newData.phone,
+    });
   };
 
   const getInitials = () => {

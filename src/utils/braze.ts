@@ -16,7 +16,7 @@
 // =============================================================================
 
 import * as braze from '@braze/web-sdk';
-import { getPersistedIdentity } from './userId';
+import { getPersistedIdentity, isValidE164Phone, normalizePhoneToE164 } from './userId';
 import {
   logIntegration,
   updateIntegrationEntry,
@@ -105,7 +105,22 @@ export interface BrazePushState {
 
 interface ProfileState extends BrazeAttributes {
   first_transaction_logged?: boolean;
+  // Último valor enviado de los atributos estándar (para no reenviar sin cambios).
+  first_name?: string;
+  last_name?: string;
+  email?: string;
+  phone?: string;
 }
+
+/** Datos de perfil de Minders Pay que se sincronizan con los atributos estándar de Braze. */
+export interface BrazeProfileFields {
+  firstName?: string;
+  lastName?: string;
+  email?: string;
+  phone?: string;
+}
+
+export const BRAZE_STANDARD_ATTRIBUTES = ['first_name', 'last_name', 'email', 'phone'] as const;
 
 export interface BrazeSnapshot {
   status: BrazeStatus;
@@ -137,6 +152,7 @@ let pendingFlushEntryIds: number[] = [];
 let pendingOnboarding:
   | { at: number; events: Array<{ name: string; props: Record<string, unknown> }> }
   | null = null;
+let pendingProfile: BrazeProfileFields | null = null;
 const impressedCardIds = new Set<string>();
 const listeners = new Set<() => void>();
 
@@ -416,6 +432,8 @@ export function initBraze(): void {
 
     emit({ status: 'initialized', statusDetail: `SDK inicializado contra ${SDK_ENDPOINT}.` });
     void refreshPushState();
+    // El SDK sincroniza el token push al abrir sesión si el permiso ya existe.
+    setTimeout(() => void refreshPushState(), 4000);
   } catch (error) {
     initialized = false;
     console.error('[MindersBraze] Error inicializando Braze', error);
@@ -486,6 +504,7 @@ export function brazeChangeUser(userId: string, reason = 'Identificación por te
 
 /** Un login (no un registro) descarta cualquier onboarding_started en espera. */
 export function brazeDiscardPendingOnboarding(): void {
+  pendingProfile = null;
   if (!pendingOnboarding) return;
   pendingOnboarding = null;
   logIntegration({
@@ -501,6 +520,7 @@ export function brazeDiscardPendingOnboarding(): void {
 /** Login exitoso: reactiva la sesión de Braze con la identidad persistida (misma de Amplitude). */
 export function brazeResumeSessionAfterLogin(): void {
   pendingOnboarding = null;
+  pendingProfile = null;
   writeStorage(localStorage, LOGGED_OUT_KEY, null);
   const { userId } = getPersistedIdentity();
   if (initialized && userId) changeUserInternal(userId, 'Login con identidad persistida');
@@ -514,6 +534,7 @@ export function brazeResumeSessionAfterLogin(): void {
  */
 export function brazeLogout(): void {
   pendingOnboarding = null;
+  pendingProfile = null;
   writeStorage(localStorage, LOGGED_OUT_KEY, '1');
   cachedCards = [];
   cachedBanners = {};
@@ -667,6 +688,10 @@ function flushPendingOnboarding(userId: string): void {
   pendingOnboarding = null;
 
   const state = readProfileState(profileKey(userId));
+  const profile = pendingProfile;
+  pendingProfile = null;
+  if (profile) applyProfile(profile, 'Datos del registro (en espera hasta identificar al nuevo usuario).');
+
   if (Date.now() - pending.at > PENDING_ONBOARDING_TTL_MS || state.is_onboarded === true) {
     logIntegration({
       system: 'braze',
@@ -788,41 +813,110 @@ export function brazeSyncIdentifyProperties(properties: Record<string, unknown>)
   }
 }
 
-/** Atributos estándar (nombre, apellido, email) solo con datos de demo autorizados. */
-export function brazeSetDemoProfile(profile: {
-  firstName?: string;
-  lastName?: string;
-  email?: string;
-}): { ok: boolean; message: string } {
-  if (!initialized || isLoggedOut()) return { ok: false, message: notReadyDetail() };
-  const user = safe(() => braze.getUser(), undefined);
-  if (!user) return { ok: false, message: 'Braze no tiene un usuario activo.' };
+// ─── Atributos estándar del perfil ──────────────────────────────────────────
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-  const email = profile.email?.trim();
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return { ok: false, message: 'El email no tiene un formato válido.' };
+/**
+ * Envía a Braze los datos de perfil de Minders Pay (registro y ediciones en
+ * Perfil) como atributos estándar: first_name, last_name, email y phone.
+ * Solo se envían campos con valor y que cambiaron respecto del último envío.
+ * El documento de identidad y el PIN nunca se envían.
+ */
+export function brazeSyncProfile(
+  fields: BrazeProfileFields,
+  reason = 'Actualización de perfil en Minders Pay'
+): void {
+  try {
+    const clean: BrazeProfileFields = {};
+    (['firstName', 'lastName', 'email', 'phone'] as const).forEach((key) => {
+      const value = fields[key];
+      if (typeof value === 'string' && value.trim() !== '') clean[key] = value.trim();
+    });
+    if (Object.keys(clean).length === 0) return;
+
+    // Registro en curso con otro usuario todavía identificado: se espera al nuevo perfil.
+    if (pendingOnboarding) {
+      pendingProfile = { ...(pendingProfile ?? {}), ...clean };
+      logIntegration({
+        system: 'braze',
+        kind: 'attribute',
+        name: 'profile',
+        props: { fields: Object.keys(clean).join(', ') },
+        status: 'local',
+        detail: 'En espera: se enviará al perfil del nuevo usuario cuando registre su celular.',
+      });
+      emit();
+      return;
+    }
+
+    if (!initialized || isLoggedOut()) {
+      logIntegration({
+        system: 'braze',
+        kind: 'attribute',
+        name: 'profile',
+        props: { fields: Object.keys(clean).join(', ') },
+        status: 'not_sent',
+        detail: notReadyDetail(),
+      });
+      return;
+    }
+
+    applyProfile(clean, reason);
+  } catch (error) {
+    console.error('[MindersBraze] Error sincronizando el perfil', error);
   }
+}
 
-  const results: Array<[string, boolean]> = [];
-  if (profile.firstName?.trim()) results.push(['first_name', safe(() => user.setFirstName(profile.firstName!.trim()), false)]);
-  if (profile.lastName?.trim()) results.push(['last_name', safe(() => user.setLastName(profile.lastName!.trim()), false)]);
-  if (email) results.push(['email', safe(() => user.setEmail(email), false)]);
+function applyProfile(fields: BrazeProfileFields, reason: string): void {
+  if (!initialized || isLoggedOut()) return;
+  const user = safe(() => braze.getUser(), undefined);
+  if (!user) return;
 
-  results.forEach(([name, ok]) => {
+  const key = profileKey();
+  const state = readProfileState(key);
+  let changed = false;
+
+  const send = (
+    attribute: 'first_name' | 'last_name' | 'email' | 'phone',
+    value: string | undefined,
+    setter: (value: string) => boolean,
+    invalidDetail?: string
+  ) => {
+    if (value === undefined || state[attribute] === value) return;
+    if (invalidDetail) {
+      logIntegration({ system: 'braze', kind: 'attribute', name: attribute, status: 'not_sent', detail: invalidDetail });
+      return;
+    }
+    const ok = safe(() => setter(value), false);
     const entryId = logIntegration({
       system: 'braze',
       kind: 'attribute',
-      name,
+      name: attribute,
+      props: { value },
       status: statusLabel(ok),
-      detail: 'Atributo estándar con dato de demostración autorizado.',
+      detail: `Atributo estándar · ${reason}`,
     });
-    if (ok) scheduleFlush(entryId);
-  });
+    if (ok) {
+      state[attribute] = value;
+      changed = true;
+      scheduleFlush(entryId);
+    }
+  };
 
-  if (results.length === 0) return { ok: false, message: 'No hay datos para sincronizar.' };
-  return results.every(([, ok]) => ok)
-    ? { ok: true, message: 'Datos de demostración enviados a Braze.' }
-    : { ok: false, message: 'El SDK rechazó uno o más atributos.' };
+  send('first_name', fields.firstName, (v) => user.setFirstName(v));
+  send('last_name', fields.lastName, (v) => user.setLastName(v));
+  if (fields.email !== undefined) {
+    send('email', fields.email, (v) => user.setEmail(v), EMAIL_PATTERN.test(fields.email) ? undefined : 'Email con formato inválido: no se envía.');
+  }
+  if (fields.phone !== undefined) {
+    const e164 = normalizePhoneToE164(fields.phone);
+    send('phone', e164, (v) => user.setPhoneNumber(v), isValidE164Phone(e164) ? undefined : 'Celular sin indicativo internacional válido: no se envía.');
+  }
+
+  if (changed) {
+    writeProfileState(key, state);
+    emit();
+  }
 }
 
 // ─── Content Cards ───────────────────────────────────────────────────────────
@@ -992,7 +1086,8 @@ export async function refreshPushState(): Promise<BrazePushState> {
   if (base.serviceWorker !== 'unsupported') {
     try {
       const registration = await navigator.serviceWorker.getRegistration(BRAZE_SERVICE_WORKER_SCOPE);
-      serviceWorker = registration ? 'registered' : 'not_registered';
+      const subscription = registration ? await registration.pushManager.getSubscription() : null;
+      serviceWorker = registration && subscription ? 'registered' : 'not_registered';
     } catch {
       serviceWorker = 'unknown';
     }
@@ -1032,6 +1127,34 @@ export function enableWebPush(): Promise<{ ok: boolean; message: string }> {
         ok: false,
         message: 'Las notificaciones están bloqueadas para este sitio. Habilítalas desde la configuración del navegador.',
       });
+      return;
+    }
+
+    // Permiso ya concedido en este origen (p. ej. por otra demo de minders-demo.github.io):
+    // registrar la suscripción para este usuario sin volver a mostrar el aviso.
+    if (safe(() => braze.isPushPermissionGranted() ?? false, false)) {
+      try {
+        braze.registerPush(
+          () => {
+            logIntegration({
+              system: 'braze',
+              kind: 'channel',
+              name: 'push_registered',
+              status: 'sdk_queued',
+              detail: 'Permiso ya concedido: suscripción push registrada por el SDK sin nuevo aviso.',
+            });
+            void flushNow();
+            void refreshPushState();
+            resolve({ ok: true, message: 'Notificaciones activadas en este navegador.' });
+          },
+          () => {
+            void refreshPushState();
+            resolve({ ok: false, message: 'No fue posible registrar la suscripción push. Intenta de nuevo.' });
+          }
+        );
+      } catch {
+        resolve({ ok: false, message: 'No fue posible registrar la suscripción push.' });
+      }
       return;
     }
 

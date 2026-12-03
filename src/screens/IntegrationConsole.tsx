@@ -10,9 +10,11 @@ import {
   BRAZE_BANNER_PLACEMENTS,
   BRAZE_EVENT_ALLOWLIST,
   BRAZE_ATTRIBUTE_KEYS,
+  BRAZE_STANDARD_ATTRIBUTES,
   CONTENT_CARD_PLACEMENTS,
   enableWebPush,
   flushNow,
+  refreshPushState,
   isBrazeRuntimeDisabled,
   requestBannersRefresh,
   requestContentCardsRefresh,
@@ -120,6 +122,7 @@ export function IntegrationConsoleScreen({ navigate }: { navigate: (s: Screen) =
 
   // Refresca el estado de Amplitude (identidad, Experiment) mientras la consola está abierta.
   useEffect(() => {
+    void refreshPushState();
     const timer = setInterval(() => setAmp(getAmplitudeDiagnostics()), 2000);
     return () => clearInterval(timer);
   }, []);
@@ -222,7 +225,7 @@ export function IntegrationConsoleScreen({ navigate }: { navigate: (s: Screen) =
           <ActionButton
             icon={<Bell className="w-4 h-4" />}
             label="Habilitar push"
-            disabled={!brazeReady || braze.push.granted}
+            disabled={!brazeReady || (braze.push.granted && braze.push.serviceWorker === 'registered')}
             onClick={async () => say((await enableWebPush()).message)}
           />
           <ActionButton icon={<Copy className="w-4 h-4" />} label="Copiar External ID" disabled={!braze.externalId} onClick={handleCopyExternalId} />
@@ -311,7 +314,7 @@ export function IntegrationConsoleScreen({ navigate }: { navigate: (s: Screen) =
           <Row label="HTML IAM / Banners" value={braze.allowUserJs ? 'Habilitados (allowUserSuppliedJavascript)' : 'Deshabilitados'} />
           <Row
             label="Web Push"
-            value={`${braze.push.supported ? 'Soportado' : 'No soportado'} · permiso: ${braze.push.permission} · SW: ${braze.push.serviceWorker}`}
+            value={`${braze.push.supported ? 'Soportado' : 'No soportado'} · permiso: ${braze.push.permission} · suscripción: ${braze.push.serviceWorker === 'registered' ? 'registrada' : braze.push.serviceWorker === 'not_registered' ? 'no registrada' : braze.push.serviceWorker}`}
           />
           <Row
             label="Content Cards"
@@ -351,6 +354,19 @@ export function IntegrationConsoleScreen({ navigate }: { navigate: (s: Screen) =
           {braze.pendingOnboarding && (
             <p className="text-xs text-amber-400 mt-2">onboarding_started en espera de identificación del nuevo usuario.</p>
           )}
+
+          <h3 className="text-sm font-semibold text-white mt-6 mb-2">Atributos estándar (último valor enviado)</h3>
+          <div className="space-y-1">
+            {BRAZE_STANDARD_ATTRIBUTES.map((key) => {
+              const value = (braze.attributes as Record<string, unknown>)[key];
+              return (
+                <div key={key} className="flex justify-between text-xs gap-3">
+                  <span className="font-mono text-brand-gray">{key}</span>
+                  <span className="font-mono text-white truncate">{value === undefined ? '—' : String(value)}</span>
+                </div>
+              );
+            })}
+          </div>
 
           <h3 className="text-sm font-semibold text-white mt-6 mb-2">Custom Attributes (último valor enviado)</h3>
           <div className="space-y-1">

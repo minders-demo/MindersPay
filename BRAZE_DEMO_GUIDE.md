@@ -41,9 +41,9 @@ Los eventos y atributos aparecen en Braze cuando llega el primer dato. Para usar
 3. Abre siempre `https://minders-demo.github.io/MindersPay/` con esas mayúsculas: el scope del service worker es `/MindersPay/`.
 4. En el mensaje push usa *On click behavior → Redirect to Web URL* con un deep link.
 
-### 1.7 Email
+### 1.7 Email y datos de perfil
 - Configura el dominio de envío o IP del workspace y la suscripción (*Subscribed / Opted-in*).
-- En la app: *Perfil → Configuración → Email para comunicaciones*, marca la casilla de datos autorizados y pulsa **Guardar**. Usa un buzón de demo propio.
+- El email, el nombre, el apellido y el celular llegan a Braze al registrarse y cada vez que se guardan cambios en *Perfil → Datos personales*. Para recibir correos de la demo, registra o edita el email con un buzón propio.
 
 ### 1.8 Canvas `DEMO 101 - First Transaction Recovery`
 - **Entrada:** acción `transfer_cancelled` con la propiedad `cancel_reason` = `continue_later`.
@@ -94,6 +94,15 @@ SDK reales de Braze y Amplitude. Las respuestas de red de Braze y Amplitude se *
 | Deep link de Braze sin sesión → login → destino | ✓ |
 | Integration Console: mismo identificador y estados diferenciados | ✓ |
 | Sin errores de página ni errores críticos de consola | ✓ |
+
+### Validación en producción (3 dic 2026, Chrome macOS, https://minders-demo.github.io/MindersPay/)
+- Bundle nuevo publicado; Braze inicializado contra `sdk.iad-06.braze.com`. `/data`, `/content_cards/sync` y `/dust/config` responden **201**: la API Key Web es válida.
+- Recorrido real con usuario ficticio (`user_0b156556ef20acde`): registro → dashboard → transferencia → *Continuar más tarde* → *Retomar* → confirmación.
+  - `onboarding_started`, `onboarding_completed`, `activation_started`, `transfer_started`, `transfer_recipient_filled`, `transfer_cancelled` (`continue_later`), `transfer_confirmed` y `first_transaction_completed`: **Enviado (respuesta OK del endpoint)**.
+  - Los 6 atributos quedaron en su valor final (`is_activated = true`, `activation_phase = activated`, …).
+  - External ID de Braze = User ID de Amplitude.
+  - Sin errores en consola.
+- Falta confirmarlo en el dashboard de Braze: *User Search* → `user_0b156556ef20acde` → *Event User Log*.
 
 ### Pendientes end-to-end (requieren el workspace real de Braze)
 El entorno de desarrollo no tiene salida de red hacia `sdk.iad-06.braze.com`, así que la API Key no se pudo validar contra el servidor. La primera validación real es el despliegue: *Integration Console → Data flush* debe responder "Flush exitoso".
