@@ -43,10 +43,9 @@ Rutas públicas (sin sesión): `#/login`, `#/register_phone`.
 
 - **Sin sesión** (sin `user_id` persistido, o tras "Cerrar sesión"), un enlace con `utm_source=braze` hacia una pantalla privada muestra **login**. Después del login se abre el destino.
 - Las URL no llevan ni aceptan datos financieros, montos, destinatarios ni identificadores de usuario.
-- La transferencia pendiente solo se recupera del `localStorage` del propio usuario en su navegador.
 
 ## Ejemplo para el Canvas *DEMO 101 - First Transaction Recovery*
 
 `https://minders-demo.github.io/MindersPay/?utm_source=braze&utm_medium=canvas&utm_campaign=demo_101_first_transaction_recovery#/transfer`
 
-Al abrirlo, *Transferir dinero* muestra **"Tienes una transferencia pendiente · Retomar"**.
+Al abrirlo, el usuario llega a *Transferir dinero* para completar su primera transferencia.

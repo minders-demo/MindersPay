@@ -61,7 +61,7 @@ Los eventos y atributos aparecen en Braze cuando llega el primer dato. Para usar
 4. **Mover dinero**: monto, elige un contacto y pulsa **Continuar más tarde**.
 5. En la consola verás `transfer_cancelled` como *Enviado*, y en Braze el usuario entra al Canvas.
 6. Llega la comunicación (push, IAM, Content Card o email).
-7. Ábrela: va a *Transferir dinero*, donde pulsas **Retomar** → **Continuar** → **Confirmar y enviar**.
+7. Ábrela: va a *Transferir dinero*, donde ingresas monto y destinatario → **Continuar** → **Confirmar y enviar**.
 8. La consola muestra `transfer_confirmed`, `first_transaction_completed` e `is_activated = true`.
 9. En Braze: *User Search* con el External ID (botón *Copiar External ID*) → *Event User Log* y conversión del Canvas.
 
@@ -84,7 +84,6 @@ SDK reales de Braze y Amplitude. Las respuestas de red de Braze y Amplitude se *
 | Continuar más tarde → `transfer_cancelled` `continue_later` con el `transfer_id` del intento | ✓ |
 | Volver a editar no cancela ni duplica `transfer_started`; conserva los datos | ✓ |
 | Volver al inicio → `exit_navigation` | ✓ |
-| Retomar restaura el borrador | ✓ |
 | `first_transaction_completed` una sola vez en Braze (2 transferencias) | ✓ |
 | `activation_started` no se repite en Braze en cada visita al dashboard | ✓ |
 | 6 atributos con valores finales correctos | ✓ |
@@ -97,7 +96,7 @@ SDK reales de Braze y Amplitude. Las respuestas de red de Braze y Amplitude se *
 
 ### Validación en producción (3 dic 2026, Chrome macOS, https://minders-demo.github.io/MindersPay/)
 - Bundle nuevo publicado; Braze inicializado contra `sdk.iad-06.braze.com`. `/data`, `/content_cards/sync` y `/dust/config` responden **201**: la API Key Web es válida.
-- Recorrido real con usuario ficticio (`user_0b156556ef20acde`): registro → dashboard → transferencia → *Continuar más tarde* → *Retomar* → confirmación.
+- Recorrido real con usuario ficticio (`user_0b156556ef20acde`): registro → dashboard → transferencia → *Continuar más tarde* → nueva transferencia → confirmación.
   - `onboarding_started`, `onboarding_completed`, `activation_started`, `transfer_started`, `transfer_recipient_filled`, `transfer_cancelled` (`continue_later`), `transfer_confirmed` y `first_transaction_completed`: **Enviado (respuesta OK del endpoint)**.
   - Los 6 atributos quedaron en su valor final (`is_activated = true`, `activation_phase = activated`, …).
   - External ID de Braze = User ID de Amplitude.
