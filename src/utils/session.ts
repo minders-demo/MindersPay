@@ -52,7 +52,7 @@ export function resumeSessionAfterLogin(): void {
   brazeResumeSessionAfterLogin();
 }
 
-function hasActiveSession(): boolean {
+export function hasActiveSession(): boolean {
   try {
     if (sessionStorage.getItem(SESSION_ACTIVE_KEY) === '1') return true;
     if (localStorage.getItem(LOGGED_OUT_KEY) === '1') return false;

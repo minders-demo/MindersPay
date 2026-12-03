@@ -4,7 +4,7 @@ import { MovementsProvider, useMovements } from './context/MovementsContext';
 import { UserProvider } from './context/UserContext';
 import { formatUSD } from './utils/format';
 import { hasActiveTransferFlow, trackTransferCancelled } from './utils/amplitude';
-import { guardDeepLink } from './utils/session';
+import { guardDeepLink, hasActiveSession } from './utils/session';
 
 const Logo = () => (
   <div className="flex items-center gap-2">
@@ -83,7 +83,9 @@ function getScreenFromHash(): Screen {
   if (hash && VALID_SCREENS.includes(hash as Screen)) {
     return hash as Screen;
   }
-  return 'login';
+  // Sin ruta (p. ej. https://…/MindersPay/ desde la landing o un enlace):
+  // con sesión activa se entra al dashboard; sin sesión, al login.
+  return hasActiveSession() ? 'dashboard' : 'login';
 }
 
 /** Write a screen name into the URL hash */
