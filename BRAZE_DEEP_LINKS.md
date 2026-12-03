@@ -32,8 +32,12 @@ Rutas públicas (sin sesión): `#/login`, `#/register_phone`.
 | Content Cards | Si la URL es de esta app, navega por hash **sin recargar**. Otra URL se delega a `braze.handleBrazeAction()`. |
 | In-App Messages | Acción de clic "Redirect to Web URL": el SDK abre la URL. Con la misma página solo cambia el hash. |
 | Banners | Enlaces dentro del HTML del Banner (`brazeBridge.logClick()` + `<a href>`). |
-| Web Push | "On click behavior → Redirect to Web URL": el service worker abre o enfoca la URL. |
+| Web Push | "On click behavior → Redirect to Web URL": el service worker abre la URL. **Sin URL** (o con `/` o la raíz del dominio), abre `…/MindersPay/?utm_source=braze&utm_medium=push#/dashboard`. Un hash solo (`#/transfer`) se resuelve dentro de la app. |
 | Email | Enlace normal a la URL. |
+
+## Entrada sin ruta
+
+`https://minders-demo.github.io/MindersPay/` (sin `#/…`), por ejemplo desde la landing de entornos: con sesión activa abre el **dashboard**; sin sesión, el **login**.
 
 ## Seguridad
 
