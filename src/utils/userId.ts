@@ -95,7 +95,17 @@ export function persistUserId(userId: string, phone: string): void {
   } catch (e) {
     console.warn('[MindersPay] No se pudo persistir user_id:', e);
   }
+
+  // Aviso interno para que la UI cargue el perfil guardado de este usuario.
+  try {
+    window.dispatchEvent(new CustomEvent(IDENTITY_CHANGED_EVENT, { detail: { userId } }));
+  } catch {
+    // Sin acción.
+  }
 }
+
+/** Evento de ventana emitido cuando cambia el user_id persistido. */
+export const IDENTITY_CHANGED_EVENT = 'minders:identity-changed';
 
 /** Recupera el user_id y phone guardados, si existen. */
 export function getPersistedIdentity(): {

@@ -24,7 +24,7 @@ Los eventos y atributos aparecen en Braze cuando llega el primer dato. Para usar
 
 ### 1.4 Content Cards
 - Crea campañas o pasos de Canvas de tipo *Content Card* (Classic, Captioned Image o Image Only).
-- En **Key-Value Pairs** agrega `placement` = `dashboard`, `notifications` o `benefits` (varios separados por coma). Sin key-value, la tarjeta va a Notificaciones.
+- En **Key-Value Pairs** agrega `placement` = `dashboard`, `notifications` o `benefits` (varios separados por coma). Sin key-value, la tarjeta se muestra en el dashboard y en Notificaciones.
 - Configura el texto del enlace (CTA), la URL, el vencimiento y si se permite descartar.
 - El grupo de control de experimentos funciona sin configuración adicional: la app registra la impresión y no muestra la tarjeta.
 

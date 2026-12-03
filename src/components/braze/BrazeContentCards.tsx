@@ -149,7 +149,7 @@ function ControlCardTracker({ card }: { card: Card }) {
 /**
  * Content Cards reales de Braze para un placement de Minders Pay.
  * El destino se define en Braze con el key-value pair `placement`
- * (dashboard | notifications | benefits). Sin key-value → notifications.
+ * (dashboard | notifications | benefits). Sin key-value → dashboard + notifications.
  */
 export function BrazeContentCards({
   placement,
