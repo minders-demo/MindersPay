@@ -38,9 +38,10 @@ export function BrazeSettings({ navigate }: { navigate: (s: Screen) => void }) {
     setProfileMessage({ ok: result.ok, text: result.message });
   };
 
+  const pushActive = push.granted && push.serviceWorker === 'registered';
   const pushLabel = !push.supported
     ? 'No soportado en este navegador'
-    : push.granted
+    : pushActive
       ? 'Activadas en este navegador'
       : push.blocked
         ? 'Bloqueadas en el navegador'
@@ -60,16 +61,16 @@ export function BrazeSettings({ navigate }: { navigate: (s: Screen) => void }) {
             </div>
             <div>
               <p className="text-sm font-semibold text-white">Activar notificaciones</p>
-              <p className={`text-[11px] ${push.granted ? 'text-emerald-500' : 'text-brand-gray'}`}>{pushLabel}</p>
+              <p className={`text-[11px] ${pushActive ? 'text-emerald-500' : 'text-brand-gray'}`}>{pushLabel}</p>
             </div>
           </div>
           <button
             type="button"
             onClick={handleEnablePush}
-            disabled={!ready || pushBusy || push.granted || !push.supported}
+            disabled={!ready || pushBusy || pushActive || !push.supported}
             className="h-9 px-4 rounded-lg text-xs font-bold text-white bg-brand-orange hover:bg-orange-600 disabled:bg-brand-bg disabled:text-brand-gray disabled:cursor-not-allowed transition-all"
           >
-            {push.granted ? 'Activadas' : pushBusy ? 'Solicitando…' : 'Activar'}
+            {pushActive ? 'Activadas' : pushBusy ? 'Solicitando…' : 'Activar'}
           </button>
         </div>
         {pushMessage && <p className="text-xs text-brand-gray -mt-2 px-1">{pushMessage}</p>}

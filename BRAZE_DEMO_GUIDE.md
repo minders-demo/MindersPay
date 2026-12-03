@@ -95,6 +95,15 @@ SDK reales de Braze y Amplitude. Las respuestas de red de Braze y Amplitude se *
 | Integration Console: mismo identificador y estados diferenciados | ✓ |
 | Sin errores de página ni errores críticos de consola | ✓ |
 
+### Validación en producción (3 dic 2026, Chrome macOS, https://minders-demo.github.io/MindersPay/)
+- Bundle nuevo publicado; Braze inicializado contra `sdk.iad-06.braze.com`. `/data`, `/content_cards/sync` y `/dust/config` responden **201**: la API Key Web es válida.
+- Recorrido real con usuario ficticio (`user_0b156556ef20acde`): registro → dashboard → transferencia → *Continuar más tarde* → *Retomar* → confirmación.
+  - `onboarding_started`, `onboarding_completed`, `activation_started`, `transfer_started`, `transfer_recipient_filled`, `transfer_cancelled` (`continue_later`), `transfer_confirmed` y `first_transaction_completed`: **Enviado (respuesta OK del endpoint)**.
+  - Los 6 atributos quedaron en su valor final (`is_activated = true`, `activation_phase = activated`, …).
+  - External ID de Braze = User ID de Amplitude.
+  - Sin errores en consola.
+- Falta confirmarlo en el dashboard de Braze: *User Search* → `user_0b156556ef20acde` → *Event User Log*.
+
 ### Pendientes end-to-end (requieren el workspace real de Braze)
 El entorno de desarrollo no tiene salida de red hacia `sdk.iad-06.braze.com`, así que la API Key no se pudo validar contra el servidor. La primera validación real es el despliegue: *Integration Console → Data flush* debe responder "Flush exitoso".
 

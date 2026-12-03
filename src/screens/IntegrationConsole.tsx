@@ -13,6 +13,7 @@ import {
   CONTENT_CARD_PLACEMENTS,
   enableWebPush,
   flushNow,
+  refreshPushState,
   isBrazeRuntimeDisabled,
   requestBannersRefresh,
   requestContentCardsRefresh,
@@ -120,6 +121,7 @@ export function IntegrationConsoleScreen({ navigate }: { navigate: (s: Screen) =
 
   // Refresca el estado de Amplitude (identidad, Experiment) mientras la consola está abierta.
   useEffect(() => {
+    void refreshPushState();
     const timer = setInterval(() => setAmp(getAmplitudeDiagnostics()), 2000);
     return () => clearInterval(timer);
   }, []);
@@ -222,7 +224,7 @@ export function IntegrationConsoleScreen({ navigate }: { navigate: (s: Screen) =
           <ActionButton
             icon={<Bell className="w-4 h-4" />}
             label="Habilitar push"
-            disabled={!brazeReady || braze.push.granted}
+            disabled={!brazeReady || (braze.push.granted && braze.push.serviceWorker === 'registered')}
             onClick={async () => say((await enableWebPush()).message)}
           />
           <ActionButton icon={<Copy className="w-4 h-4" />} label="Copiar External ID" disabled={!braze.externalId} onClick={handleCopyExternalId} />
@@ -311,7 +313,7 @@ export function IntegrationConsoleScreen({ navigate }: { navigate: (s: Screen) =
           <Row label="HTML IAM / Banners" value={braze.allowUserJs ? 'Habilitados (allowUserSuppliedJavascript)' : 'Deshabilitados'} />
           <Row
             label="Web Push"
-            value={`${braze.push.supported ? 'Soportado' : 'No soportado'} · permiso: ${braze.push.permission} · SW: ${braze.push.serviceWorker}`}
+            value={`${braze.push.supported ? 'Soportado' : 'No soportado'} · permiso: ${braze.push.permission} · suscripción: ${braze.push.serviceWorker === 'registered' ? 'registrada' : braze.push.serviceWorker === 'not_registered' ? 'no registrada' : braze.push.serviceWorker}`}
           />
           <Row
             label="Content Cards"

@@ -91,7 +91,9 @@ Tracking Layer  ── src/utils/amplitude.ts  (safeTrack · identifyUser)
 1. **Email vs. teléfono:** un usuario que entra por email en un navegador nuevo queda anónimo en Amplitude y en Braze. Si entra por teléfono, queda identificado. La misma persona puede tener historiales distintos.
 2. **Login por email después de otro usuario:** se conserva el `user_id` del último teléfono identificado en ese navegador. Es el comportamiento actual de Amplitude, y Braze lo replica para mantener la paridad.
 3. **Re-registro con un teléfono existente:** se obtiene el mismo `user_id`. En Braze, el historial anónimo previo no se fusiona con un `external_id` que ya existe. Para cada demo conviene un número nuevo (la consola los genera).
-4. **Origen compartido:** todas las apps de `minders-demo.github.io` comparten `localStorage` (por ejemplo `minders_user_id`) y las cookies del dominio. Si en el mismo navegador se usan otras demos de Minders, la identidad puede cruzarse.
+4. **Permiso push compartido:** el permiso de notificaciones es por origen (`minders-demo.github.io`). Si se concedió en otra demo (p. ej. MindersMall), el SDK registra la suscripción de Minders Pay al abrir sesión sin mostrar aviso. «Activar notificaciones» usa `registerPush()` en ese caso.
+5. **Amplitude Web Experiment:** en producción hay una variante visual que cambia el texto de un botón naranja (aparece como «Enviar platica🤑» incluso en la Integration Console). Conviene acotar el selector CSS de ese experimento en Amplitude a la pantalla donde se quiere aplicar.
+6. **Origen compartido:** todas las apps de `minders-demo.github.io` comparten `localStorage` (por ejemplo `minders_user_id`) y las cookies del dominio. Si en el mismo navegador se usan otras demos de Minders, la identidad puede cruzarse.
 
 ---
 

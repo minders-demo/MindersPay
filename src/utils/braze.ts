@@ -416,6 +416,8 @@ export function initBraze(): void {
 
     emit({ status: 'initialized', statusDetail: `SDK inicializado contra ${SDK_ENDPOINT}.` });
     void refreshPushState();
+    // El SDK sincroniza el token push al abrir sesión si el permiso ya existe.
+    setTimeout(() => void refreshPushState(), 4000);
   } catch (error) {
     initialized = false;
     console.error('[MindersBraze] Error inicializando Braze', error);
@@ -992,7 +994,8 @@ export async function refreshPushState(): Promise<BrazePushState> {
   if (base.serviceWorker !== 'unsupported') {
     try {
       const registration = await navigator.serviceWorker.getRegistration(BRAZE_SERVICE_WORKER_SCOPE);
-      serviceWorker = registration ? 'registered' : 'not_registered';
+      const subscription = registration ? await registration.pushManager.getSubscription() : null;
+      serviceWorker = registration && subscription ? 'registered' : 'not_registered';
     } catch {
       serviceWorker = 'unknown';
     }
@@ -1032,6 +1035,34 @@ export function enableWebPush(): Promise<{ ok: boolean; message: string }> {
         ok: false,
         message: 'Las notificaciones están bloqueadas para este sitio. Habilítalas desde la configuración del navegador.',
       });
+      return;
+    }
+
+    // Permiso ya concedido en este origen (p. ej. por otra demo de minders-demo.github.io):
+    // registrar la suscripción para este usuario sin volver a mostrar el aviso.
+    if (safe(() => braze.isPushPermissionGranted() ?? false, false)) {
+      try {
+        braze.registerPush(
+          () => {
+            logIntegration({
+              system: 'braze',
+              kind: 'channel',
+              name: 'push_registered',
+              status: 'sdk_queued',
+              detail: 'Permiso ya concedido: suscripción push registrada por el SDK sin nuevo aviso.',
+            });
+            void flushNow();
+            void refreshPushState();
+            resolve({ ok: true, message: 'Notificaciones activadas en este navegador.' });
+          },
+          () => {
+            void refreshPushState();
+            resolve({ ok: false, message: 'No fue posible registrar la suscripción push. Intenta de nuevo.' });
+          }
+        );
+      } catch {
+        resolve({ ok: false, message: 'No fue posible registrar la suscripción push.' });
+      }
       return;
     }
 
