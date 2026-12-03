@@ -14,6 +14,17 @@ jobs:
           node-version: 20
       - run: npm install
       - run: npm run build
+        env:
+          # Braze Web SDK (app Web del workspace de demostración).
+          # Son identificadores PÚBLICOS: quedan visibles en el bundle, igual que la
+          # API Key de Amplitude. Nunca usar aquí una REST API Key.
+          # Las Actions Variables del repo (Settings → Secrets and variables →
+          # Actions → Variables) tienen prioridad sobre estos valores por defecto.
+          VITE_BRAZE_API_KEY: ${{ vars.VITE_BRAZE_API_KEY || '0dc17891-c8b6-4ae2-8a94-9cec71b70a98' }}
+          VITE_BRAZE_SDK_ENDPOINT: ${{ vars.VITE_BRAZE_SDK_ENDPOINT || 'sdk.iad-06.braze.com' }}
+          VITE_BRAZE_ENABLED: ${{ vars.VITE_BRAZE_ENABLED || 'true' }}
+          VITE_BRAZE_ALLOW_USER_JS: ${{ vars.VITE_BRAZE_ALLOW_USER_JS || 'true' }}
+          VITE_BRAZE_LOGGING: ${{ vars.VITE_BRAZE_LOGGING || 'false' }}
       - uses: peaceiris/actions-gh-pages@v3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}

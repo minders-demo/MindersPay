@@ -49,12 +49,17 @@ export type Screen =
   | 'security'
   | 'catalog'
   | 'profile'
-  | 'pay_services';
+  | 'pay_services'
+  | 'integration_console';
 
 export interface TransferData {
   amount: string;
   recipient: string;
   successType?: 'transfer' | 'pin' | 'credit' | 'pay_services' | 'mobile_topup' | 'topup';
+  /** true cuando el usuario regresa desde la confirmación para editar la transferencia. */
+  editing?: boolean;
+  /** Cómo se diligenció el destinatario (solo navegación local, no se envía). */
+  recipientMethod?: 'contact_selected' | 'manual_input';
 }
 
 export interface Movement {

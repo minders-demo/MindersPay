@@ -12,6 +12,16 @@ import {
   normalizePhoneToE164,
   isValidE164Phone,
 } from './userId';
+import {
+  brazeChangeUser,
+  brazeLogEvent,
+  brazeLogout,
+  brazeSyncIdentifyProperties,
+} from './braze';
+import {
+  logIntegration,
+  updateIntegrationEntry,
+} from './integrationLog';
 
 // ─── Configuración ───────────────────────────────────────────────────────────
 const AMPLITUDE_API_KEY = '84ace0d2f36082f53ba6988af698a0b6';
@@ -390,6 +400,20 @@ function safeTrack(
 
   const amplitude = getAmplitude();
 
+  const payload = cleanProperties({
+    ...commonProperties(),
+    ...properties,
+  });
+
+  // Distribución independiente (Tracking Layer → Braze).
+  // Braze aplica su propia allowlist de 8 eventos y no depende de Amplitude:
+  // si Amplitude no está disponible, Braze sigue recibiendo sus eventos.
+  try {
+    brazeLogEvent(eventName, payload);
+  } catch (error) {
+    console.error(`[MindersBraze] 🔴 Error distribuyendo ${eventName}`, error);
+  }
+
   if (!amplitude || !amplitudeInitialized) {
     if (DEBUG_TRACKING) {
       console.warn(
@@ -397,26 +421,68 @@ function safeTrack(
       );
     }
 
+    logIntegration({
+      system: 'amplitude',
+      kind: 'event',
+      name: eventName,
+      props: payload,
+      status: 'not_sent',
+      detail: 'Amplitude no está inicializado (script no cargado o bloqueado).',
+    });
+
     return;
   }
-
-  const payload = cleanProperties({
-    ...commonProperties(),
-    ...properties,
-  });
 
   try {
     if (DEBUG_TRACKING) {
       console.log(`[MindersAmp] 🔵 ${eventName}`, payload);
     }
 
-    amplitude.track(eventName as ApprovedEventName, payload);
+    const result = amplitude.track(eventName as ApprovedEventName, payload);
+
+    // Solo observabilidad para la Integration Console: no altera el envío.
+    const entryId = logIntegration({
+      system: 'amplitude',
+      kind: 'event',
+      name: eventName,
+      props: payload,
+      status: 'sdk_queued',
+      detail: 'amplitude.track() invocado.',
+    });
+    observeAmplitudeResult(result, entryId);
   } catch (error) {
     console.error(`[MindersAmp] 🔴 Error enviando ${eventName}`, error);
   }
 }
 
+function observeAmplitudeResult(result: unknown, entryId: number): void {
+  const promise = (result as { promise?: Promise<unknown> } | undefined)?.promise;
+  if (!promise || typeof promise.then !== 'function') return;
+
+  promise
+    .then((response) => {
+      const code = (response as { code?: number } | undefined)?.code;
+      updateIntegrationEntry(
+        entryId,
+        code === 200
+          ? { status: 'sent', detail: 'Amplitude respondió code 200.' }
+          : { detail: `Amplitude respondió code ${code ?? 'desconocido'}.` }
+      );
+    })
+    .catch(() => {
+      updateIntegrationEntry(entryId, { detail: 'Error de red al enviar a Amplitude.' });
+    });
+}
+
 function identifyUser(properties: Record<string, unknown>): void {
+  // Braze: solo los 6 custom attributes definidos, con sus reglas de negocio.
+  // Independiente de la disponibilidad de Amplitude.
+  try {
+    brazeSyncIdentifyProperties(properties);
+  } catch (error) {
+    console.error('[MindersBraze] 🔴 Error sincronizando atributos', error);
+  }
+
   const amplitude = getAmplitude();
 
   if (!amplitude || !amplitudeInitialized) return;
@@ -564,6 +630,9 @@ export function setAmplitudeUserId(userId: string): void {
   if (amplitude && userId.length >= 5) {
     amplitude.setUserId(userId);
   }
+
+  // Mismo identificador como external_id de Braze.
+  brazeChangeUser(userId, 'setAmplitudeUserId');
 }
 
 export function resetAmplitudeUser(): void {
@@ -573,6 +642,8 @@ export function resetAmplitudeUser(): void {
 
   clearPersistedIdentity();
   clearGovernedSessionState();
+
+  brazeLogout();
 }
 
 /**
@@ -600,6 +671,10 @@ export async function identifyUserByPhone(
     await generateUserIdFromPhone(phoneE164);
 
   getAmplitude()?.setUserId(userId);
+
+  // Braze recibe EXACTAMENTE el mismo user_id como external_id.
+  // No se genera un segundo identificador y el teléfono nunca sale del navegador.
+  brazeChangeUser(userId, 'Identificación por teléfono (user_id seudonimizado)');
 
   // El teléfono permanece únicamente en almacenamiento local
   // para conservar la lógica actual de identidad de Minders Pay.
@@ -1430,3 +1505,58 @@ export function trackPocketCreated(
 ): void {}
 
 export function trackProfileViewed(): void {}
+
+// =============================================================================
+// SOPORTE PARA LA INTEGRACIÓN (sin efectos sobre el tracking)
+// =============================================================================
+
+/**
+ * Indica si existe un intento de transferencia abierto (transfer_started sin
+ * transfer_confirmed ni transfer_cancelled). Se usa para registrar el abandono
+ * explícito del flujo sin duplicar eventos.
+ */
+export function hasActiveTransferFlow(): boolean {
+  return readFlow('transfer') !== null;
+}
+
+/** Estado de Amplitude para la Integration Console. Solo lectura. */
+export function getAmplitudeDiagnostics(): {
+  scriptLoaded: boolean;
+  initialized: boolean;
+  userId: string | null;
+  deviceId: string | null;
+  sessionId: number | null;
+  experiment: {
+    initialized: boolean;
+    variants: Record<string, string | null>;
+  };
+} {
+  const amplitude = getAmplitude();
+  let variants: Record<string, string | null> = {};
+
+  try {
+    // all() no genera exposiciones: automaticExposureTracking está desactivado
+    // y solo variant()/exposure() pueden registrarlas.
+    const all = experimentClient?.all() ?? {};
+    variants = Object.fromEntries(
+      Object.entries(all).map(([key, variant]) => [
+        key,
+        typeof variant?.value === 'string' ? variant.value : null,
+      ])
+    );
+  } catch {
+    variants = {};
+  }
+
+  return {
+    scriptLoaded: Boolean(amplitude),
+    initialized: amplitudeInitialized,
+    userId: amplitude?.getUserId?.() ?? null,
+    deviceId: amplitude?.getDeviceId?.() ?? null,
+    sessionId: amplitude?.getSessionId?.() ?? null,
+    experiment: {
+      initialized: experimentClient !== null,
+      variants,
+    },
+  };
+}

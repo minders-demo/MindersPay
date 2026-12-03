@@ -14,6 +14,10 @@ import {
 
 import { QuickTransferExperiment } from '../components/QuickTransferExperiment';
 
+import { BrazeBanner } from '../components/braze/BrazeBanner';
+
+import { BrazeContentCards } from '../components/braze/BrazeContentCards';
+
 export function DashboardScreen({
   navigate,
 }: {
@@ -348,6 +352,19 @@ export function DashboardScreen({
       <QuickTransferExperiment
         navigate={navigate}
         balance={balance}
+      />
+
+      {/* =====================================================
+          BRAZE: Banner "minders_home" + Content Cards
+          (placement = dashboard). Sin contenido → no ocupan espacio.
+      ===================================================== */}
+
+      <BrazeBanner placementId="minders_home" />
+
+      <BrazeContentCards
+        placement="dashboard"
+        title="Novedades para ti"
+        compact
       />
 
       {/* =====================================================

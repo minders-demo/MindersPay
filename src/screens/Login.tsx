@@ -6,12 +6,15 @@ import {
   identifyUserByPhone,
 } from '../utils/amplitude';
 import { looksLikePhone } from '../utils/userId';
+import { consumePendingDeepLink, prepareLogin, resumeSessionAfterLogin } from '../utils/session';
 
 export function LoginScreen({ navigate }: { navigate: (s: Screen) => void }) {
   const [identifier, setIdentifier] = useState('');
 
   const handleLogin = async (e: React.FormEvent | React.MouseEvent, method: 'credentials' | 'biometric') => {
     e.preventDefault();
+
+    prepareLogin();
 
     // 🔑 Si el identifier es un teléfono, generamos el user_id determinístico.
     // Así, si el usuario ya se había registrado (en web o en mobile) con
@@ -20,8 +23,11 @@ export function LoginScreen({ navigate }: { navigate: (s: Screen) => void }) {
       await identifyUserByPhone(identifier);
     }
 
+    // Braze usa la misma identidad persistida que Amplitude (incluye login por email).
+    resumeSessionAfterLogin();
+
     trackLoginSubmitted(method);
-    navigate('dashboard');
+    navigate(consumePendingDeepLink() ?? 'dashboard');
   };
 
   return (

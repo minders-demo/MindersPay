@@ -18,8 +18,19 @@ import {
 import { isValidE164Phone, normalizePhoneToE164 } from '../utils/userId';
 
 export function RegisterPhoneScreen({ navigate }: { navigate: (s: Screen) => void }) {
-  const [countryCode, setCountryCode] = useState('');
-  const [phone, setPhone] = useState('');
+  // Prefill opcional desde la Integration Console ("Nuevo usuario de demostración").
+  // Es un número ficticio generado localmente; se consume una sola vez.
+  const [demoPrefill] = useState(() => {
+    try {
+      const raw = sessionStorage.getItem('minders_demo_prefill_phone');
+      sessionStorage.removeItem('minders_demo_prefill_phone');
+      return raw ? (JSON.parse(raw) as { countryCode: string; phone: string }) : null;
+    } catch {
+      return null;
+    }
+  });
+  const [countryCode, setCountryCode] = useState(demoPrefill?.countryCode ?? '');
+  const [phone, setPhone] = useState(demoPrefill?.phone ?? '');
   const { updateUser } = useUser();
 
   const normalizedCountryCode = countryCode.trim().startsWith('+')

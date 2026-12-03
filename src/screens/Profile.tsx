@@ -3,6 +3,7 @@ import { Screen } from '../types';
 import { Camera, CheckCircle, Shield, Key, Smartphone, LogOut, Trash2, ChevronRight, Edit3, Mail, Phone, User, X, Check } from 'lucide-react';
 import { useUser } from '../context/UserContext';
 import { trackProfileViewed } from '../utils/amplitude';
+import { BrazeSettings } from '../components/braze/BrazeSettings';
 
 export function ProfileScreen({ navigate }: { navigate: (s: Screen) => void }) {
   const { user, updateUser, getInitials, getFullName } = useUser();
@@ -227,6 +228,8 @@ export function ProfileScreen({ navigate }: { navigate: (s: Screen) => void }) {
               </div>
             </div>
           </section>
+
+          <BrazeSettings navigate={navigate} />
 
           <div className="flex flex-col sm:flex-row justify-end gap-3 pt-4">
             <button className="h-11 px-6 bg-brand-elevated border border-brand-border text-brand-gray rounded-xl font-semibold text-sm hover:text-white transition-all shadow-lg">
