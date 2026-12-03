@@ -1,8 +1,10 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Screen, TransferData } from './types';
 import { MovementsProvider, useMovements } from './context/MovementsContext';
 import { UserProvider } from './context/UserContext';
 import { formatUSD } from './utils/format';
+import { hasActiveTransferFlow, trackTransferCancelled } from './utils/amplitude';
+import { guardDeepLink } from './utils/session';
 
 const Logo = () => (
   <div className="flex items-center gap-2">
@@ -52,6 +54,7 @@ import { CatalogScreen } from './screens/Catalog';
 import { ProfileScreen } from './screens/Profile';
 import { PayServicesScreen } from './screens/PayServices';
 import { DashboardLayout } from './components/Layout';
+import { IntegrationConsoleScreen } from './screens/IntegrationConsole';
 
 // --- Hash Routing Helpers ---
 
@@ -67,12 +70,16 @@ const VALID_SCREENS: Screen[] = [
   'insurance_detail', 'insurance_wizard', 'insurance_hub', 'credit_sign',
   'credit_offer', 'pocket_detail', 'create_pocket', 'savings_hub',
   'referrals', 'benefits', 'ai_support', 'security', 'catalog', 'profile',
-  'pay_services',
+  'pay_services', 'integration_console',
 ];
+
+/** Pantallas del embudo de transferencia (salir de ellas = abandono explícito). */
+const TRANSFER_FUNNEL: Screen[] = ['transfer', 'transfer_confirm'];
 
 /** Read current screen from the URL hash, e.g. #/dashboard -> 'dashboard' */
 function getScreenFromHash(): Screen {
-  const hash = window.location.hash.replace(/^#\/?/, '');
+  // Tolera parámetros dentro del hash (#/transfer?x=y) en enlaces externos.
+  const hash = window.location.hash.replace(/^#\/?/, '').split('?')[0].trim();
   if (hash && VALID_SCREENS.includes(hash as Screen)) {
     return hash as Screen;
   }
@@ -88,14 +95,34 @@ function setHash(screen: Screen) {
 }
 
 function MainContent() {
-  const [currentScreen, setCurrentScreen] = useState<Screen>(getScreenFromHash);
+  // Los deep links de Braze respetan el flujo de autenticación (ver utils/session.ts).
+  const [currentScreen, setCurrentScreen] = useState<Screen>(() => guardDeepLink(getScreenFromHash()));
   const [transferData, setTransferData] = useState<TransferData | undefined>();
   const { addTransaction, updateBalance } = useMovements();
+  const previousScreen = useRef<Screen | null>(null);
+
+  // Abandono explícito de la transferencia mediante la navegación existente
+  // (Volver al inicio, menú lateral, navegación inferior o botón atrás).
+  // No aplica al regreso confirmación → edición (sigue dentro del embudo),
+  // ni a "Continuar más tarde"/confirmación, que ya cierran el intento.
+  useEffect(() => {
+    const previous = previousScreen.current;
+    previousScreen.current = currentScreen;
+    if (
+      previous &&
+      TRANSFER_FUNNEL.includes(previous) &&
+      !TRANSFER_FUNNEL.includes(currentScreen) &&
+      currentScreen !== 'operation_success' &&
+      hasActiveTransferFlow()
+    ) {
+      trackTransferCancelled('exit_navigation');
+    }
+  }, [currentScreen]);
 
   // Listen for browser back / forward buttons
   useEffect(() => {
     const onHashChange = () => {
-      const screen = getScreenFromHash();
+      const screen = guardDeepLink(getScreenFromHash());
       setCurrentScreen(screen);
     };
     window.addEventListener('hashchange', onHashChange);
@@ -154,7 +181,7 @@ function MainContent() {
       case 'topup_cash': return <DashboardLayout current="topup_cash" navigate={navigate}><TopupCashScreen navigate={navigate} /></DashboardLayout>;
       case 'topup_success': return <DashboardLayout current="topup_success" navigate={navigate}><TopupSuccessScreen navigate={navigate} data={transferData} /></DashboardLayout>;
       case 'notifications': return <DashboardLayout current="notifications" navigate={navigate}><NotificationsScreen navigate={navigate} /></DashboardLayout>;
-      case 'transfer': return <DashboardLayout current="transfer" navigate={navigate}><TransferScreen navigate={navigate} /></DashboardLayout>;
+      case 'transfer': return <DashboardLayout current="transfer" navigate={navigate}><TransferScreen navigate={navigate} data={transferData} /></DashboardLayout>;
       case 'transfer_confirm': return <DashboardLayout current="transfer_confirm" navigate={navigate}><TransferConfirmScreen navigate={navigate} data={transferData} /></DashboardLayout>;
       case 'operation_success': return <DashboardLayout current="operation_success" navigate={navigate}><OperationSuccessScreen navigate={navigate} data={transferData} /></DashboardLayout>;
       case 'products': return <DashboardLayout current="products" navigate={navigate}><ProductsScreen navigate={navigate} /></DashboardLayout>;
@@ -187,6 +214,7 @@ function MainContent() {
       case 'catalog': return <DashboardLayout current="catalog" navigate={navigate}><CatalogScreen navigate={navigate} /></DashboardLayout>;
       case 'profile': return <DashboardLayout current="profile" navigate={navigate}><ProfileScreen navigate={navigate} /></DashboardLayout>;
       case 'pay_services': return <DashboardLayout current="pay_services" navigate={navigate}><PayServicesScreen navigate={navigate} /></DashboardLayout>;
+      case 'integration_console': return <DashboardLayout current="integration_console" navigate={navigate}><IntegrationConsoleScreen navigate={navigate} /></DashboardLayout>;
       default: return <LoginScreen navigate={navigate} />;
     }
   };

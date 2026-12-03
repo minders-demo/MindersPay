@@ -1,5 +1,6 @@
 import React from 'react';
 import { Screen } from '../types';
+import { BrazeContentCards } from '../components/braze/BrazeContentCards';
 
 export function NotificationsScreen({ navigate }: { navigate: (s: Screen) => void }) {
   return (
@@ -12,6 +13,16 @@ export function NotificationsScreen({ navigate }: { navigate: (s: Screen) => voi
         <button className="text-brand-orange text-sm font-semibold hover:underline">Marcar todas como leídas</button>
       </div>
 
+      {/* Comunicaciones reales recibidas desde Braze (Content Cards). */}
+      <BrazeContentCards
+        placement="notifications"
+        title="Mensajes para ti"
+        subtitle="Comunicaciones personalizadas de Minders Pay."
+        className="mb-8"
+      />
+
+      {/* Notificaciones estáticas de la demo (actividad simulada de la cuenta). */}
+      <h3 className="text-sm font-semibold text-white mb-3">Actividad de la cuenta</h3>
       <div className="bg-brand-sidebar border border-brand-border rounded-[20px] overflow-hidden shadow-lg">
         {[
           {

@@ -14,6 +14,15 @@ jobs:
           node-version: 20
       - run: npm install
       - run: npm run build
+        env:
+          # Braze Web SDK. Son identificadores PÚBLICOS (quedan visibles en el bundle).
+          # Configurarlos en Settings → Secrets and variables → Actions → Variables.
+          # Nunca usar aquí una REST API Key.
+          VITE_BRAZE_API_KEY: ${{ vars.VITE_BRAZE_API_KEY }}
+          VITE_BRAZE_SDK_ENDPOINT: ${{ vars.VITE_BRAZE_SDK_ENDPOINT }}
+          VITE_BRAZE_ENABLED: ${{ vars.VITE_BRAZE_ENABLED || 'false' }}
+          VITE_BRAZE_ALLOW_USER_JS: ${{ vars.VITE_BRAZE_ALLOW_USER_JS || 'true' }}
+          VITE_BRAZE_LOGGING: ${{ vars.VITE_BRAZE_LOGGING || 'false' }}
       - uses: peaceiris/actions-gh-pages@v3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}

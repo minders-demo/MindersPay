@@ -1,6 +1,8 @@
 import React from 'react';
 import { Screen } from '../types';
 import { ArrowRight, HeartPulse, ShieldCheck, Shield, Wallet, Star, DollarSign } from 'lucide-react';
+import { BrazeBanner } from '../components/braze/BrazeBanner';
+import { BrazeContentCards } from '../components/braze/BrazeContentCards';
 
 export function BenefitsScreen({ navigate }: { navigate: (s: Screen) => void }) {
   return (
@@ -20,6 +22,15 @@ export function BenefitsScreen({ navigate }: { navigate: (s: Screen) => void }) 
           Canjear Cashback
         </button>
       </div>
+
+      {/* Braze: Banner "minders_benefits" + Content Cards (placement = benefits) */}
+      <BrazeBanner placementId="minders_benefits" />
+      <BrazeContentCards
+        placement="benefits"
+        title="Ofertas personalizadas"
+        subtitle="Beneficios activos para tu cuenta."
+        compact
+      />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Hero Card - Loyalty Status */}

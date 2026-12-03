@@ -4,6 +4,7 @@ import {
 } from 'lucide-react';
 import { Screen } from '../types';
 import { useUser } from '../context/UserContext';
+import { logoutDemoSession } from '../utils/session';
 
 export const Logo = () => (
   <div className="flex items-center gap-2">
@@ -78,7 +79,7 @@ export function DashboardLayout({ children, current, navigate }: { children: Rea
           </div>
         </nav>
         <div className="p-4 border-t border-brand-border">
-          <div className="flex items-center gap-3 p-2 bg-brand-card rounded-xl cursor-pointer hover:bg-brand-border transition-colors" onClick={() => navigate('login')}>
+          <div className="flex items-center gap-3 p-2 bg-brand-card rounded-xl cursor-pointer hover:bg-brand-border transition-colors" onClick={() => { logoutDemoSession(); navigate('login'); }}>
             <div className="w-8 h-8 rounded-full bg-brand-orange flex items-center justify-center text-xs font-bold text-white">{getInitials()}</div>
             <div className="flex-1 overflow-hidden">
               <p className="text-[13px] font-semibold text-white truncate">{getFullName()}</p>
@@ -100,7 +101,7 @@ export function DashboardLayout({ children, current, navigate }: { children: Rea
               <Bell className="w-6 h-6" />
               <span className="absolute top-1.5 right-2 w-4 h-4 bg-red-500 text-[10px] text-white flex items-center justify-center rounded-full border-2 border-brand-sidebar">3</span>
             </button>
-            <div className="w-8 h-8 rounded-full bg-brand-orange flex items-center justify-center text-xs font-bold text-white cursor-pointer border border-brand-border">
+            <div onClick={() => navigate('profile')} title="Perfil y configuración" className="w-8 h-8 rounded-full bg-brand-orange flex items-center justify-center text-xs font-bold text-white cursor-pointer border border-brand-border">
               {getInitials()}
             </div>
           </div>
