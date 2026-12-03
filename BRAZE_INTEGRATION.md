@@ -57,7 +57,9 @@ Tracking Layer  ── src/utils/amplitude.ts  (safeTrack · identifyUser)
 
 **Local:** copia `.env.example` a `.env.local` y completa los valores.
 
-**GitHub Actions:** el workflow `deploy.yml` lee estas variables desde *Settings → Secrets and variables → Actions → **Variables*** del repositorio. Si `VITE_BRAZE_ENABLED` no existe, el build sale con Braze apagado.
+**Valores del workspace de demo:** endpoint `sdk.iad-06.braze.com` · API Key Web `0dc17891-c8b6-4ae2-8a94-9cec71b70a98`.
+
+**GitHub Actions:** `deploy.yml` usa esos valores por defecto, con Braze habilitado. Si existen Actions Variables con el mismo nombre (*Settings → Secrets and variables → Actions → Variables*), tienen prioridad: así puedes cambiar de app o apagar Braze (`VITE_BRAZE_ENABLED=false`) sin tocar el código.
 
 > Las variables `VITE_*` quedan dentro del JavaScript publicado. Por eso solo se usan identificadores públicos del SDK.
 

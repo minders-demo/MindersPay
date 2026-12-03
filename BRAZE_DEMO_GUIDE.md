@@ -2,15 +2,15 @@
 
 ## 1. Configuración pendiente en Braze
 
-### 1.1 App Web y credenciales
-1. *Settings → App Settings*: crea o verifica la app **Web** del workspace de demostración (por ejemplo "Minders Pay Web").
-2. Copia su **SDK API Key** (identificador de la app Web) y el **SDK Endpoint** del cluster.
-3. En GitHub, ve a *MindersPay → Settings → Secrets and variables → Actions → Variables* y crea:
-   - `VITE_BRAZE_API_KEY` = SDK API Key
-   - `VITE_BRAZE_SDK_ENDPOINT` = `sdk.xxx.braze.com`
-   - `VITE_BRAZE_ENABLED` = `true`
-   - (opcional) `VITE_BRAZE_ALLOW_USER_JS` = `true`
-4. Vuelve a ejecutar el workflow *Deploy to GitHub Pages*.
+### 1.1 App Web y credenciales (configuradas)
+- SDK Endpoint: `sdk.iad-06.braze.com`
+- SDK API Key de la app Web: `0dc17891-c8b6-4ae2-8a94-9cec71b70a98`
+
+Ambos valores son identificadores públicos del SDK. Ya están como valores por defecto en `.github/workflows/deploy.yml` y en `.env.example`, con Braze habilitado.
+
+1. Verifica en *Settings → App Settings* que esa API Key corresponde a la app **Web** del workspace de **demostración** (no a iOS, Android ni a otro workspace).
+2. Para cambiar los valores sin tocar el código, crea en GitHub (*Settings → Secrets and variables → Actions → Variables*) `VITE_BRAZE_API_KEY`, `VITE_BRAZE_SDK_ENDPOINT` o `VITE_BRAZE_ENABLED`. Tienen prioridad sobre los valores por defecto. Para apagar Braze en producción: `VITE_BRAZE_ENABLED=false`.
+3. En la app Web, agrega `https://minders-demo.github.io` como sitio permitido si el workspace restringe dominios.
 
 ### 1.2 Custom events y atributos
 Los eventos y atributos aparecen en Braze cuando llega el primer dato. Para usarlos en segmentos antes de eso, créalos en *Data Settings → Custom Events / Custom Attributes*, con estos tipos:
@@ -96,6 +96,8 @@ SDK reales de Braze y Amplitude. Las respuestas de red de Braze y Amplitude se *
 | Sin errores de página ni errores críticos de consola | ✓ |
 
 ### Pendientes end-to-end (requieren el workspace real de Braze)
+El entorno de desarrollo no tiene salida de red hacia `sdk.iad-06.braze.com`, así que la API Key no se pudo validar contra el servidor. La primera validación real es el despliegue: *Integration Console → Data flush* debe responder "Flush exitoso".
+
 - Recepción real de eventos y atributos en el perfil (*User Search / Event User Log*).
 - IAM real (modal, slide-up, full screen, HTML) sobre las pantallas.
 - Content Cards reales con imagen, vencimiento, dismiss y grupo de control.
