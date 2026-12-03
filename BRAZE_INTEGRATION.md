@@ -37,7 +37,6 @@ Tracking Layer  ── src/utils/amplitude.ts  (safeTrack · identifyUser)
 | `src/utils/amplitude.ts` | Tracking Layer: ahora también distribuye a Braze. Agrega `hasActiveTransferFlow()` y `getAmplitudeDiagnostics()`. |
 | `src/utils/integrationLog.ts` | Bitácora técnica en memoria para la Integration Console. |
 | `src/utils/session.ts` | Cierre de sesión seguro y protección de deep links. |
-| `src/utils/transferDraft.ts` | Borrador local de "Continuar más tarde". |
 | `src/components/braze/*` | `BrazeBanner`, `BrazeContentCards`, `BrazeSettings`, hooks de estado. |
 | `src/screens/IntegrationConsole.tsx` | Minders Pay \| Integration Console. |
 | `public/service-worker.js` | Service worker oficial de Braze (Web Push). |
@@ -113,11 +112,10 @@ Ver `BRAZE_TRACKING_PLAN.md`. Resumen:
 
 ## 5. Abandono de transferencia
 
-- **Continuar más tarde** (en *Transferir dinero* y en *Confirma el envío*): `transfer_cancelled` con `cancel_reason = continue_later`, borrador local mínimo y regreso al dashboard.
+- **Continuar más tarde** (en *Transferir dinero* y en *Confirma el envío*): `transfer_cancelled` con `cancel_reason = continue_later` y regreso al dashboard. No se guarda borrador: la recuperación del abandono la hace Braze (IAM, Content Card, push o email) y, al volver, el formulario empieza vacío.
 - **Salida por la navegación existente** (Volver al inicio, menú, navegación inferior, botón atrás): `transfer_cancelled` con `cancel_reason = exit_navigation`.
 - **Volver a editar** desde la confirmación **no** cancela. Conserva el mismo `transfer_id` y los datos del formulario, y ya no registra un segundo `transfer_started` para el mismo intento.
 - No depende del cierre de la pestaña.
-- Al volver a *Transferir dinero* aparece "Tienes una transferencia pendiente" con **Retomar** o **Empezar de nuevo**. El borrador vive solo en `localStorage`, por usuario, y expira a los 7 días.
 
 ---
 

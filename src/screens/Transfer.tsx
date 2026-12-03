@@ -10,21 +10,20 @@ import {
   trackTransferCancelled,
   hasActiveTransferFlow,
 } from '../utils/amplitude';
-import {
-  clearTransferDraft,
-  loadTransferDraft,
-  saveTransferDraft,
-  type RecipientMethod,
-  type TransferDraft,
-} from '../utils/transferDraft';
 import { BrazeBanner } from '../components/braze/BrazeBanner';
 
-function draftAge(savedAt: number): string {
-  const minutes = Math.max(1, Math.round((Date.now() - savedAt) / 60000));
-  if (minutes < 60) return `hace ${minutes} min`;
-  const hours = Math.round(minutes / 60);
-  if (hours < 24) return `hace ${hours} h`;
-  return `hace ${Math.round(hours / 24)} d`;
+type RecipientMethod = 'contact_selected' | 'manual_input';
+
+// Limpieza de borradores guardados por versiones anteriores ("Tienes una
+// transferencia pendiente"). La recuperación del abandono la hace Braze.
+function clearLegacyTransferDrafts(): void {
+  try {
+    Object.keys(localStorage)
+      .filter((key) => key.startsWith('minders_transfer_draft_'))
+      .forEach((key) => localStorage.removeItem(key));
+  } catch {
+    // Sin acción.
+  }
 }
 
 export function TransferScreen({ navigate, data }: { navigate: (s: Screen, d?: TransferData) => void, data?: TransferData }) {
@@ -32,7 +31,6 @@ export function TransferScreen({ navigate, data }: { navigate: (s: Screen, d?: T
   const isEditReturn = data?.editing === true;
   const [amount, setAmount] = useState(isEditReturn ? data?.amount ?? '' : '');
   const [recipient, setRecipient] = useState(isEditReturn ? data?.recipient ?? '' : '');
-  const [draft, setDraft] = useState<TransferDraft | null>(() => (isEditReturn ? null : loadTransferDraft()));
   const recipientMethod = useRef<RecipientMethod | undefined>(isEditReturn ? data?.recipientMethod : undefined);
   const [showModal, setShowModal] = useState(false);
   const [newContactName, setNewContactName] = useState('');
@@ -54,6 +52,7 @@ export function TransferScreen({ navigate, data }: { navigate: (s: Screen, d?: T
   // abierto: no se registra un nuevo transfer_started y se conserva transfer_id.
   useEffect(() => {
     if (!hasTrackedMount.current) {
+      clearLegacyTransferDrafts();
       if (isEditReturn && hasActiveTransferFlow()) {
         hasTrackedRecipient.current = Boolean(recipient);
       } else {
@@ -79,31 +78,11 @@ export function TransferScreen({ navigate, data }: { navigate: (s: Screen, d?: T
     }
   };
 
-  // ── Retomar / reiniciar una transferencia guardada con "Continuar más tarde" ──
-  const handleResumeDraft = () => {
-    if (!draft) return;
-    setAmount(draft.amount);
-    setRecipient(draft.recipient);
-    if (!hasTrackedRecipient.current && draft.recipient) {
-      const method = draft.recipientMethod ?? 'manual_input';
-      trackTransferRecipientFilled(method);
-      recipientMethod.current = method;
-      hasTrackedRecipient.current = true;
-    }
-    clearTransferDraft();
-    setDraft(null);
-  };
-
-  const handleDiscardDraft = () => {
-    clearTransferDraft();
-    setDraft(null);
-  };
-
   // ── Abandono explícito: "Continuar más tarde" ──
-  // 1) transfer_cancelled (Amplitude + Braze) con el transfer_id del intento,
-  // 2) borrador local mínimo, 3) regreso al dashboard.
+  // Registra transfer_cancelled (Amplitude + Braze) con el transfer_id del
+  // intento y vuelve al dashboard. No guarda borrador: la recuperación del
+  // abandono la orquesta Braze (IAM, Content Card, push o email).
   const handleContinueLater = () => {
-    saveTransferDraft({ amount, recipient, recipientMethod: recipientMethod.current });
     trackTransferCancelled('continue_later');
     navigate('dashboard');
   };
@@ -155,26 +134,6 @@ export function TransferScreen({ navigate, data }: { navigate: (s: Screen, d?: T
       </header>
 
       <BrazeBanner placementId="minders_transfer" className="mb-6" />
-
-      {draft && (
-        <div className="mb-6 bg-brand-orange/10 border border-brand-orange/30 rounded-[14px] p-4 flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
-          <div>
-            <p className="text-sm font-semibold text-white">Tienes una transferencia pendiente</p>
-            <p className="text-xs text-brand-gray mt-0.5">
-              {draft.amount ? formatUSD(Number(draft.amount)) : 'Sin monto'}
-              {draft.recipient ? ` para ${draft.recipient}` : ''} · guardada {draftAge(draft.savedAt)}
-            </p>
-          </div>
-          <div className="flex gap-2 shrink-0">
-            <button type="button" onClick={handleDiscardDraft} className="h-9 px-3 rounded-lg text-xs font-semibold text-brand-gray hover:text-white border border-brand-border hover:border-brand-gray transition-all">
-              Empezar de nuevo
-            </button>
-            <button type="button" onClick={handleResumeDraft} className="h-9 px-4 rounded-lg text-xs font-bold text-white bg-brand-orange hover:bg-orange-600 transition-all">
-              Retomar
-            </button>
-          </div>
-        </div>
-      )}
 
       <div className="bg-brand-sidebar border border-brand-border rounded-[20px] p-6 md:p-8 shadow-xl">
         <form onSubmit={handleContinue} className="space-y-8">
@@ -287,18 +246,12 @@ export function TransferScreen({ navigate, data }: { navigate: (s: Screen, d?: T
 export function TransferConfirmScreen({ navigate, data }: { navigate: (s: Screen, d?: TransferData) => void, data?: TransferData }) {
 
   const handleContinueLater = () => {
-    saveTransferDraft({
-      amount: data?.amount || '',
-      recipient: data?.recipient || '',
-      recipientMethod: data?.recipientMethod,
-    });
     trackTransferCancelled('continue_later');
     navigate('dashboard');
   };
 
   // ── Activation: track transfer confirmed on CTA click ──
   const handleConfirm = () => {
-    clearTransferDraft();
     trackTransferConfirmed(
       Number(data?.amount || 0),
       data?.recipient || 'Destinatario'
