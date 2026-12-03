@@ -50,12 +50,13 @@ export function RegisterPhoneScreen({ navigate }: { navigate: (s: Screen) => voi
 
     if (!isPhoneValid) return;
 
-    updateUser({ phone: fullPhone });
-
     // Generamos un user_id estable con el celular internacional.
     // La app ya no agrega +54 9 automáticamente.
     // El usuario puede ingresar el indicativo de su país, por ejemplo +57, +54, +52.
     await identifyUserByPhone(fullPhone);
+
+    // Después de identificar: el celular se guarda en el perfil correcto de Braze.
+    updateUser({ phone: fullPhone });
 
     trackPhoneSubmitted(normalizedCountryCode || 'full_phone_input');
     navigate('register_data');

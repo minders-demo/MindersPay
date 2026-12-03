@@ -41,9 +41,9 @@ Los eventos y atributos aparecen en Braze cuando llega el primer dato. Para usar
 3. Abre siempre `https://minders-demo.github.io/MindersPay/` con esas mayúsculas: el scope del service worker es `/MindersPay/`.
 4. En el mensaje push usa *On click behavior → Redirect to Web URL* con un deep link.
 
-### 1.7 Email
+### 1.7 Email y datos de perfil
 - Configura el dominio de envío o IP del workspace y la suscripción (*Subscribed / Opted-in*).
-- En la app: *Perfil → Configuración → Email para comunicaciones*, marca la casilla de datos autorizados y pulsa **Guardar**. Usa un buzón de demo propio.
+- El email, el nombre, el apellido y el celular llegan a Braze al registrarse y cada vez que se guardan cambios en *Perfil → Datos personales*. Para recibir correos de la demo, registra o edita el email con un buzón propio.
 
 ### 1.8 Canvas `DEMO 101 - First Transaction Recovery`
 - **Entrada:** acción `transfer_cancelled` con la propiedad `cancel_reason` = `continue_later`.

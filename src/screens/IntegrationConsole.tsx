@@ -10,6 +10,7 @@ import {
   BRAZE_BANNER_PLACEMENTS,
   BRAZE_EVENT_ALLOWLIST,
   BRAZE_ATTRIBUTE_KEYS,
+  BRAZE_STANDARD_ATTRIBUTES,
   CONTENT_CARD_PLACEMENTS,
   enableWebPush,
   flushNow,
@@ -353,6 +354,19 @@ export function IntegrationConsoleScreen({ navigate }: { navigate: (s: Screen) =
           {braze.pendingOnboarding && (
             <p className="text-xs text-amber-400 mt-2">onboarding_started en espera de identificación del nuevo usuario.</p>
           )}
+
+          <h3 className="text-sm font-semibold text-white mt-6 mb-2">Atributos estándar (último valor enviado)</h3>
+          <div className="space-y-1">
+            {BRAZE_STANDARD_ATTRIBUTES.map((key) => {
+              const value = (braze.attributes as Record<string, unknown>)[key];
+              return (
+                <div key={key} className="flex justify-between text-xs gap-3">
+                  <span className="font-mono text-brand-gray">{key}</span>
+                  <span className="font-mono text-white truncate">{value === undefined ? '—' : String(value)}</span>
+                </div>
+              );
+            })}
+          </div>
 
           <h3 className="text-sm font-semibold text-white mt-6 mb-2">Custom Attributes (último valor enviado)</h3>
           <div className="space-y-1">

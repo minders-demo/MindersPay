@@ -84,7 +84,9 @@ Tracking Layer  ── src/utils/amplitude.ts  (safeTrack · identifyUser)
 - **Cambio de usuario:** `changeUser` limpia de inmediato las tarjetas y banners en pantalla y pide un refresh para el nuevo usuario.
 - **Cierre de sesión** ("Cerrar sesión" del menú lateral): flush de lo pendiente y luego `wipeData()`, como recomienda Braze para que los mensajes cacheados no queden visibles para el siguiente usuario. Mientras la sesión está cerrada no se muestran Content Cards ni Banners. Amplitude **no** cambia (hoy no resetea su `user_id` al salir).
 - **Login por email:** no genera `user_id`, igual que hoy. Ambos SDK conservan la identidad persistida del navegador. Si no hay ninguna, ambos quedan anónimos.
-- **Nunca se envían** el teléfono, el documento, el PIN, montos crudos ni destinatarios. Nombre, apellido y email solo salen con la acción explícita de *Perfil → Configuración → Email para comunicaciones*, marcando "datos de demostración autorizados".
+- **Perfil → atributos estándar de Braze** (decisión del propietario, 3 dic 2026): al registrarse y en cada cambio guardado en *Perfil → Datos personales*, Minders Pay envía `first_name`, `last_name`, `email` y `phone` (celular en E.164, con `setPhoneNumber`). Solo se envían los campos que cambiaron. Si el registro empieza mientras otro usuario sigue identificado en el navegador, los datos esperan al nuevo perfil.
+- **Nunca se envían** el documento de identidad, el PIN, montos crudos ni destinatarios. Amplitude sigue sin recibir el teléfono ni los datos personales.
+- **Efecto sobre la seudonimización:** como el `user_id` es un hash del celular y ahora el celular también está en Braze, en Braze el External ID queda asociado al teléfono real. Para la demo se usan solo celulares ficticios.
 
 ### Inconsistencias detectadas (documentadas, no corregidas)
 
@@ -127,7 +129,7 @@ Ver `BRAZE_TRACKING_PLAN.md`. Resumen:
 | **Content Cards** | `subscribeToContentCardsEvents()` (SDK ≥ 7). UI propia con imagen, título, descripción, CTA, URL, no leída, vencimiento y dismiss. Impresión cuando la tarjeta es visible (≥ 50 %, `IntersectionObserver`), una vez por carga. Clic con `logContentCardClick`, dismiss con `logCardDismissal`. Las tarjetas de control no se muestran, solo registran impresión. |
 | **Banners** | `subscribeToBannersEvents()` + `requestBannersRefresh()` + `insertBanner()`. Placements `minders_home`, `minders_transfer` y `minders_benefits`. Sin Banner no se renderiza contenedor (altura 0). |
 | **Web Push** | `public/service-worker.js` → `/MindersPay/service-worker.js`, scope `/MindersPay/`. El permiso solo se pide con clic en *Perfil → Configuración → Activar notificaciones* o en la consola. |
-| **Email** | `setFirstName`, `setLastName` y `setEmail` con datos de demo autorizados. Envío y suscripción se gestionan en Braze. |
+| **Email** | `setEmail` (junto con `setFirstName`, `setLastName` y `setPhoneNumber`) en el registro y en cada edición de Perfil. Envío y suscripción se gestionan en Braze. |
 
 **Ubicación de Content Cards** (key-value `placement` en Braze): `dashboard`, `notifications`, `benefits`. Acepta varios valores separados por coma. Sin key-value, la tarjeta va a `notifications`.
 
