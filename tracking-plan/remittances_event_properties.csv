@@ -1,0 +1,1073 @@
+event_name,property_name,requirement,type,allowed_values,description
+remittance_calculator_viewed,remittance_flow_id,required,string,,"Id del intento de envío. Estable desde la calculadora hasta el resultado, incluso al editar o navegar entre pasos. Un intento nuevo (o repetir un envío) genera otro."
+remittance_calculator_viewed,product_type,required,string,international_remittance,Producto de Minders Pay.
+remittance_calculator_viewed,step_name,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso del journey en el que ocurre el evento.
+remittance_calculator_viewed,step_number,required,number,1|2|3|4|5|6|7,Orden del paso: 1 calculadora · 2 beneficiario · 3 entrega · 4 pago · 5 confirmación · 6 procesamiento · 7 resultado.
+remittance_calculator_viewed,entry_point,required,string,dashboard_quick_action|products_catalog|movements|remittance_history|operation_success|frequent_beneficiary|deep_link|public_link|resume|direct,Punto de entrada del intento.
+remittance_calculator_viewed,is_first_remittance,required,boolean,,true si el usuario no tiene remesas completadas antes de esta. Distinto de la primera transacción general (first_transaction_completed).
+remittance_calculator_viewed,is_simulated,required,boolean,true,Operación financiera simulada (siempre true en Minders Pay).
+remittance_calculator_viewed,data_source,required,string,web_app|synthetic_generator,Origen del dato: interacción real en la app de demo o generador sintético.
+remittance_calculator_viewed,experience_version,required,string,,Versión de la experiencia de envíos.
+remittance_calculator_viewed,device_type,required,string,mobile|desktop,Layout en uso (viewport < 768 px = mobile). Complementa las propiedades nativas del SDK.
+remittance_calculator_viewed,kyc_status,required,string,not_started|pending|manual_review|approved|rejected,Estado de verificación del usuario al momento del evento.
+remittance_calculator_viewed,customer_type,required,string,new_account|existing_account|anonymous,"Cuenta creada con el registro actual, cliente existente o visitante sin cuenta."
+remittance_calculator_viewed,origin_country,required,string,CL|CO|PE|AR|MX,País de origen (ISO 3166-1 alfa-2).
+remittance_calculator_viewed,destination_country,required,string,CL|CO|PE|AR|MX|VE,País de destino (ISO 3166-1 alfa-2).
+remittance_calculator_viewed,corridor,required,string,,"Corredor ORIGEN_DESTINO, p. ej. CL_CO."
+remittance_calculator_viewed,source_currency,required,string,CLP|COP|PEN|ARS|MXN,Moneda de origen (ISO 4217).
+remittance_calculator_viewed,destination_currency,required,string,CLP|COP|PEN|ARS|MXN|VES,Moneda de destino (ISO 4217).
+remittance_calculator_viewed,market,required,string,chile_outbound|colombia_outbound|peru_outbound|mexico_outbound|argentina_outbound,Mercado emisor que registra el ingreso.
+remittance_calculator_viewed,pricing_experiment_variant,optional,string,control|treatment,Variante de remittance_pricing_transparency que vio el usuario.
+remittance_calculator_viewed,pricing_variant_source,optional,string,experiment|fallback|qa_override,Origen de la variante. Excluir qa_override y fallback del análisis del experimento.
+remittance_calculator_viewed,incentive_available,optional,boolean,,Hay un incentivo visible y elegible para el intento.
+remittance_calculator_viewed,previous_step,optional,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso anterior (o destino al regresar).
+remittance_calculator_viewed,is_repeat,optional,boolean,,"true si el intento nació de ""Repetir envío""."
+remittance_quote_generated,remittance_flow_id,required,string,,"Id del intento de envío. Estable desde la calculadora hasta el resultado, incluso al editar o navegar entre pasos. Un intento nuevo (o repetir un envío) genera otro."
+remittance_quote_generated,product_type,required,string,international_remittance,Producto de Minders Pay.
+remittance_quote_generated,step_name,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso del journey en el que ocurre el evento.
+remittance_quote_generated,step_number,required,number,1|2|3|4|5|6|7,Orden del paso: 1 calculadora · 2 beneficiario · 3 entrega · 4 pago · 5 confirmación · 6 procesamiento · 7 resultado.
+remittance_quote_generated,entry_point,required,string,dashboard_quick_action|products_catalog|movements|remittance_history|operation_success|frequent_beneficiary|deep_link|public_link|resume|direct,Punto de entrada del intento.
+remittance_quote_generated,is_first_remittance,required,boolean,,true si el usuario no tiene remesas completadas antes de esta. Distinto de la primera transacción general (first_transaction_completed).
+remittance_quote_generated,is_simulated,required,boolean,true,Operación financiera simulada (siempre true en Minders Pay).
+remittance_quote_generated,data_source,required,string,web_app|synthetic_generator,Origen del dato: interacción real en la app de demo o generador sintético.
+remittance_quote_generated,experience_version,required,string,,Versión de la experiencia de envíos.
+remittance_quote_generated,device_type,required,string,mobile|desktop,Layout en uso (viewport < 768 px = mobile). Complementa las propiedades nativas del SDK.
+remittance_quote_generated,kyc_status,required,string,not_started|pending|manual_review|approved|rejected,Estado de verificación del usuario al momento del evento.
+remittance_quote_generated,customer_type,required,string,new_account|existing_account|anonymous,"Cuenta creada con el registro actual, cliente existente o visitante sin cuenta."
+remittance_quote_generated,origin_country,required,string,CL|CO|PE|AR|MX,País de origen (ISO 3166-1 alfa-2).
+remittance_quote_generated,destination_country,required,string,CL|CO|PE|AR|MX|VE,País de destino (ISO 3166-1 alfa-2).
+remittance_quote_generated,corridor,required,string,,"Corredor ORIGEN_DESTINO, p. ej. CL_CO."
+remittance_quote_generated,source_currency,required,string,CLP|COP|PEN|ARS|MXN,Moneda de origen (ISO 4217).
+remittance_quote_generated,destination_currency,required,string,CLP|COP|PEN|ARS|MXN|VES,Moneda de destino (ISO 4217).
+remittance_quote_generated,market,required,string,chile_outbound|colombia_outbound|peru_outbound|mexico_outbound|argentina_outbound,Mercado emisor que registra el ingreso.
+remittance_quote_generated,quote_id,required,string,,Id de la cotización vigente. Cada cotización o recotización válida tiene un id nuevo.
+remittance_quote_generated,pricing_version,required,string,,Versión de la tabla de precios simulada.
+remittance_quote_generated,send_amount,required,number,,Monto enviado en moneda de origen.
+remittance_quote_generated,receive_amount,required,number,,Monto que recibe el beneficiario en moneda de destino (redondeo hacia abajo).
+remittance_quote_generated,exchange_rate,required,number,,Tipo de cambio aplicado al cliente: unidades de destino por 1 unidad de origen.
+remittance_quote_generated,reference_exchange_rate,required,number,,Tipo de cambio de referencia (mid simulado) antes del margen.
+remittance_quote_generated,fx_markup_percentage,required,number,,Margen cambiario del corredor.
+remittance_quote_generated,fee_amount,required,number,,Comisión total antes de descuentos (fija + variable + método de entrega + recargo de pago).
+remittance_quote_generated,fee_percentage,required,number,,Comisión efectiva = fee_amount / send_amount × 100.
+remittance_quote_generated,discount_amount,required,number,,Descuento por incentivo.
+remittance_quote_generated,total_payable,required,number,,send_amount + fee_amount − discount_amount.
+remittance_quote_generated,send_amount_usd,required,number,,send_amount / tipo de referencia USD de la moneda de origen. Principal: NO es revenue.
+remittance_quote_generated,fee_amount_usd,required,number,,fee_amount normalizado a USD.
+remittance_quote_generated,incentive_cost_usd,required,number,,discount_amount normalizado a USD (costo del incentivo).
+remittance_quote_generated,gross_revenue_usd,required,number,,fee_amount_usd + margen FX (send_amount_usd × fx_markup_percentage/100).
+remittance_quote_generated,net_revenue_usd,required,number,,gross_revenue_usd − incentive_cost_usd − costo de procesamiento del método de pago.
+remittance_quote_generated,amount_band,required,string,0_50|51_100|101_500|501_1000|1001_5000|5000_plus|unknown,Banda de send_amount_usd (mismas bandas del tracking existente).
+remittance_quote_generated,value_stage,required,string,quoted|confirmed|realized,"Estado de los valores monetarios del evento: cotizado, confirmado por el usuario o realizado (completado)."
+remittance_quote_generated,delivery_method,required,string,bank_deposit|wallet|cash_pickup,Método de entrega.
+remittance_quote_generated,payment_method,required,string,minders_balance|card|bank_transfer,Método de pago.
+remittance_quote_generated,estimated_delivery_minutes,required,number,,Tiempo estimado de entrega del método.
+remittance_quote_generated,incentive_available,optional,boolean,,Hay un incentivo visible y elegible para el intento.
+remittance_quote_generated,incentive_applied,optional,boolean,,El incentivo está aplicado en la cotización.
+remittance_quote_generated,incentive_type,optional,string,first_remittance_fee_waiver|promo_code_fee_discount,Tipo de incentivo.
+remittance_quote_generated,incentive_id,optional,string,first_send_free|promo_minders50,Id del incentivo (configuración). Nunca el código tecleado.
+remittance_quote_generated,pricing_experiment_variant,optional,string,control|treatment,Variante de remittance_pricing_transparency que vio el usuario.
+remittance_quote_generated,pricing_variant_source,optional,string,experiment|fallback|qa_override,Origen de la variante. Excluir qa_override y fallback del análisis del experimento.
+remittance_quote_generated,is_repeat,optional,boolean,,"true si el intento nació de ""Repetir envío""."
+remittance_started,remittance_flow_id,required,string,,"Id del intento de envío. Estable desde la calculadora hasta el resultado, incluso al editar o navegar entre pasos. Un intento nuevo (o repetir un envío) genera otro."
+remittance_started,product_type,required,string,international_remittance,Producto de Minders Pay.
+remittance_started,step_name,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso del journey en el que ocurre el evento.
+remittance_started,step_number,required,number,1|2|3|4|5|6|7,Orden del paso: 1 calculadora · 2 beneficiario · 3 entrega · 4 pago · 5 confirmación · 6 procesamiento · 7 resultado.
+remittance_started,entry_point,required,string,dashboard_quick_action|products_catalog|movements|remittance_history|operation_success|frequent_beneficiary|deep_link|public_link|resume|direct,Punto de entrada del intento.
+remittance_started,is_first_remittance,required,boolean,,true si el usuario no tiene remesas completadas antes de esta. Distinto de la primera transacción general (first_transaction_completed).
+remittance_started,is_simulated,required,boolean,true,Operación financiera simulada (siempre true en Minders Pay).
+remittance_started,data_source,required,string,web_app|synthetic_generator,Origen del dato: interacción real en la app de demo o generador sintético.
+remittance_started,experience_version,required,string,,Versión de la experiencia de envíos.
+remittance_started,device_type,required,string,mobile|desktop,Layout en uso (viewport < 768 px = mobile). Complementa las propiedades nativas del SDK.
+remittance_started,kyc_status,required,string,not_started|pending|manual_review|approved|rejected,Estado de verificación del usuario al momento del evento.
+remittance_started,customer_type,required,string,new_account|existing_account|anonymous,"Cuenta creada con el registro actual, cliente existente o visitante sin cuenta."
+remittance_started,origin_country,required,string,CL|CO|PE|AR|MX,País de origen (ISO 3166-1 alfa-2).
+remittance_started,destination_country,required,string,CL|CO|PE|AR|MX|VE,País de destino (ISO 3166-1 alfa-2).
+remittance_started,corridor,required,string,,"Corredor ORIGEN_DESTINO, p. ej. CL_CO."
+remittance_started,source_currency,required,string,CLP|COP|PEN|ARS|MXN,Moneda de origen (ISO 4217).
+remittance_started,destination_currency,required,string,CLP|COP|PEN|ARS|MXN|VES,Moneda de destino (ISO 4217).
+remittance_started,market,required,string,chile_outbound|colombia_outbound|peru_outbound|mexico_outbound|argentina_outbound,Mercado emisor que registra el ingreso.
+remittance_started,quote_id,required,string,,Id de la cotización vigente. Cada cotización o recotización válida tiene un id nuevo.
+remittance_started,pricing_version,required,string,,Versión de la tabla de precios simulada.
+remittance_started,send_amount,required,number,,Monto enviado en moneda de origen.
+remittance_started,receive_amount,required,number,,Monto que recibe el beneficiario en moneda de destino (redondeo hacia abajo).
+remittance_started,exchange_rate,required,number,,Tipo de cambio aplicado al cliente: unidades de destino por 1 unidad de origen.
+remittance_started,reference_exchange_rate,required,number,,Tipo de cambio de referencia (mid simulado) antes del margen.
+remittance_started,fx_markup_percentage,required,number,,Margen cambiario del corredor.
+remittance_started,fee_amount,required,number,,Comisión total antes de descuentos (fija + variable + método de entrega + recargo de pago).
+remittance_started,fee_percentage,required,number,,Comisión efectiva = fee_amount / send_amount × 100.
+remittance_started,discount_amount,required,number,,Descuento por incentivo.
+remittance_started,total_payable,required,number,,send_amount + fee_amount − discount_amount.
+remittance_started,send_amount_usd,required,number,,send_amount / tipo de referencia USD de la moneda de origen. Principal: NO es revenue.
+remittance_started,fee_amount_usd,required,number,,fee_amount normalizado a USD.
+remittance_started,incentive_cost_usd,required,number,,discount_amount normalizado a USD (costo del incentivo).
+remittance_started,gross_revenue_usd,required,number,,fee_amount_usd + margen FX (send_amount_usd × fx_markup_percentage/100).
+remittance_started,net_revenue_usd,required,number,,gross_revenue_usd − incentive_cost_usd − costo de procesamiento del método de pago.
+remittance_started,amount_band,required,string,0_50|51_100|101_500|501_1000|1001_5000|5000_plus|unknown,Banda de send_amount_usd (mismas bandas del tracking existente).
+remittance_started,value_stage,required,string,quoted|confirmed|realized,"Estado de los valores monetarios del evento: cotizado, confirmado por el usuario o realizado (completado)."
+remittance_started,delivery_method,required,string,bank_deposit|wallet|cash_pickup,Método de entrega.
+remittance_started,payment_method,required,string,minders_balance|card|bank_transfer,Método de pago.
+remittance_started,estimated_delivery_minutes,required,number,,Tiempo estimado de entrega del método.
+remittance_started,quote_recalculation_count,required,number,,Recálculos acumulados en el intento.
+remittance_started,corridor_change_count,required,number,,Cambios de corredor acumulados en el intento.
+remittance_started,amount_change_count,required,number,,Cambios de monto acumulados en el intento.
+remittance_started,retry_count,required,number,,Reintentos acumulados en el intento.
+remittance_started,time_in_step_ms,required,number,,Tiempo desde que se entró al paso hasta el evento.
+remittance_started,is_repeat,required,boolean,,"true si el intento nació de ""Repetir envío""."
+remittance_started,incentive_available,optional,boolean,,Hay un incentivo visible y elegible para el intento.
+remittance_started,incentive_applied,optional,boolean,,El incentivo está aplicado en la cotización.
+remittance_started,incentive_type,optional,string,first_remittance_fee_waiver|promo_code_fee_discount,Tipo de incentivo.
+remittance_started,incentive_id,optional,string,first_send_free|promo_minders50,Id del incentivo (configuración). Nunca el código tecleado.
+remittance_started,pricing_experiment_variant,optional,string,control|treatment,Variante de remittance_pricing_transparency que vio el usuario.
+remittance_started,pricing_variant_source,optional,string,experiment|fallback|qa_override,Origen de la variante. Excluir qa_override y fallback del análisis del experimento.
+remittance_beneficiary_completed,remittance_flow_id,required,string,,"Id del intento de envío. Estable desde la calculadora hasta el resultado, incluso al editar o navegar entre pasos. Un intento nuevo (o repetir un envío) genera otro."
+remittance_beneficiary_completed,product_type,required,string,international_remittance,Producto de Minders Pay.
+remittance_beneficiary_completed,step_name,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso del journey en el que ocurre el evento.
+remittance_beneficiary_completed,step_number,required,number,1|2|3|4|5|6|7,Orden del paso: 1 calculadora · 2 beneficiario · 3 entrega · 4 pago · 5 confirmación · 6 procesamiento · 7 resultado.
+remittance_beneficiary_completed,entry_point,required,string,dashboard_quick_action|products_catalog|movements|remittance_history|operation_success|frequent_beneficiary|deep_link|public_link|resume|direct,Punto de entrada del intento.
+remittance_beneficiary_completed,is_first_remittance,required,boolean,,true si el usuario no tiene remesas completadas antes de esta. Distinto de la primera transacción general (first_transaction_completed).
+remittance_beneficiary_completed,is_simulated,required,boolean,true,Operación financiera simulada (siempre true en Minders Pay).
+remittance_beneficiary_completed,data_source,required,string,web_app|synthetic_generator,Origen del dato: interacción real en la app de demo o generador sintético.
+remittance_beneficiary_completed,experience_version,required,string,,Versión de la experiencia de envíos.
+remittance_beneficiary_completed,device_type,required,string,mobile|desktop,Layout en uso (viewport < 768 px = mobile). Complementa las propiedades nativas del SDK.
+remittance_beneficiary_completed,kyc_status,required,string,not_started|pending|manual_review|approved|rejected,Estado de verificación del usuario al momento del evento.
+remittance_beneficiary_completed,customer_type,required,string,new_account|existing_account|anonymous,"Cuenta creada con el registro actual, cliente existente o visitante sin cuenta."
+remittance_beneficiary_completed,origin_country,required,string,CL|CO|PE|AR|MX,País de origen (ISO 3166-1 alfa-2).
+remittance_beneficiary_completed,destination_country,required,string,CL|CO|PE|AR|MX|VE,País de destino (ISO 3166-1 alfa-2).
+remittance_beneficiary_completed,corridor,required,string,,"Corredor ORIGEN_DESTINO, p. ej. CL_CO."
+remittance_beneficiary_completed,source_currency,required,string,CLP|COP|PEN|ARS|MXN,Moneda de origen (ISO 4217).
+remittance_beneficiary_completed,destination_currency,required,string,CLP|COP|PEN|ARS|MXN|VES,Moneda de destino (ISO 4217).
+remittance_beneficiary_completed,market,required,string,chile_outbound|colombia_outbound|peru_outbound|mexico_outbound|argentina_outbound,Mercado emisor que registra el ingreso.
+remittance_beneficiary_completed,quote_id,required,string,,Id de la cotización vigente. Cada cotización o recotización válida tiene un id nuevo.
+remittance_beneficiary_completed,beneficiary_type,required,string,saved_beneficiary|new_beneficiary,Beneficiario guardado o nuevo.
+remittance_beneficiary_completed,time_in_step_ms,required,number,,Tiempo desde que se entró al paso hasta el evento.
+remittance_beneficiary_completed,delivery_method,optional,string,bank_deposit|wallet|cash_pickup,Método de entrega.
+remittance_beneficiary_completed,pricing_experiment_variant,optional,string,control|treatment,Variante de remittance_pricing_transparency que vio el usuario.
+remittance_beneficiary_completed,pricing_variant_source,optional,string,experiment|fallback|qa_override,Origen de la variante. Excluir qa_override y fallback del análisis del experimento.
+remittance_delivery_method_selected,remittance_flow_id,required,string,,"Id del intento de envío. Estable desde la calculadora hasta el resultado, incluso al editar o navegar entre pasos. Un intento nuevo (o repetir un envío) genera otro."
+remittance_delivery_method_selected,product_type,required,string,international_remittance,Producto de Minders Pay.
+remittance_delivery_method_selected,step_name,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso del journey en el que ocurre el evento.
+remittance_delivery_method_selected,step_number,required,number,1|2|3|4|5|6|7,Orden del paso: 1 calculadora · 2 beneficiario · 3 entrega · 4 pago · 5 confirmación · 6 procesamiento · 7 resultado.
+remittance_delivery_method_selected,entry_point,required,string,dashboard_quick_action|products_catalog|movements|remittance_history|operation_success|frequent_beneficiary|deep_link|public_link|resume|direct,Punto de entrada del intento.
+remittance_delivery_method_selected,is_first_remittance,required,boolean,,true si el usuario no tiene remesas completadas antes de esta. Distinto de la primera transacción general (first_transaction_completed).
+remittance_delivery_method_selected,is_simulated,required,boolean,true,Operación financiera simulada (siempre true en Minders Pay).
+remittance_delivery_method_selected,data_source,required,string,web_app|synthetic_generator,Origen del dato: interacción real en la app de demo o generador sintético.
+remittance_delivery_method_selected,experience_version,required,string,,Versión de la experiencia de envíos.
+remittance_delivery_method_selected,device_type,required,string,mobile|desktop,Layout en uso (viewport < 768 px = mobile). Complementa las propiedades nativas del SDK.
+remittance_delivery_method_selected,kyc_status,required,string,not_started|pending|manual_review|approved|rejected,Estado de verificación del usuario al momento del evento.
+remittance_delivery_method_selected,customer_type,required,string,new_account|existing_account|anonymous,"Cuenta creada con el registro actual, cliente existente o visitante sin cuenta."
+remittance_delivery_method_selected,origin_country,required,string,CL|CO|PE|AR|MX,País de origen (ISO 3166-1 alfa-2).
+remittance_delivery_method_selected,destination_country,required,string,CL|CO|PE|AR|MX|VE,País de destino (ISO 3166-1 alfa-2).
+remittance_delivery_method_selected,corridor,required,string,,"Corredor ORIGEN_DESTINO, p. ej. CL_CO."
+remittance_delivery_method_selected,source_currency,required,string,CLP|COP|PEN|ARS|MXN,Moneda de origen (ISO 4217).
+remittance_delivery_method_selected,destination_currency,required,string,CLP|COP|PEN|ARS|MXN|VES,Moneda de destino (ISO 4217).
+remittance_delivery_method_selected,market,required,string,chile_outbound|colombia_outbound|peru_outbound|mexico_outbound|argentina_outbound,Mercado emisor que registra el ingreso.
+remittance_delivery_method_selected,quote_id,required,string,,Id de la cotización vigente. Cada cotización o recotización válida tiene un id nuevo.
+remittance_delivery_method_selected,delivery_method,required,string,bank_deposit|wallet|cash_pickup,Método de entrega.
+remittance_delivery_method_selected,estimated_delivery_minutes,required,number,,Tiempo estimado de entrega del método.
+remittance_delivery_method_selected,fee_amount,required,number,,Comisión total antes de descuentos (fija + variable + método de entrega + recargo de pago).
+remittance_delivery_method_selected,time_in_step_ms,required,number,,Tiempo desde que se entró al paso hasta el evento.
+remittance_delivery_method_selected,delivery_options_count,required,number,,Métodos de entrega habilitados para el corredor.
+remittance_delivery_method_selected,pricing_experiment_variant,optional,string,control|treatment,Variante de remittance_pricing_transparency que vio el usuario.
+remittance_delivery_method_selected,pricing_variant_source,optional,string,experiment|fallback|qa_override,Origen de la variante. Excluir qa_override y fallback del análisis del experimento.
+remittance_payment_method_selected,remittance_flow_id,required,string,,"Id del intento de envío. Estable desde la calculadora hasta el resultado, incluso al editar o navegar entre pasos. Un intento nuevo (o repetir un envío) genera otro."
+remittance_payment_method_selected,product_type,required,string,international_remittance,Producto de Minders Pay.
+remittance_payment_method_selected,step_name,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso del journey en el que ocurre el evento.
+remittance_payment_method_selected,step_number,required,number,1|2|3|4|5|6|7,Orden del paso: 1 calculadora · 2 beneficiario · 3 entrega · 4 pago · 5 confirmación · 6 procesamiento · 7 resultado.
+remittance_payment_method_selected,entry_point,required,string,dashboard_quick_action|products_catalog|movements|remittance_history|operation_success|frequent_beneficiary|deep_link|public_link|resume|direct,Punto de entrada del intento.
+remittance_payment_method_selected,is_first_remittance,required,boolean,,true si el usuario no tiene remesas completadas antes de esta. Distinto de la primera transacción general (first_transaction_completed).
+remittance_payment_method_selected,is_simulated,required,boolean,true,Operación financiera simulada (siempre true en Minders Pay).
+remittance_payment_method_selected,data_source,required,string,web_app|synthetic_generator,Origen del dato: interacción real en la app de demo o generador sintético.
+remittance_payment_method_selected,experience_version,required,string,,Versión de la experiencia de envíos.
+remittance_payment_method_selected,device_type,required,string,mobile|desktop,Layout en uso (viewport < 768 px = mobile). Complementa las propiedades nativas del SDK.
+remittance_payment_method_selected,kyc_status,required,string,not_started|pending|manual_review|approved|rejected,Estado de verificación del usuario al momento del evento.
+remittance_payment_method_selected,customer_type,required,string,new_account|existing_account|anonymous,"Cuenta creada con el registro actual, cliente existente o visitante sin cuenta."
+remittance_payment_method_selected,origin_country,required,string,CL|CO|PE|AR|MX,País de origen (ISO 3166-1 alfa-2).
+remittance_payment_method_selected,destination_country,required,string,CL|CO|PE|AR|MX|VE,País de destino (ISO 3166-1 alfa-2).
+remittance_payment_method_selected,corridor,required,string,,"Corredor ORIGEN_DESTINO, p. ej. CL_CO."
+remittance_payment_method_selected,source_currency,required,string,CLP|COP|PEN|ARS|MXN,Moneda de origen (ISO 4217).
+remittance_payment_method_selected,destination_currency,required,string,CLP|COP|PEN|ARS|MXN|VES,Moneda de destino (ISO 4217).
+remittance_payment_method_selected,market,required,string,chile_outbound|colombia_outbound|peru_outbound|mexico_outbound|argentina_outbound,Mercado emisor que registra el ingreso.
+remittance_payment_method_selected,quote_id,required,string,,Id de la cotización vigente. Cada cotización o recotización válida tiene un id nuevo.
+remittance_payment_method_selected,payment_method,required,string,minders_balance|card|bank_transfer,Método de pago.
+remittance_payment_method_selected,total_payable,required,number,,send_amount + fee_amount − discount_amount.
+remittance_payment_method_selected,fee_amount,required,number,,Comisión total antes de descuentos (fija + variable + método de entrega + recargo de pago).
+remittance_payment_method_selected,time_in_step_ms,required,number,,Tiempo desde que se entró al paso hasta el evento.
+remittance_payment_method_selected,pricing_experiment_variant,optional,string,control|treatment,Variante de remittance_pricing_transparency que vio el usuario.
+remittance_payment_method_selected,pricing_variant_source,optional,string,experiment|fallback|qa_override,Origen de la variante. Excluir qa_override y fallback del análisis del experimento.
+remittance_review_viewed,remittance_flow_id,required,string,,"Id del intento de envío. Estable desde la calculadora hasta el resultado, incluso al editar o navegar entre pasos. Un intento nuevo (o repetir un envío) genera otro."
+remittance_review_viewed,product_type,required,string,international_remittance,Producto de Minders Pay.
+remittance_review_viewed,step_name,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso del journey en el que ocurre el evento.
+remittance_review_viewed,step_number,required,number,1|2|3|4|5|6|7,Orden del paso: 1 calculadora · 2 beneficiario · 3 entrega · 4 pago · 5 confirmación · 6 procesamiento · 7 resultado.
+remittance_review_viewed,entry_point,required,string,dashboard_quick_action|products_catalog|movements|remittance_history|operation_success|frequent_beneficiary|deep_link|public_link|resume|direct,Punto de entrada del intento.
+remittance_review_viewed,is_first_remittance,required,boolean,,true si el usuario no tiene remesas completadas antes de esta. Distinto de la primera transacción general (first_transaction_completed).
+remittance_review_viewed,is_simulated,required,boolean,true,Operación financiera simulada (siempre true en Minders Pay).
+remittance_review_viewed,data_source,required,string,web_app|synthetic_generator,Origen del dato: interacción real en la app de demo o generador sintético.
+remittance_review_viewed,experience_version,required,string,,Versión de la experiencia de envíos.
+remittance_review_viewed,device_type,required,string,mobile|desktop,Layout en uso (viewport < 768 px = mobile). Complementa las propiedades nativas del SDK.
+remittance_review_viewed,kyc_status,required,string,not_started|pending|manual_review|approved|rejected,Estado de verificación del usuario al momento del evento.
+remittance_review_viewed,customer_type,required,string,new_account|existing_account|anonymous,"Cuenta creada con el registro actual, cliente existente o visitante sin cuenta."
+remittance_review_viewed,origin_country,required,string,CL|CO|PE|AR|MX,País de origen (ISO 3166-1 alfa-2).
+remittance_review_viewed,destination_country,required,string,CL|CO|PE|AR|MX|VE,País de destino (ISO 3166-1 alfa-2).
+remittance_review_viewed,corridor,required,string,,"Corredor ORIGEN_DESTINO, p. ej. CL_CO."
+remittance_review_viewed,source_currency,required,string,CLP|COP|PEN|ARS|MXN,Moneda de origen (ISO 4217).
+remittance_review_viewed,destination_currency,required,string,CLP|COP|PEN|ARS|MXN|VES,Moneda de destino (ISO 4217).
+remittance_review_viewed,market,required,string,chile_outbound|colombia_outbound|peru_outbound|mexico_outbound|argentina_outbound,Mercado emisor que registra el ingreso.
+remittance_review_viewed,quote_id,required,string,,Id de la cotización vigente. Cada cotización o recotización válida tiene un id nuevo.
+remittance_review_viewed,pricing_version,required,string,,Versión de la tabla de precios simulada.
+remittance_review_viewed,send_amount,required,number,,Monto enviado en moneda de origen.
+remittance_review_viewed,receive_amount,required,number,,Monto que recibe el beneficiario en moneda de destino (redondeo hacia abajo).
+remittance_review_viewed,exchange_rate,required,number,,Tipo de cambio aplicado al cliente: unidades de destino por 1 unidad de origen.
+remittance_review_viewed,reference_exchange_rate,required,number,,Tipo de cambio de referencia (mid simulado) antes del margen.
+remittance_review_viewed,fx_markup_percentage,required,number,,Margen cambiario del corredor.
+remittance_review_viewed,fee_amount,required,number,,Comisión total antes de descuentos (fija + variable + método de entrega + recargo de pago).
+remittance_review_viewed,fee_percentage,required,number,,Comisión efectiva = fee_amount / send_amount × 100.
+remittance_review_viewed,discount_amount,required,number,,Descuento por incentivo.
+remittance_review_viewed,total_payable,required,number,,send_amount + fee_amount − discount_amount.
+remittance_review_viewed,send_amount_usd,required,number,,send_amount / tipo de referencia USD de la moneda de origen. Principal: NO es revenue.
+remittance_review_viewed,fee_amount_usd,required,number,,fee_amount normalizado a USD.
+remittance_review_viewed,incentive_cost_usd,required,number,,discount_amount normalizado a USD (costo del incentivo).
+remittance_review_viewed,gross_revenue_usd,required,number,,fee_amount_usd + margen FX (send_amount_usd × fx_markup_percentage/100).
+remittance_review_viewed,net_revenue_usd,required,number,,gross_revenue_usd − incentive_cost_usd − costo de procesamiento del método de pago.
+remittance_review_viewed,amount_band,required,string,0_50|51_100|101_500|501_1000|1001_5000|5000_plus|unknown,Banda de send_amount_usd (mismas bandas del tracking existente).
+remittance_review_viewed,value_stage,required,string,quoted|confirmed|realized,"Estado de los valores monetarios del evento: cotizado, confirmado por el usuario o realizado (completado)."
+remittance_review_viewed,delivery_method,required,string,bank_deposit|wallet|cash_pickup,Método de entrega.
+remittance_review_viewed,payment_method,required,string,minders_balance|card|bank_transfer,Método de pago.
+remittance_review_viewed,estimated_delivery_minutes,required,number,,Tiempo estimado de entrega del método.
+remittance_review_viewed,beneficiary_type,required,string,saved_beneficiary|new_beneficiary,Beneficiario guardado o nuevo.
+remittance_review_viewed,incentive_available,optional,boolean,,Hay un incentivo visible y elegible para el intento.
+remittance_review_viewed,incentive_applied,optional,boolean,,El incentivo está aplicado en la cotización.
+remittance_review_viewed,incentive_type,optional,string,first_remittance_fee_waiver|promo_code_fee_discount,Tipo de incentivo.
+remittance_review_viewed,incentive_id,optional,string,first_send_free|promo_minders50,Id del incentivo (configuración). Nunca el código tecleado.
+remittance_review_viewed,pricing_experiment_variant,optional,string,control|treatment,Variante de remittance_pricing_transparency que vio el usuario.
+remittance_review_viewed,pricing_variant_source,optional,string,experiment|fallback|qa_override,Origen de la variante. Excluir qa_override y fallback del análisis del experimento.
+remittance_confirmed,remittance_flow_id,required,string,,"Id del intento de envío. Estable desde la calculadora hasta el resultado, incluso al editar o navegar entre pasos. Un intento nuevo (o repetir un envío) genera otro."
+remittance_confirmed,product_type,required,string,international_remittance,Producto de Minders Pay.
+remittance_confirmed,step_name,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso del journey en el que ocurre el evento.
+remittance_confirmed,step_number,required,number,1|2|3|4|5|6|7,Orden del paso: 1 calculadora · 2 beneficiario · 3 entrega · 4 pago · 5 confirmación · 6 procesamiento · 7 resultado.
+remittance_confirmed,entry_point,required,string,dashboard_quick_action|products_catalog|movements|remittance_history|operation_success|frequent_beneficiary|deep_link|public_link|resume|direct,Punto de entrada del intento.
+remittance_confirmed,is_first_remittance,required,boolean,,true si el usuario no tiene remesas completadas antes de esta. Distinto de la primera transacción general (first_transaction_completed).
+remittance_confirmed,is_simulated,required,boolean,true,Operación financiera simulada (siempre true en Minders Pay).
+remittance_confirmed,data_source,required,string,web_app|synthetic_generator,Origen del dato: interacción real en la app de demo o generador sintético.
+remittance_confirmed,experience_version,required,string,,Versión de la experiencia de envíos.
+remittance_confirmed,device_type,required,string,mobile|desktop,Layout en uso (viewport < 768 px = mobile). Complementa las propiedades nativas del SDK.
+remittance_confirmed,kyc_status,required,string,not_started|pending|manual_review|approved|rejected,Estado de verificación del usuario al momento del evento.
+remittance_confirmed,customer_type,required,string,new_account|existing_account|anonymous,"Cuenta creada con el registro actual, cliente existente o visitante sin cuenta."
+remittance_confirmed,origin_country,required,string,CL|CO|PE|AR|MX,País de origen (ISO 3166-1 alfa-2).
+remittance_confirmed,destination_country,required,string,CL|CO|PE|AR|MX|VE,País de destino (ISO 3166-1 alfa-2).
+remittance_confirmed,corridor,required,string,,"Corredor ORIGEN_DESTINO, p. ej. CL_CO."
+remittance_confirmed,source_currency,required,string,CLP|COP|PEN|ARS|MXN,Moneda de origen (ISO 4217).
+remittance_confirmed,destination_currency,required,string,CLP|COP|PEN|ARS|MXN|VES,Moneda de destino (ISO 4217).
+remittance_confirmed,market,required,string,chile_outbound|colombia_outbound|peru_outbound|mexico_outbound|argentina_outbound,Mercado emisor que registra el ingreso.
+remittance_confirmed,quote_id,required,string,,Id de la cotización vigente. Cada cotización o recotización válida tiene un id nuevo.
+remittance_confirmed,pricing_version,required,string,,Versión de la tabla de precios simulada.
+remittance_confirmed,send_amount,required,number,,Monto enviado en moneda de origen.
+remittance_confirmed,receive_amount,required,number,,Monto que recibe el beneficiario en moneda de destino (redondeo hacia abajo).
+remittance_confirmed,exchange_rate,required,number,,Tipo de cambio aplicado al cliente: unidades de destino por 1 unidad de origen.
+remittance_confirmed,reference_exchange_rate,required,number,,Tipo de cambio de referencia (mid simulado) antes del margen.
+remittance_confirmed,fx_markup_percentage,required,number,,Margen cambiario del corredor.
+remittance_confirmed,fee_amount,required,number,,Comisión total antes de descuentos (fija + variable + método de entrega + recargo de pago).
+remittance_confirmed,fee_percentage,required,number,,Comisión efectiva = fee_amount / send_amount × 100.
+remittance_confirmed,discount_amount,required,number,,Descuento por incentivo.
+remittance_confirmed,total_payable,required,number,,send_amount + fee_amount − discount_amount.
+remittance_confirmed,send_amount_usd,required,number,,send_amount / tipo de referencia USD de la moneda de origen. Principal: NO es revenue.
+remittance_confirmed,fee_amount_usd,required,number,,fee_amount normalizado a USD.
+remittance_confirmed,incentive_cost_usd,required,number,,discount_amount normalizado a USD (costo del incentivo).
+remittance_confirmed,gross_revenue_usd,required,number,,fee_amount_usd + margen FX (send_amount_usd × fx_markup_percentage/100).
+remittance_confirmed,net_revenue_usd,required,number,,gross_revenue_usd − incentive_cost_usd − costo de procesamiento del método de pago.
+remittance_confirmed,amount_band,required,string,0_50|51_100|101_500|501_1000|1001_5000|5000_plus|unknown,Banda de send_amount_usd (mismas bandas del tracking existente).
+remittance_confirmed,value_stage,required,string,quoted|confirmed|realized,"Estado de los valores monetarios del evento: cotizado, confirmado por el usuario o realizado (completado)."
+remittance_confirmed,delivery_method,required,string,bank_deposit|wallet|cash_pickup,Método de entrega.
+remittance_confirmed,payment_method,required,string,minders_balance|card|bank_transfer,Método de pago.
+remittance_confirmed,estimated_delivery_minutes,required,number,,Tiempo estimado de entrega del método.
+remittance_confirmed,quote_recalculation_count,required,number,,Recálculos acumulados en el intento.
+remittance_confirmed,corridor_change_count,required,number,,Cambios de corredor acumulados en el intento.
+remittance_confirmed,amount_change_count,required,number,,Cambios de monto acumulados en el intento.
+remittance_confirmed,retry_count,required,number,,Reintentos acumulados en el intento.
+remittance_confirmed,remittance_id,required,string,,"Id de la operación, creado al confirmar. Un reintento tras un fallo crea otro remittance_id dentro del mismo remittance_flow_id."
+remittance_confirmed,beneficiary_type,required,string,saved_beneficiary|new_beneficiary,Beneficiario guardado o nuevo.
+remittance_confirmed,transaction_status,required,string,confirmed|processing|completed|pending|failed|cancelled,Estado de la operación en el evento.
+remittance_confirmed,time_to_confirm_ms,required,number,,Tiempo desde el inicio del intento (calculadora) hasta la confirmación.
+remittance_confirmed,is_repeat,required,boolean,,"true si el intento nació de ""Repetir envío""."
+remittance_confirmed,incentive_available,optional,boolean,,Hay un incentivo visible y elegible para el intento.
+remittance_confirmed,incentive_applied,optional,boolean,,El incentivo está aplicado en la cotización.
+remittance_confirmed,incentive_type,optional,string,first_remittance_fee_waiver|promo_code_fee_discount,Tipo de incentivo.
+remittance_confirmed,incentive_id,optional,string,first_send_free|promo_minders50,Id del incentivo (configuración). Nunca el código tecleado.
+remittance_confirmed,pricing_experiment_variant,optional,string,control|treatment,Variante de remittance_pricing_transparency que vio el usuario.
+remittance_confirmed,pricing_variant_source,optional,string,experiment|fallback|qa_override,Origen de la variante. Excluir qa_override y fallback del análisis del experimento.
+remittance_processing_started,remittance_flow_id,required,string,,"Id del intento de envío. Estable desde la calculadora hasta el resultado, incluso al editar o navegar entre pasos. Un intento nuevo (o repetir un envío) genera otro."
+remittance_processing_started,product_type,required,string,international_remittance,Producto de Minders Pay.
+remittance_processing_started,step_name,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso del journey en el que ocurre el evento.
+remittance_processing_started,step_number,required,number,1|2|3|4|5|6|7,Orden del paso: 1 calculadora · 2 beneficiario · 3 entrega · 4 pago · 5 confirmación · 6 procesamiento · 7 resultado.
+remittance_processing_started,entry_point,required,string,dashboard_quick_action|products_catalog|movements|remittance_history|operation_success|frequent_beneficiary|deep_link|public_link|resume|direct,Punto de entrada del intento.
+remittance_processing_started,is_first_remittance,required,boolean,,true si el usuario no tiene remesas completadas antes de esta. Distinto de la primera transacción general (first_transaction_completed).
+remittance_processing_started,is_simulated,required,boolean,true,Operación financiera simulada (siempre true en Minders Pay).
+remittance_processing_started,data_source,required,string,web_app|synthetic_generator,Origen del dato: interacción real en la app de demo o generador sintético.
+remittance_processing_started,experience_version,required,string,,Versión de la experiencia de envíos.
+remittance_processing_started,device_type,required,string,mobile|desktop,Layout en uso (viewport < 768 px = mobile). Complementa las propiedades nativas del SDK.
+remittance_processing_started,kyc_status,required,string,not_started|pending|manual_review|approved|rejected,Estado de verificación del usuario al momento del evento.
+remittance_processing_started,customer_type,required,string,new_account|existing_account|anonymous,"Cuenta creada con el registro actual, cliente existente o visitante sin cuenta."
+remittance_processing_started,origin_country,required,string,CL|CO|PE|AR|MX,País de origen (ISO 3166-1 alfa-2).
+remittance_processing_started,destination_country,required,string,CL|CO|PE|AR|MX|VE,País de destino (ISO 3166-1 alfa-2).
+remittance_processing_started,corridor,required,string,,"Corredor ORIGEN_DESTINO, p. ej. CL_CO."
+remittance_processing_started,source_currency,required,string,CLP|COP|PEN|ARS|MXN,Moneda de origen (ISO 4217).
+remittance_processing_started,destination_currency,required,string,CLP|COP|PEN|ARS|MXN|VES,Moneda de destino (ISO 4217).
+remittance_processing_started,market,required,string,chile_outbound|colombia_outbound|peru_outbound|mexico_outbound|argentina_outbound,Mercado emisor que registra el ingreso.
+remittance_processing_started,quote_id,required,string,,Id de la cotización vigente. Cada cotización o recotización válida tiene un id nuevo.
+remittance_processing_started,remittance_id,required,string,,"Id de la operación, creado al confirmar. Un reintento tras un fallo crea otro remittance_id dentro del mismo remittance_flow_id."
+remittance_processing_started,payment_method,required,string,minders_balance|card|bank_transfer,Método de pago.
+remittance_processing_started,delivery_method,required,string,bank_deposit|wallet|cash_pickup,Método de entrega.
+remittance_processing_started,transaction_status,required,string,confirmed|processing|completed|pending|failed|cancelled,Estado de la operación en el evento.
+remittance_processing_started,pricing_experiment_variant,optional,string,control|treatment,Variante de remittance_pricing_transparency que vio el usuario.
+remittance_processing_started,pricing_variant_source,optional,string,experiment|fallback|qa_override,Origen de la variante. Excluir qa_override y fallback del análisis del experimento.
+remittance_completed,remittance_flow_id,required,string,,"Id del intento de envío. Estable desde la calculadora hasta el resultado, incluso al editar o navegar entre pasos. Un intento nuevo (o repetir un envío) genera otro."
+remittance_completed,product_type,required,string,international_remittance,Producto de Minders Pay.
+remittance_completed,step_name,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso del journey en el que ocurre el evento.
+remittance_completed,step_number,required,number,1|2|3|4|5|6|7,Orden del paso: 1 calculadora · 2 beneficiario · 3 entrega · 4 pago · 5 confirmación · 6 procesamiento · 7 resultado.
+remittance_completed,entry_point,required,string,dashboard_quick_action|products_catalog|movements|remittance_history|operation_success|frequent_beneficiary|deep_link|public_link|resume|direct,Punto de entrada del intento.
+remittance_completed,is_first_remittance,required,boolean,,true si el usuario no tiene remesas completadas antes de esta. Distinto de la primera transacción general (first_transaction_completed).
+remittance_completed,is_simulated,required,boolean,true,Operación financiera simulada (siempre true en Minders Pay).
+remittance_completed,data_source,required,string,web_app|synthetic_generator,Origen del dato: interacción real en la app de demo o generador sintético.
+remittance_completed,experience_version,required,string,,Versión de la experiencia de envíos.
+remittance_completed,device_type,required,string,mobile|desktop,Layout en uso (viewport < 768 px = mobile). Complementa las propiedades nativas del SDK.
+remittance_completed,kyc_status,required,string,not_started|pending|manual_review|approved|rejected,Estado de verificación del usuario al momento del evento.
+remittance_completed,customer_type,required,string,new_account|existing_account|anonymous,"Cuenta creada con el registro actual, cliente existente o visitante sin cuenta."
+remittance_completed,origin_country,required,string,CL|CO|PE|AR|MX,País de origen (ISO 3166-1 alfa-2).
+remittance_completed,destination_country,required,string,CL|CO|PE|AR|MX|VE,País de destino (ISO 3166-1 alfa-2).
+remittance_completed,corridor,required,string,,"Corredor ORIGEN_DESTINO, p. ej. CL_CO."
+remittance_completed,source_currency,required,string,CLP|COP|PEN|ARS|MXN,Moneda de origen (ISO 4217).
+remittance_completed,destination_currency,required,string,CLP|COP|PEN|ARS|MXN|VES,Moneda de destino (ISO 4217).
+remittance_completed,market,required,string,chile_outbound|colombia_outbound|peru_outbound|mexico_outbound|argentina_outbound,Mercado emisor que registra el ingreso.
+remittance_completed,quote_id,required,string,,Id de la cotización vigente. Cada cotización o recotización válida tiene un id nuevo.
+remittance_completed,pricing_version,required,string,,Versión de la tabla de precios simulada.
+remittance_completed,send_amount,required,number,,Monto enviado en moneda de origen.
+remittance_completed,receive_amount,required,number,,Monto que recibe el beneficiario en moneda de destino (redondeo hacia abajo).
+remittance_completed,exchange_rate,required,number,,Tipo de cambio aplicado al cliente: unidades de destino por 1 unidad de origen.
+remittance_completed,reference_exchange_rate,required,number,,Tipo de cambio de referencia (mid simulado) antes del margen.
+remittance_completed,fx_markup_percentage,required,number,,Margen cambiario del corredor.
+remittance_completed,fee_amount,required,number,,Comisión total antes de descuentos (fija + variable + método de entrega + recargo de pago).
+remittance_completed,fee_percentage,required,number,,Comisión efectiva = fee_amount / send_amount × 100.
+remittance_completed,discount_amount,required,number,,Descuento por incentivo.
+remittance_completed,total_payable,required,number,,send_amount + fee_amount − discount_amount.
+remittance_completed,send_amount_usd,required,number,,send_amount / tipo de referencia USD de la moneda de origen. Principal: NO es revenue.
+remittance_completed,fee_amount_usd,required,number,,fee_amount normalizado a USD.
+remittance_completed,incentive_cost_usd,required,number,,discount_amount normalizado a USD (costo del incentivo).
+remittance_completed,gross_revenue_usd,required,number,,fee_amount_usd + margen FX (send_amount_usd × fx_markup_percentage/100).
+remittance_completed,net_revenue_usd,required,number,,gross_revenue_usd − incentive_cost_usd − costo de procesamiento del método de pago.
+remittance_completed,amount_band,required,string,0_50|51_100|101_500|501_1000|1001_5000|5000_plus|unknown,Banda de send_amount_usd (mismas bandas del tracking existente).
+remittance_completed,value_stage,required,string,quoted|confirmed|realized,"Estado de los valores monetarios del evento: cotizado, confirmado por el usuario o realizado (completado)."
+remittance_completed,delivery_method,required,string,bank_deposit|wallet|cash_pickup,Método de entrega.
+remittance_completed,payment_method,required,string,minders_balance|card|bank_transfer,Método de pago.
+remittance_completed,estimated_delivery_minutes,required,number,,Tiempo estimado de entrega del método.
+remittance_completed,quote_recalculation_count,required,number,,Recálculos acumulados en el intento.
+remittance_completed,corridor_change_count,required,number,,Cambios de corredor acumulados en el intento.
+remittance_completed,amount_change_count,required,number,,Cambios de monto acumulados en el intento.
+remittance_completed,retry_count,required,number,,Reintentos acumulados en el intento.
+remittance_completed,remittance_id,required,string,,"Id de la operación, creado al confirmar. Un reintento tras un fallo crea otro remittance_id dentro del mismo remittance_flow_id."
+remittance_completed,remittance_sequence,required,number,,Número de remesa completada del usuario (1 = primera). Persistente entre sesiones (simulación local).
+remittance_completed,beneficiary_type,required,string,saved_beneficiary|new_beneficiary,Beneficiario guardado o nuevo.
+remittance_completed,transaction_status,required,string,confirmed|processing|completed|pending|failed|cancelled,Estado de la operación en el evento.
+remittance_completed,time_to_confirm_ms,required,number,,Tiempo desde el inicio del intento (calculadora) hasta la confirmación.
+remittance_completed,is_repeat,required,boolean,,"true si el intento nació de ""Repetir envío""."
+remittance_completed,incentive_available,optional,boolean,,Hay un incentivo visible y elegible para el intento.
+remittance_completed,incentive_applied,optional,boolean,,El incentivo está aplicado en la cotización.
+remittance_completed,incentive_type,optional,string,first_remittance_fee_waiver|promo_code_fee_discount,Tipo de incentivo.
+remittance_completed,incentive_id,optional,string,first_send_free|promo_minders50,Id del incentivo (configuración). Nunca el código tecleado.
+remittance_completed,pricing_experiment_variant,optional,string,control|treatment,Variante de remittance_pricing_transparency que vio el usuario.
+remittance_completed,pricing_variant_source,optional,string,experiment|fallback|qa_override,Origen de la variante. Excluir qa_override y fallback del análisis del experimento.
+remittance_pending,remittance_flow_id,required,string,,"Id del intento de envío. Estable desde la calculadora hasta el resultado, incluso al editar o navegar entre pasos. Un intento nuevo (o repetir un envío) genera otro."
+remittance_pending,product_type,required,string,international_remittance,Producto de Minders Pay.
+remittance_pending,step_name,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso del journey en el que ocurre el evento.
+remittance_pending,step_number,required,number,1|2|3|4|5|6|7,Orden del paso: 1 calculadora · 2 beneficiario · 3 entrega · 4 pago · 5 confirmación · 6 procesamiento · 7 resultado.
+remittance_pending,entry_point,required,string,dashboard_quick_action|products_catalog|movements|remittance_history|operation_success|frequent_beneficiary|deep_link|public_link|resume|direct,Punto de entrada del intento.
+remittance_pending,is_first_remittance,required,boolean,,true si el usuario no tiene remesas completadas antes de esta. Distinto de la primera transacción general (first_transaction_completed).
+remittance_pending,is_simulated,required,boolean,true,Operación financiera simulada (siempre true en Minders Pay).
+remittance_pending,data_source,required,string,web_app|synthetic_generator,Origen del dato: interacción real en la app de demo o generador sintético.
+remittance_pending,experience_version,required,string,,Versión de la experiencia de envíos.
+remittance_pending,device_type,required,string,mobile|desktop,Layout en uso (viewport < 768 px = mobile). Complementa las propiedades nativas del SDK.
+remittance_pending,kyc_status,required,string,not_started|pending|manual_review|approved|rejected,Estado de verificación del usuario al momento del evento.
+remittance_pending,customer_type,required,string,new_account|existing_account|anonymous,"Cuenta creada con el registro actual, cliente existente o visitante sin cuenta."
+remittance_pending,origin_country,required,string,CL|CO|PE|AR|MX,País de origen (ISO 3166-1 alfa-2).
+remittance_pending,destination_country,required,string,CL|CO|PE|AR|MX|VE,País de destino (ISO 3166-1 alfa-2).
+remittance_pending,corridor,required,string,,"Corredor ORIGEN_DESTINO, p. ej. CL_CO."
+remittance_pending,source_currency,required,string,CLP|COP|PEN|ARS|MXN,Moneda de origen (ISO 4217).
+remittance_pending,destination_currency,required,string,CLP|COP|PEN|ARS|MXN|VES,Moneda de destino (ISO 4217).
+remittance_pending,market,required,string,chile_outbound|colombia_outbound|peru_outbound|mexico_outbound|argentina_outbound,Mercado emisor que registra el ingreso.
+remittance_pending,quote_id,required,string,,Id de la cotización vigente. Cada cotización o recotización válida tiene un id nuevo.
+remittance_pending,pricing_version,required,string,,Versión de la tabla de precios simulada.
+remittance_pending,send_amount,required,number,,Monto enviado en moneda de origen.
+remittance_pending,receive_amount,required,number,,Monto que recibe el beneficiario en moneda de destino (redondeo hacia abajo).
+remittance_pending,exchange_rate,required,number,,Tipo de cambio aplicado al cliente: unidades de destino por 1 unidad de origen.
+remittance_pending,reference_exchange_rate,required,number,,Tipo de cambio de referencia (mid simulado) antes del margen.
+remittance_pending,fx_markup_percentage,required,number,,Margen cambiario del corredor.
+remittance_pending,fee_amount,required,number,,Comisión total antes de descuentos (fija + variable + método de entrega + recargo de pago).
+remittance_pending,fee_percentage,required,number,,Comisión efectiva = fee_amount / send_amount × 100.
+remittance_pending,discount_amount,required,number,,Descuento por incentivo.
+remittance_pending,total_payable,required,number,,send_amount + fee_amount − discount_amount.
+remittance_pending,send_amount_usd,required,number,,send_amount / tipo de referencia USD de la moneda de origen. Principal: NO es revenue.
+remittance_pending,fee_amount_usd,required,number,,fee_amount normalizado a USD.
+remittance_pending,incentive_cost_usd,required,number,,discount_amount normalizado a USD (costo del incentivo).
+remittance_pending,gross_revenue_usd,required,number,,fee_amount_usd + margen FX (send_amount_usd × fx_markup_percentage/100).
+remittance_pending,net_revenue_usd,required,number,,gross_revenue_usd − incentive_cost_usd − costo de procesamiento del método de pago.
+remittance_pending,amount_band,required,string,0_50|51_100|101_500|501_1000|1001_5000|5000_plus|unknown,Banda de send_amount_usd (mismas bandas del tracking existente).
+remittance_pending,value_stage,required,string,quoted|confirmed|realized,"Estado de los valores monetarios del evento: cotizado, confirmado por el usuario o realizado (completado)."
+remittance_pending,delivery_method,required,string,bank_deposit|wallet|cash_pickup,Método de entrega.
+remittance_pending,payment_method,required,string,minders_balance|card|bank_transfer,Método de pago.
+remittance_pending,estimated_delivery_minutes,required,number,,Tiempo estimado de entrega del método.
+remittance_pending,remittance_id,required,string,,"Id de la operación, creado al confirmar. Un reintento tras un fallo crea otro remittance_id dentro del mismo remittance_flow_id."
+remittance_pending,transaction_status,required,string,confirmed|processing|completed|pending|failed|cancelled,Estado de la operación en el evento.
+remittance_pending,pricing_experiment_variant,optional,string,control|treatment,Variante de remittance_pricing_transparency que vio el usuario.
+remittance_pending,pricing_variant_source,optional,string,experiment|fallback|qa_override,Origen de la variante. Excluir qa_override y fallback del análisis del experimento.
+remittance_failed,remittance_flow_id,required,string,,"Id del intento de envío. Estable desde la calculadora hasta el resultado, incluso al editar o navegar entre pasos. Un intento nuevo (o repetir un envío) genera otro."
+remittance_failed,product_type,required,string,international_remittance,Producto de Minders Pay.
+remittance_failed,step_name,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso del journey en el que ocurre el evento.
+remittance_failed,step_number,required,number,1|2|3|4|5|6|7,Orden del paso: 1 calculadora · 2 beneficiario · 3 entrega · 4 pago · 5 confirmación · 6 procesamiento · 7 resultado.
+remittance_failed,entry_point,required,string,dashboard_quick_action|products_catalog|movements|remittance_history|operation_success|frequent_beneficiary|deep_link|public_link|resume|direct,Punto de entrada del intento.
+remittance_failed,is_first_remittance,required,boolean,,true si el usuario no tiene remesas completadas antes de esta. Distinto de la primera transacción general (first_transaction_completed).
+remittance_failed,is_simulated,required,boolean,true,Operación financiera simulada (siempre true en Minders Pay).
+remittance_failed,data_source,required,string,web_app|synthetic_generator,Origen del dato: interacción real en la app de demo o generador sintético.
+remittance_failed,experience_version,required,string,,Versión de la experiencia de envíos.
+remittance_failed,device_type,required,string,mobile|desktop,Layout en uso (viewport < 768 px = mobile). Complementa las propiedades nativas del SDK.
+remittance_failed,kyc_status,required,string,not_started|pending|manual_review|approved|rejected,Estado de verificación del usuario al momento del evento.
+remittance_failed,customer_type,required,string,new_account|existing_account|anonymous,"Cuenta creada con el registro actual, cliente existente o visitante sin cuenta."
+remittance_failed,origin_country,required,string,CL|CO|PE|AR|MX,País de origen (ISO 3166-1 alfa-2).
+remittance_failed,destination_country,required,string,CL|CO|PE|AR|MX|VE,País de destino (ISO 3166-1 alfa-2).
+remittance_failed,corridor,required,string,,"Corredor ORIGEN_DESTINO, p. ej. CL_CO."
+remittance_failed,source_currency,required,string,CLP|COP|PEN|ARS|MXN,Moneda de origen (ISO 4217).
+remittance_failed,destination_currency,required,string,CLP|COP|PEN|ARS|MXN|VES,Moneda de destino (ISO 4217).
+remittance_failed,market,required,string,chile_outbound|colombia_outbound|peru_outbound|mexico_outbound|argentina_outbound,Mercado emisor que registra el ingreso.
+remittance_failed,quote_id,required,string,,Id de la cotización vigente. Cada cotización o recotización válida tiene un id nuevo.
+remittance_failed,remittance_id,required,string,,"Id de la operación, creado al confirmar. Un reintento tras un fallo crea otro remittance_id dentro del mismo remittance_flow_id."
+remittance_failed,transaction_status,required,string,confirmed|processing|completed|pending|failed|cancelled,Estado de la operación en el evento.
+remittance_failed,failure_reason,required,string,payment_declined_by_issuer|payout_partner_timeout,Motivo de la falla de la operación.
+remittance_failed,error_code,required,string,,Código de error controlado (nunca texto libre).
+remittance_failed,error_category,required,string,validation|limit|payment|processing|balance|incentive,Familia del error.
+remittance_failed,retry_count,required,number,,Reintentos acumulados en el intento.
+remittance_failed,payment_method,required,string,minders_balance|card|bank_transfer,Método de pago.
+remittance_failed,delivery_method,required,string,bank_deposit|wallet|cash_pickup,Método de entrega.
+remittance_failed,send_amount_usd,required,number,,send_amount / tipo de referencia USD de la moneda de origen. Principal: NO es revenue.
+remittance_failed,amount_band,required,string,0_50|51_100|101_500|501_1000|1001_5000|5000_plus|unknown,Banda de send_amount_usd (mismas bandas del tracking existente).
+remittance_failed,pricing_experiment_variant,optional,string,control|treatment,Variante de remittance_pricing_transparency que vio el usuario.
+remittance_failed,pricing_variant_source,optional,string,experiment|fallback|qa_override,Origen de la variante. Excluir qa_override y fallback del análisis del experimento.
+remittance_cancelled,remittance_flow_id,required,string,,"Id del intento de envío. Estable desde la calculadora hasta el resultado, incluso al editar o navegar entre pasos. Un intento nuevo (o repetir un envío) genera otro."
+remittance_cancelled,product_type,required,string,international_remittance,Producto de Minders Pay.
+remittance_cancelled,step_name,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso del journey en el que ocurre el evento.
+remittance_cancelled,step_number,required,number,1|2|3|4|5|6|7,Orden del paso: 1 calculadora · 2 beneficiario · 3 entrega · 4 pago · 5 confirmación · 6 procesamiento · 7 resultado.
+remittance_cancelled,entry_point,required,string,dashboard_quick_action|products_catalog|movements|remittance_history|operation_success|frequent_beneficiary|deep_link|public_link|resume|direct,Punto de entrada del intento.
+remittance_cancelled,is_first_remittance,required,boolean,,true si el usuario no tiene remesas completadas antes de esta. Distinto de la primera transacción general (first_transaction_completed).
+remittance_cancelled,is_simulated,required,boolean,true,Operación financiera simulada (siempre true en Minders Pay).
+remittance_cancelled,data_source,required,string,web_app|synthetic_generator,Origen del dato: interacción real en la app de demo o generador sintético.
+remittance_cancelled,experience_version,required,string,,Versión de la experiencia de envíos.
+remittance_cancelled,device_type,required,string,mobile|desktop,Layout en uso (viewport < 768 px = mobile). Complementa las propiedades nativas del SDK.
+remittance_cancelled,kyc_status,required,string,not_started|pending|manual_review|approved|rejected,Estado de verificación del usuario al momento del evento.
+remittance_cancelled,customer_type,required,string,new_account|existing_account|anonymous,"Cuenta creada con el registro actual, cliente existente o visitante sin cuenta."
+remittance_cancelled,origin_country,required,string,CL|CO|PE|AR|MX,País de origen (ISO 3166-1 alfa-2).
+remittance_cancelled,destination_country,required,string,CL|CO|PE|AR|MX|VE,País de destino (ISO 3166-1 alfa-2).
+remittance_cancelled,corridor,required,string,,"Corredor ORIGEN_DESTINO, p. ej. CL_CO."
+remittance_cancelled,source_currency,required,string,CLP|COP|PEN|ARS|MXN,Moneda de origen (ISO 4217).
+remittance_cancelled,destination_currency,required,string,CLP|COP|PEN|ARS|MXN|VES,Moneda de destino (ISO 4217).
+remittance_cancelled,market,required,string,chile_outbound|colombia_outbound|peru_outbound|mexico_outbound|argentina_outbound,Mercado emisor que registra el ingreso.
+remittance_cancelled,quote_recalculation_count,required,number,,Recálculos acumulados en el intento.
+remittance_cancelled,corridor_change_count,required,number,,Cambios de corredor acumulados en el intento.
+remittance_cancelled,amount_change_count,required,number,,Cambios de monto acumulados en el intento.
+remittance_cancelled,retry_count,required,number,,Reintentos acumulados en el intento.
+remittance_cancelled,abandonment_step,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso en el que el usuario abandona o pausa.
+remittance_cancelled,cancel_reason,required,string,user_cancelled|draft_discarded,Motivo del abandono explícito.
+remittance_cancelled,transaction_status,required,string,confirmed|processing|completed|pending|failed|cancelled,Estado de la operación en el evento.
+remittance_cancelled,time_in_step_ms,required,number,,Tiempo desde que se entró al paso hasta el evento.
+remittance_cancelled,quote_id,optional,string,,Id de la cotización vigente. Cada cotización o recotización válida tiene un id nuevo.
+remittance_cancelled,send_amount_usd,optional,number,,send_amount / tipo de referencia USD de la moneda de origen. Principal: NO es revenue.
+remittance_cancelled,amount_band,optional,string,0_50|51_100|101_500|501_1000|1001_5000|5000_plus|unknown,Banda de send_amount_usd (mismas bandas del tracking existente).
+remittance_cancelled,pricing_experiment_variant,optional,string,control|treatment,Variante de remittance_pricing_transparency que vio el usuario.
+remittance_cancelled,pricing_variant_source,optional,string,experiment|fallback|qa_override,Origen de la variante. Excluir qa_override y fallback del análisis del experimento.
+remittance_resumed,remittance_flow_id,required,string,,"Id del intento de envío. Estable desde la calculadora hasta el resultado, incluso al editar o navegar entre pasos. Un intento nuevo (o repetir un envío) genera otro."
+remittance_resumed,product_type,required,string,international_remittance,Producto de Minders Pay.
+remittance_resumed,step_name,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso del journey en el que ocurre el evento.
+remittance_resumed,step_number,required,number,1|2|3|4|5|6|7,Orden del paso: 1 calculadora · 2 beneficiario · 3 entrega · 4 pago · 5 confirmación · 6 procesamiento · 7 resultado.
+remittance_resumed,entry_point,required,string,dashboard_quick_action|products_catalog|movements|remittance_history|operation_success|frequent_beneficiary|deep_link|public_link|resume|direct,Punto de entrada del intento.
+remittance_resumed,is_first_remittance,required,boolean,,true si el usuario no tiene remesas completadas antes de esta. Distinto de la primera transacción general (first_transaction_completed).
+remittance_resumed,is_simulated,required,boolean,true,Operación financiera simulada (siempre true en Minders Pay).
+remittance_resumed,data_source,required,string,web_app|synthetic_generator,Origen del dato: interacción real en la app de demo o generador sintético.
+remittance_resumed,experience_version,required,string,,Versión de la experiencia de envíos.
+remittance_resumed,device_type,required,string,mobile|desktop,Layout en uso (viewport < 768 px = mobile). Complementa las propiedades nativas del SDK.
+remittance_resumed,kyc_status,required,string,not_started|pending|manual_review|approved|rejected,Estado de verificación del usuario al momento del evento.
+remittance_resumed,customer_type,required,string,new_account|existing_account|anonymous,"Cuenta creada con el registro actual, cliente existente o visitante sin cuenta."
+remittance_resumed,origin_country,required,string,CL|CO|PE|AR|MX,País de origen (ISO 3166-1 alfa-2).
+remittance_resumed,destination_country,required,string,CL|CO|PE|AR|MX|VE,País de destino (ISO 3166-1 alfa-2).
+remittance_resumed,corridor,required,string,,"Corredor ORIGEN_DESTINO, p. ej. CL_CO."
+remittance_resumed,source_currency,required,string,CLP|COP|PEN|ARS|MXN,Moneda de origen (ISO 4217).
+remittance_resumed,destination_currency,required,string,CLP|COP|PEN|ARS|MXN|VES,Moneda de destino (ISO 4217).
+remittance_resumed,market,required,string,chile_outbound|colombia_outbound|peru_outbound|mexico_outbound|argentina_outbound,Mercado emisor que registra el ingreso.
+remittance_resumed,previous_step,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso anterior (o destino al regresar).
+remittance_resumed,quote_id,optional,string,,Id de la cotización vigente. Cada cotización o recotización válida tiene un id nuevo.
+remittance_resumed,pricing_experiment_variant,optional,string,control|treatment,Variante de remittance_pricing_transparency que vio el usuario.
+remittance_resumed,pricing_variant_source,optional,string,experiment|fallback|qa_override,Origen de la variante. Excluir qa_override y fallback del análisis del experimento.
+remittance_repeat_selected,remittance_flow_id,required,string,,"Id del intento de envío. Estable desde la calculadora hasta el resultado, incluso al editar o navegar entre pasos. Un intento nuevo (o repetir un envío) genera otro."
+remittance_repeat_selected,product_type,required,string,international_remittance,Producto de Minders Pay.
+remittance_repeat_selected,step_name,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso del journey en el que ocurre el evento.
+remittance_repeat_selected,step_number,required,number,1|2|3|4|5|6|7,Orden del paso: 1 calculadora · 2 beneficiario · 3 entrega · 4 pago · 5 confirmación · 6 procesamiento · 7 resultado.
+remittance_repeat_selected,entry_point,required,string,dashboard_quick_action|products_catalog|movements|remittance_history|operation_success|frequent_beneficiary|deep_link|public_link|resume|direct,Punto de entrada del intento.
+remittance_repeat_selected,is_first_remittance,required,boolean,,true si el usuario no tiene remesas completadas antes de esta. Distinto de la primera transacción general (first_transaction_completed).
+remittance_repeat_selected,is_simulated,required,boolean,true,Operación financiera simulada (siempre true en Minders Pay).
+remittance_repeat_selected,data_source,required,string,web_app|synthetic_generator,Origen del dato: interacción real en la app de demo o generador sintético.
+remittance_repeat_selected,experience_version,required,string,,Versión de la experiencia de envíos.
+remittance_repeat_selected,device_type,required,string,mobile|desktop,Layout en uso (viewport < 768 px = mobile). Complementa las propiedades nativas del SDK.
+remittance_repeat_selected,kyc_status,required,string,not_started|pending|manual_review|approved|rejected,Estado de verificación del usuario al momento del evento.
+remittance_repeat_selected,customer_type,required,string,new_account|existing_account|anonymous,"Cuenta creada con el registro actual, cliente existente o visitante sin cuenta."
+remittance_repeat_selected,origin_country,required,string,CL|CO|PE|AR|MX,País de origen (ISO 3166-1 alfa-2).
+remittance_repeat_selected,destination_country,required,string,CL|CO|PE|AR|MX|VE,País de destino (ISO 3166-1 alfa-2).
+remittance_repeat_selected,corridor,required,string,,"Corredor ORIGEN_DESTINO, p. ej. CL_CO."
+remittance_repeat_selected,source_currency,required,string,CLP|COP|PEN|ARS|MXN,Moneda de origen (ISO 4217).
+remittance_repeat_selected,destination_currency,required,string,CLP|COP|PEN|ARS|MXN|VES,Moneda de destino (ISO 4217).
+remittance_repeat_selected,market,required,string,chile_outbound|colombia_outbound|peru_outbound|mexico_outbound|argentina_outbound,Mercado emisor que registra el ingreso.
+remittance_repeat_selected,source_remittance_id,required,string,,remittance_id del envío anterior que se repite.
+remittance_repeat_selected,beneficiary_type,required,string,saved_beneficiary|new_beneficiary,Beneficiario guardado o nuevo.
+remittance_repeat_selected,delivery_method,required,string,bank_deposit|wallet|cash_pickup,Método de entrega.
+remittance_repeat_selected,payment_method,required,string,minders_balance|card|bank_transfer,Método de pago.
+remittance_corridor_changed,remittance_flow_id,required,string,,"Id del intento de envío. Estable desde la calculadora hasta el resultado, incluso al editar o navegar entre pasos. Un intento nuevo (o repetir un envío) genera otro."
+remittance_corridor_changed,product_type,required,string,international_remittance,Producto de Minders Pay.
+remittance_corridor_changed,step_name,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso del journey en el que ocurre el evento.
+remittance_corridor_changed,step_number,required,number,1|2|3|4|5|6|7,Orden del paso: 1 calculadora · 2 beneficiario · 3 entrega · 4 pago · 5 confirmación · 6 procesamiento · 7 resultado.
+remittance_corridor_changed,entry_point,required,string,dashboard_quick_action|products_catalog|movements|remittance_history|operation_success|frequent_beneficiary|deep_link|public_link|resume|direct,Punto de entrada del intento.
+remittance_corridor_changed,is_first_remittance,required,boolean,,true si el usuario no tiene remesas completadas antes de esta. Distinto de la primera transacción general (first_transaction_completed).
+remittance_corridor_changed,is_simulated,required,boolean,true,Operación financiera simulada (siempre true en Minders Pay).
+remittance_corridor_changed,data_source,required,string,web_app|synthetic_generator,Origen del dato: interacción real en la app de demo o generador sintético.
+remittance_corridor_changed,experience_version,required,string,,Versión de la experiencia de envíos.
+remittance_corridor_changed,device_type,required,string,mobile|desktop,Layout en uso (viewport < 768 px = mobile). Complementa las propiedades nativas del SDK.
+remittance_corridor_changed,kyc_status,required,string,not_started|pending|manual_review|approved|rejected,Estado de verificación del usuario al momento del evento.
+remittance_corridor_changed,customer_type,required,string,new_account|existing_account|anonymous,"Cuenta creada con el registro actual, cliente existente o visitante sin cuenta."
+remittance_corridor_changed,origin_country,required,string,CL|CO|PE|AR|MX,País de origen (ISO 3166-1 alfa-2).
+remittance_corridor_changed,destination_country,required,string,CL|CO|PE|AR|MX|VE,País de destino (ISO 3166-1 alfa-2).
+remittance_corridor_changed,corridor,required,string,,"Corredor ORIGEN_DESTINO, p. ej. CL_CO."
+remittance_corridor_changed,source_currency,required,string,CLP|COP|PEN|ARS|MXN,Moneda de origen (ISO 4217).
+remittance_corridor_changed,destination_currency,required,string,CLP|COP|PEN|ARS|MXN|VES,Moneda de destino (ISO 4217).
+remittance_corridor_changed,market,required,string,chile_outbound|colombia_outbound|peru_outbound|mexico_outbound|argentina_outbound,Mercado emisor que registra el ingreso.
+remittance_corridor_changed,previous_corridor,required,string,,Corredor anterior al cambio.
+remittance_corridor_changed,corridor_change_field,required,string,origin|destination,Qué país cambió.
+remittance_corridor_changed,corridor_change_count,required,number,,Cambios de corredor acumulados en el intento.
+remittance_amount_changed,remittance_flow_id,required,string,,"Id del intento de envío. Estable desde la calculadora hasta el resultado, incluso al editar o navegar entre pasos. Un intento nuevo (o repetir un envío) genera otro."
+remittance_amount_changed,product_type,required,string,international_remittance,Producto de Minders Pay.
+remittance_amount_changed,step_name,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso del journey en el que ocurre el evento.
+remittance_amount_changed,step_number,required,number,1|2|3|4|5|6|7,Orden del paso: 1 calculadora · 2 beneficiario · 3 entrega · 4 pago · 5 confirmación · 6 procesamiento · 7 resultado.
+remittance_amount_changed,entry_point,required,string,dashboard_quick_action|products_catalog|movements|remittance_history|operation_success|frequent_beneficiary|deep_link|public_link|resume|direct,Punto de entrada del intento.
+remittance_amount_changed,is_first_remittance,required,boolean,,true si el usuario no tiene remesas completadas antes de esta. Distinto de la primera transacción general (first_transaction_completed).
+remittance_amount_changed,is_simulated,required,boolean,true,Operación financiera simulada (siempre true en Minders Pay).
+remittance_amount_changed,data_source,required,string,web_app|synthetic_generator,Origen del dato: interacción real en la app de demo o generador sintético.
+remittance_amount_changed,experience_version,required,string,,Versión de la experiencia de envíos.
+remittance_amount_changed,device_type,required,string,mobile|desktop,Layout en uso (viewport < 768 px = mobile). Complementa las propiedades nativas del SDK.
+remittance_amount_changed,kyc_status,required,string,not_started|pending|manual_review|approved|rejected,Estado de verificación del usuario al momento del evento.
+remittance_amount_changed,customer_type,required,string,new_account|existing_account|anonymous,"Cuenta creada con el registro actual, cliente existente o visitante sin cuenta."
+remittance_amount_changed,origin_country,required,string,CL|CO|PE|AR|MX,País de origen (ISO 3166-1 alfa-2).
+remittance_amount_changed,destination_country,required,string,CL|CO|PE|AR|MX|VE,País de destino (ISO 3166-1 alfa-2).
+remittance_amount_changed,corridor,required,string,,"Corredor ORIGEN_DESTINO, p. ej. CL_CO."
+remittance_amount_changed,source_currency,required,string,CLP|COP|PEN|ARS|MXN,Moneda de origen (ISO 4217).
+remittance_amount_changed,destination_currency,required,string,CLP|COP|PEN|ARS|MXN|VES,Moneda de destino (ISO 4217).
+remittance_amount_changed,market,required,string,chile_outbound|colombia_outbound|peru_outbound|mexico_outbound|argentina_outbound,Mercado emisor que registra el ingreso.
+remittance_amount_changed,send_amount,required,number,,Monto enviado en moneda de origen.
+remittance_amount_changed,send_amount_usd,required,number,,send_amount / tipo de referencia USD de la moneda de origen. Principal: NO es revenue.
+remittance_amount_changed,amount_band,required,string,0_50|51_100|101_500|501_1000|1001_5000|5000_plus|unknown,Banda de send_amount_usd (mismas bandas del tracking existente).
+remittance_amount_changed,amount_change_direction,required,string,increase|decrease,Dirección del cambio de monto.
+remittance_amount_changed,amount_change_count,required,number,,Cambios de monto acumulados en el intento.
+remittance_quote_recalculated,remittance_flow_id,required,string,,"Id del intento de envío. Estable desde la calculadora hasta el resultado, incluso al editar o navegar entre pasos. Un intento nuevo (o repetir un envío) genera otro."
+remittance_quote_recalculated,product_type,required,string,international_remittance,Producto de Minders Pay.
+remittance_quote_recalculated,step_name,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso del journey en el que ocurre el evento.
+remittance_quote_recalculated,step_number,required,number,1|2|3|4|5|6|7,Orden del paso: 1 calculadora · 2 beneficiario · 3 entrega · 4 pago · 5 confirmación · 6 procesamiento · 7 resultado.
+remittance_quote_recalculated,entry_point,required,string,dashboard_quick_action|products_catalog|movements|remittance_history|operation_success|frequent_beneficiary|deep_link|public_link|resume|direct,Punto de entrada del intento.
+remittance_quote_recalculated,is_first_remittance,required,boolean,,true si el usuario no tiene remesas completadas antes de esta. Distinto de la primera transacción general (first_transaction_completed).
+remittance_quote_recalculated,is_simulated,required,boolean,true,Operación financiera simulada (siempre true en Minders Pay).
+remittance_quote_recalculated,data_source,required,string,web_app|synthetic_generator,Origen del dato: interacción real en la app de demo o generador sintético.
+remittance_quote_recalculated,experience_version,required,string,,Versión de la experiencia de envíos.
+remittance_quote_recalculated,device_type,required,string,mobile|desktop,Layout en uso (viewport < 768 px = mobile). Complementa las propiedades nativas del SDK.
+remittance_quote_recalculated,kyc_status,required,string,not_started|pending|manual_review|approved|rejected,Estado de verificación del usuario al momento del evento.
+remittance_quote_recalculated,customer_type,required,string,new_account|existing_account|anonymous,"Cuenta creada con el registro actual, cliente existente o visitante sin cuenta."
+remittance_quote_recalculated,origin_country,required,string,CL|CO|PE|AR|MX,País de origen (ISO 3166-1 alfa-2).
+remittance_quote_recalculated,destination_country,required,string,CL|CO|PE|AR|MX|VE,País de destino (ISO 3166-1 alfa-2).
+remittance_quote_recalculated,corridor,required,string,,"Corredor ORIGEN_DESTINO, p. ej. CL_CO."
+remittance_quote_recalculated,source_currency,required,string,CLP|COP|PEN|ARS|MXN,Moneda de origen (ISO 4217).
+remittance_quote_recalculated,destination_currency,required,string,CLP|COP|PEN|ARS|MXN|VES,Moneda de destino (ISO 4217).
+remittance_quote_recalculated,market,required,string,chile_outbound|colombia_outbound|peru_outbound|mexico_outbound|argentina_outbound,Mercado emisor que registra el ingreso.
+remittance_quote_recalculated,quote_id,required,string,,Id de la cotización vigente. Cada cotización o recotización válida tiene un id nuevo.
+remittance_quote_recalculated,pricing_version,required,string,,Versión de la tabla de precios simulada.
+remittance_quote_recalculated,send_amount,required,number,,Monto enviado en moneda de origen.
+remittance_quote_recalculated,receive_amount,required,number,,Monto que recibe el beneficiario en moneda de destino (redondeo hacia abajo).
+remittance_quote_recalculated,exchange_rate,required,number,,Tipo de cambio aplicado al cliente: unidades de destino por 1 unidad de origen.
+remittance_quote_recalculated,reference_exchange_rate,required,number,,Tipo de cambio de referencia (mid simulado) antes del margen.
+remittance_quote_recalculated,fx_markup_percentage,required,number,,Margen cambiario del corredor.
+remittance_quote_recalculated,fee_amount,required,number,,Comisión total antes de descuentos (fija + variable + método de entrega + recargo de pago).
+remittance_quote_recalculated,fee_percentage,required,number,,Comisión efectiva = fee_amount / send_amount × 100.
+remittance_quote_recalculated,discount_amount,required,number,,Descuento por incentivo.
+remittance_quote_recalculated,total_payable,required,number,,send_amount + fee_amount − discount_amount.
+remittance_quote_recalculated,send_amount_usd,required,number,,send_amount / tipo de referencia USD de la moneda de origen. Principal: NO es revenue.
+remittance_quote_recalculated,fee_amount_usd,required,number,,fee_amount normalizado a USD.
+remittance_quote_recalculated,incentive_cost_usd,required,number,,discount_amount normalizado a USD (costo del incentivo).
+remittance_quote_recalculated,gross_revenue_usd,required,number,,fee_amount_usd + margen FX (send_amount_usd × fx_markup_percentage/100).
+remittance_quote_recalculated,net_revenue_usd,required,number,,gross_revenue_usd − incentive_cost_usd − costo de procesamiento del método de pago.
+remittance_quote_recalculated,amount_band,required,string,0_50|51_100|101_500|501_1000|1001_5000|5000_plus|unknown,Banda de send_amount_usd (mismas bandas del tracking existente).
+remittance_quote_recalculated,value_stage,required,string,quoted|confirmed|realized,"Estado de los valores monetarios del evento: cotizado, confirmado por el usuario o realizado (completado)."
+remittance_quote_recalculated,delivery_method,required,string,bank_deposit|wallet|cash_pickup,Método de entrega.
+remittance_quote_recalculated,payment_method,required,string,minders_balance|card|bank_transfer,Método de pago.
+remittance_quote_recalculated,estimated_delivery_minutes,required,number,,Tiempo estimado de entrega del método.
+remittance_quote_recalculated,recalculation_reason,required,string,amount_changed|corridor_changed|delivery_method_changed|payment_method_changed|incentive_changed|quote_expired|resumed,Motivo del recálculo.
+remittance_quote_recalculated,quote_recalculation_count,required,number,,Recálculos acumulados en el intento.
+remittance_quote_recalculated,incentive_available,optional,boolean,,Hay un incentivo visible y elegible para el intento.
+remittance_quote_recalculated,incentive_applied,optional,boolean,,El incentivo está aplicado en la cotización.
+remittance_quote_recalculated,incentive_type,optional,string,first_remittance_fee_waiver|promo_code_fee_discount,Tipo de incentivo.
+remittance_quote_recalculated,incentive_id,optional,string,first_send_free|promo_minders50,Id del incentivo (configuración). Nunca el código tecleado.
+remittance_quote_recalculated,pricing_experiment_variant,optional,string,control|treatment,Variante de remittance_pricing_transparency que vio el usuario.
+remittance_quote_recalculated,pricing_variant_source,optional,string,experiment|fallback|qa_override,Origen de la variante. Excluir qa_override y fallback del análisis del experimento.
+remittance_fee_details_viewed,remittance_flow_id,required,string,,"Id del intento de envío. Estable desde la calculadora hasta el resultado, incluso al editar o navegar entre pasos. Un intento nuevo (o repetir un envío) genera otro."
+remittance_fee_details_viewed,product_type,required,string,international_remittance,Producto de Minders Pay.
+remittance_fee_details_viewed,step_name,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso del journey en el que ocurre el evento.
+remittance_fee_details_viewed,step_number,required,number,1|2|3|4|5|6|7,Orden del paso: 1 calculadora · 2 beneficiario · 3 entrega · 4 pago · 5 confirmación · 6 procesamiento · 7 resultado.
+remittance_fee_details_viewed,entry_point,required,string,dashboard_quick_action|products_catalog|movements|remittance_history|operation_success|frequent_beneficiary|deep_link|public_link|resume|direct,Punto de entrada del intento.
+remittance_fee_details_viewed,is_first_remittance,required,boolean,,true si el usuario no tiene remesas completadas antes de esta. Distinto de la primera transacción general (first_transaction_completed).
+remittance_fee_details_viewed,is_simulated,required,boolean,true,Operación financiera simulada (siempre true en Minders Pay).
+remittance_fee_details_viewed,data_source,required,string,web_app|synthetic_generator,Origen del dato: interacción real en la app de demo o generador sintético.
+remittance_fee_details_viewed,experience_version,required,string,,Versión de la experiencia de envíos.
+remittance_fee_details_viewed,device_type,required,string,mobile|desktop,Layout en uso (viewport < 768 px = mobile). Complementa las propiedades nativas del SDK.
+remittance_fee_details_viewed,kyc_status,required,string,not_started|pending|manual_review|approved|rejected,Estado de verificación del usuario al momento del evento.
+remittance_fee_details_viewed,customer_type,required,string,new_account|existing_account|anonymous,"Cuenta creada con el registro actual, cliente existente o visitante sin cuenta."
+remittance_fee_details_viewed,origin_country,required,string,CL|CO|PE|AR|MX,País de origen (ISO 3166-1 alfa-2).
+remittance_fee_details_viewed,destination_country,required,string,CL|CO|PE|AR|MX|VE,País de destino (ISO 3166-1 alfa-2).
+remittance_fee_details_viewed,corridor,required,string,,"Corredor ORIGEN_DESTINO, p. ej. CL_CO."
+remittance_fee_details_viewed,source_currency,required,string,CLP|COP|PEN|ARS|MXN,Moneda de origen (ISO 4217).
+remittance_fee_details_viewed,destination_currency,required,string,CLP|COP|PEN|ARS|MXN|VES,Moneda de destino (ISO 4217).
+remittance_fee_details_viewed,market,required,string,chile_outbound|colombia_outbound|peru_outbound|mexico_outbound|argentina_outbound,Mercado emisor que registra el ingreso.
+remittance_fee_details_viewed,quote_id,required,string,,Id de la cotización vigente. Cada cotización o recotización válida tiene un id nuevo.
+remittance_fee_details_viewed,fee_amount,required,number,,Comisión total antes de descuentos (fija + variable + método de entrega + recargo de pago).
+remittance_fee_details_viewed,fee_percentage,required,number,,Comisión efectiva = fee_amount / send_amount × 100.
+remittance_fee_details_viewed,discount_amount,required,number,,Descuento por incentivo.
+remittance_fee_details_viewed,pricing_experiment_variant,optional,string,control|treatment,Variante de remittance_pricing_transparency que vio el usuario.
+remittance_fee_details_viewed,pricing_variant_source,optional,string,experiment|fallback|qa_override,Origen de la variante. Excluir qa_override y fallback del análisis del experimento.
+remittance_exchange_rate_details_viewed,remittance_flow_id,required,string,,"Id del intento de envío. Estable desde la calculadora hasta el resultado, incluso al editar o navegar entre pasos. Un intento nuevo (o repetir un envío) genera otro."
+remittance_exchange_rate_details_viewed,product_type,required,string,international_remittance,Producto de Minders Pay.
+remittance_exchange_rate_details_viewed,step_name,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso del journey en el que ocurre el evento.
+remittance_exchange_rate_details_viewed,step_number,required,number,1|2|3|4|5|6|7,Orden del paso: 1 calculadora · 2 beneficiario · 3 entrega · 4 pago · 5 confirmación · 6 procesamiento · 7 resultado.
+remittance_exchange_rate_details_viewed,entry_point,required,string,dashboard_quick_action|products_catalog|movements|remittance_history|operation_success|frequent_beneficiary|deep_link|public_link|resume|direct,Punto de entrada del intento.
+remittance_exchange_rate_details_viewed,is_first_remittance,required,boolean,,true si el usuario no tiene remesas completadas antes de esta. Distinto de la primera transacción general (first_transaction_completed).
+remittance_exchange_rate_details_viewed,is_simulated,required,boolean,true,Operación financiera simulada (siempre true en Minders Pay).
+remittance_exchange_rate_details_viewed,data_source,required,string,web_app|synthetic_generator,Origen del dato: interacción real en la app de demo o generador sintético.
+remittance_exchange_rate_details_viewed,experience_version,required,string,,Versión de la experiencia de envíos.
+remittance_exchange_rate_details_viewed,device_type,required,string,mobile|desktop,Layout en uso (viewport < 768 px = mobile). Complementa las propiedades nativas del SDK.
+remittance_exchange_rate_details_viewed,kyc_status,required,string,not_started|pending|manual_review|approved|rejected,Estado de verificación del usuario al momento del evento.
+remittance_exchange_rate_details_viewed,customer_type,required,string,new_account|existing_account|anonymous,"Cuenta creada con el registro actual, cliente existente o visitante sin cuenta."
+remittance_exchange_rate_details_viewed,origin_country,required,string,CL|CO|PE|AR|MX,País de origen (ISO 3166-1 alfa-2).
+remittance_exchange_rate_details_viewed,destination_country,required,string,CL|CO|PE|AR|MX|VE,País de destino (ISO 3166-1 alfa-2).
+remittance_exchange_rate_details_viewed,corridor,required,string,,"Corredor ORIGEN_DESTINO, p. ej. CL_CO."
+remittance_exchange_rate_details_viewed,source_currency,required,string,CLP|COP|PEN|ARS|MXN,Moneda de origen (ISO 4217).
+remittance_exchange_rate_details_viewed,destination_currency,required,string,CLP|COP|PEN|ARS|MXN|VES,Moneda de destino (ISO 4217).
+remittance_exchange_rate_details_viewed,market,required,string,chile_outbound|colombia_outbound|peru_outbound|mexico_outbound|argentina_outbound,Mercado emisor que registra el ingreso.
+remittance_exchange_rate_details_viewed,quote_id,required,string,,Id de la cotización vigente. Cada cotización o recotización válida tiene un id nuevo.
+remittance_exchange_rate_details_viewed,exchange_rate,required,number,,Tipo de cambio aplicado al cliente: unidades de destino por 1 unidad de origen.
+remittance_exchange_rate_details_viewed,reference_exchange_rate,required,number,,Tipo de cambio de referencia (mid simulado) antes del margen.
+remittance_exchange_rate_details_viewed,fx_markup_percentage,required,number,,Margen cambiario del corredor.
+remittance_exchange_rate_details_viewed,pricing_experiment_variant,optional,string,control|treatment,Variante de remittance_pricing_transparency que vio el usuario.
+remittance_exchange_rate_details_viewed,pricing_variant_source,optional,string,experiment|fallback|qa_override,Origen de la variante. Excluir qa_override y fallback del análisis del experimento.
+remittance_delivery_options_viewed,remittance_flow_id,required,string,,"Id del intento de envío. Estable desde la calculadora hasta el resultado, incluso al editar o navegar entre pasos. Un intento nuevo (o repetir un envío) genera otro."
+remittance_delivery_options_viewed,product_type,required,string,international_remittance,Producto de Minders Pay.
+remittance_delivery_options_viewed,step_name,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso del journey en el que ocurre el evento.
+remittance_delivery_options_viewed,step_number,required,number,1|2|3|4|5|6|7,Orden del paso: 1 calculadora · 2 beneficiario · 3 entrega · 4 pago · 5 confirmación · 6 procesamiento · 7 resultado.
+remittance_delivery_options_viewed,entry_point,required,string,dashboard_quick_action|products_catalog|movements|remittance_history|operation_success|frequent_beneficiary|deep_link|public_link|resume|direct,Punto de entrada del intento.
+remittance_delivery_options_viewed,is_first_remittance,required,boolean,,true si el usuario no tiene remesas completadas antes de esta. Distinto de la primera transacción general (first_transaction_completed).
+remittance_delivery_options_viewed,is_simulated,required,boolean,true,Operación financiera simulada (siempre true en Minders Pay).
+remittance_delivery_options_viewed,data_source,required,string,web_app|synthetic_generator,Origen del dato: interacción real en la app de demo o generador sintético.
+remittance_delivery_options_viewed,experience_version,required,string,,Versión de la experiencia de envíos.
+remittance_delivery_options_viewed,device_type,required,string,mobile|desktop,Layout en uso (viewport < 768 px = mobile). Complementa las propiedades nativas del SDK.
+remittance_delivery_options_viewed,kyc_status,required,string,not_started|pending|manual_review|approved|rejected,Estado de verificación del usuario al momento del evento.
+remittance_delivery_options_viewed,customer_type,required,string,new_account|existing_account|anonymous,"Cuenta creada con el registro actual, cliente existente o visitante sin cuenta."
+remittance_delivery_options_viewed,origin_country,required,string,CL|CO|PE|AR|MX,País de origen (ISO 3166-1 alfa-2).
+remittance_delivery_options_viewed,destination_country,required,string,CL|CO|PE|AR|MX|VE,País de destino (ISO 3166-1 alfa-2).
+remittance_delivery_options_viewed,corridor,required,string,,"Corredor ORIGEN_DESTINO, p. ej. CL_CO."
+remittance_delivery_options_viewed,source_currency,required,string,CLP|COP|PEN|ARS|MXN,Moneda de origen (ISO 4217).
+remittance_delivery_options_viewed,destination_currency,required,string,CLP|COP|PEN|ARS|MXN|VES,Moneda de destino (ISO 4217).
+remittance_delivery_options_viewed,market,required,string,chile_outbound|colombia_outbound|peru_outbound|mexico_outbound|argentina_outbound,Mercado emisor que registra el ingreso.
+remittance_delivery_options_viewed,delivery_options_count,required,number,,Métodos de entrega habilitados para el corredor.
+remittance_delivery_options_viewed,quote_id,optional,string,,Id de la cotización vigente. Cada cotización o recotización válida tiene un id nuevo.
+remittance_delivery_options_viewed,pricing_experiment_variant,optional,string,control|treatment,Variante de remittance_pricing_transparency que vio el usuario.
+remittance_delivery_options_viewed,pricing_variant_source,optional,string,experiment|fallback|qa_override,Origen de la variante. Excluir qa_override y fallback del análisis del experimento.
+remittance_limit_error_shown,remittance_flow_id,required,string,,"Id del intento de envío. Estable desde la calculadora hasta el resultado, incluso al editar o navegar entre pasos. Un intento nuevo (o repetir un envío) genera otro."
+remittance_limit_error_shown,product_type,required,string,international_remittance,Producto de Minders Pay.
+remittance_limit_error_shown,step_name,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso del journey en el que ocurre el evento.
+remittance_limit_error_shown,step_number,required,number,1|2|3|4|5|6|7,Orden del paso: 1 calculadora · 2 beneficiario · 3 entrega · 4 pago · 5 confirmación · 6 procesamiento · 7 resultado.
+remittance_limit_error_shown,entry_point,required,string,dashboard_quick_action|products_catalog|movements|remittance_history|operation_success|frequent_beneficiary|deep_link|public_link|resume|direct,Punto de entrada del intento.
+remittance_limit_error_shown,is_first_remittance,required,boolean,,true si el usuario no tiene remesas completadas antes de esta. Distinto de la primera transacción general (first_transaction_completed).
+remittance_limit_error_shown,is_simulated,required,boolean,true,Operación financiera simulada (siempre true en Minders Pay).
+remittance_limit_error_shown,data_source,required,string,web_app|synthetic_generator,Origen del dato: interacción real en la app de demo o generador sintético.
+remittance_limit_error_shown,experience_version,required,string,,Versión de la experiencia de envíos.
+remittance_limit_error_shown,device_type,required,string,mobile|desktop,Layout en uso (viewport < 768 px = mobile). Complementa las propiedades nativas del SDK.
+remittance_limit_error_shown,kyc_status,required,string,not_started|pending|manual_review|approved|rejected,Estado de verificación del usuario al momento del evento.
+remittance_limit_error_shown,customer_type,required,string,new_account|existing_account|anonymous,"Cuenta creada con el registro actual, cliente existente o visitante sin cuenta."
+remittance_limit_error_shown,origin_country,required,string,CL|CO|PE|AR|MX,País de origen (ISO 3166-1 alfa-2).
+remittance_limit_error_shown,destination_country,required,string,CL|CO|PE|AR|MX|VE,País de destino (ISO 3166-1 alfa-2).
+remittance_limit_error_shown,corridor,required,string,,"Corredor ORIGEN_DESTINO, p. ej. CL_CO."
+remittance_limit_error_shown,source_currency,required,string,CLP|COP|PEN|ARS|MXN,Moneda de origen (ISO 4217).
+remittance_limit_error_shown,destination_currency,required,string,CLP|COP|PEN|ARS|MXN|VES,Moneda de destino (ISO 4217).
+remittance_limit_error_shown,market,required,string,chile_outbound|colombia_outbound|peru_outbound|mexico_outbound|argentina_outbound,Mercado emisor que registra el ingreso.
+remittance_limit_error_shown,error_code,required,string,,Código de error controlado (nunca texto libre).
+remittance_limit_error_shown,error_category,required,string,validation|limit|payment|processing|balance|incentive,Familia del error.
+remittance_limit_error_shown,send_amount,required,number,,Monto enviado en moneda de origen.
+remittance_limit_error_shown,send_amount_usd,required,number,,send_amount / tipo de referencia USD de la moneda de origen. Principal: NO es revenue.
+remittance_limit_error_shown,amount_band,required,string,0_50|51_100|101_500|501_1000|1001_5000|5000_plus|unknown,Banda de send_amount_usd (mismas bandas del tracking existente).
+remittance_limit_error_shown,delivery_method,optional,string,bank_deposit|wallet|cash_pickup,Método de entrega.
+remittance_quote_expired,remittance_flow_id,required,string,,"Id del intento de envío. Estable desde la calculadora hasta el resultado, incluso al editar o navegar entre pasos. Un intento nuevo (o repetir un envío) genera otro."
+remittance_quote_expired,product_type,required,string,international_remittance,Producto de Minders Pay.
+remittance_quote_expired,step_name,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso del journey en el que ocurre el evento.
+remittance_quote_expired,step_number,required,number,1|2|3|4|5|6|7,Orden del paso: 1 calculadora · 2 beneficiario · 3 entrega · 4 pago · 5 confirmación · 6 procesamiento · 7 resultado.
+remittance_quote_expired,entry_point,required,string,dashboard_quick_action|products_catalog|movements|remittance_history|operation_success|frequent_beneficiary|deep_link|public_link|resume|direct,Punto de entrada del intento.
+remittance_quote_expired,is_first_remittance,required,boolean,,true si el usuario no tiene remesas completadas antes de esta. Distinto de la primera transacción general (first_transaction_completed).
+remittance_quote_expired,is_simulated,required,boolean,true,Operación financiera simulada (siempre true en Minders Pay).
+remittance_quote_expired,data_source,required,string,web_app|synthetic_generator,Origen del dato: interacción real en la app de demo o generador sintético.
+remittance_quote_expired,experience_version,required,string,,Versión de la experiencia de envíos.
+remittance_quote_expired,device_type,required,string,mobile|desktop,Layout en uso (viewport < 768 px = mobile). Complementa las propiedades nativas del SDK.
+remittance_quote_expired,kyc_status,required,string,not_started|pending|manual_review|approved|rejected,Estado de verificación del usuario al momento del evento.
+remittance_quote_expired,customer_type,required,string,new_account|existing_account|anonymous,"Cuenta creada con el registro actual, cliente existente o visitante sin cuenta."
+remittance_quote_expired,origin_country,required,string,CL|CO|PE|AR|MX,País de origen (ISO 3166-1 alfa-2).
+remittance_quote_expired,destination_country,required,string,CL|CO|PE|AR|MX|VE,País de destino (ISO 3166-1 alfa-2).
+remittance_quote_expired,corridor,required,string,,"Corredor ORIGEN_DESTINO, p. ej. CL_CO."
+remittance_quote_expired,source_currency,required,string,CLP|COP|PEN|ARS|MXN,Moneda de origen (ISO 4217).
+remittance_quote_expired,destination_currency,required,string,CLP|COP|PEN|ARS|MXN|VES,Moneda de destino (ISO 4217).
+remittance_quote_expired,market,required,string,chile_outbound|colombia_outbound|peru_outbound|mexico_outbound|argentina_outbound,Mercado emisor que registra el ingreso.
+remittance_quote_expired,quote_id,required,string,,Id de la cotización vigente. Cada cotización o recotización válida tiene un id nuevo.
+remittance_quote_expired,quote_ttl_seconds,required,number,,Vigencia configurada de la cotización.
+remittance_incentive_viewed,remittance_flow_id,required,string,,"Id del intento de envío. Estable desde la calculadora hasta el resultado, incluso al editar o navegar entre pasos. Un intento nuevo (o repetir un envío) genera otro."
+remittance_incentive_viewed,product_type,required,string,international_remittance,Producto de Minders Pay.
+remittance_incentive_viewed,step_name,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso del journey en el que ocurre el evento.
+remittance_incentive_viewed,step_number,required,number,1|2|3|4|5|6|7,Orden del paso: 1 calculadora · 2 beneficiario · 3 entrega · 4 pago · 5 confirmación · 6 procesamiento · 7 resultado.
+remittance_incentive_viewed,entry_point,required,string,dashboard_quick_action|products_catalog|movements|remittance_history|operation_success|frequent_beneficiary|deep_link|public_link|resume|direct,Punto de entrada del intento.
+remittance_incentive_viewed,is_first_remittance,required,boolean,,true si el usuario no tiene remesas completadas antes de esta. Distinto de la primera transacción general (first_transaction_completed).
+remittance_incentive_viewed,is_simulated,required,boolean,true,Operación financiera simulada (siempre true en Minders Pay).
+remittance_incentive_viewed,data_source,required,string,web_app|synthetic_generator,Origen del dato: interacción real en la app de demo o generador sintético.
+remittance_incentive_viewed,experience_version,required,string,,Versión de la experiencia de envíos.
+remittance_incentive_viewed,device_type,required,string,mobile|desktop,Layout en uso (viewport < 768 px = mobile). Complementa las propiedades nativas del SDK.
+remittance_incentive_viewed,kyc_status,required,string,not_started|pending|manual_review|approved|rejected,Estado de verificación del usuario al momento del evento.
+remittance_incentive_viewed,customer_type,required,string,new_account|existing_account|anonymous,"Cuenta creada con el registro actual, cliente existente o visitante sin cuenta."
+remittance_incentive_viewed,origin_country,required,string,CL|CO|PE|AR|MX,País de origen (ISO 3166-1 alfa-2).
+remittance_incentive_viewed,destination_country,required,string,CL|CO|PE|AR|MX|VE,País de destino (ISO 3166-1 alfa-2).
+remittance_incentive_viewed,corridor,required,string,,"Corredor ORIGEN_DESTINO, p. ej. CL_CO."
+remittance_incentive_viewed,source_currency,required,string,CLP|COP|PEN|ARS|MXN,Moneda de origen (ISO 4217).
+remittance_incentive_viewed,destination_currency,required,string,CLP|COP|PEN|ARS|MXN|VES,Moneda de destino (ISO 4217).
+remittance_incentive_viewed,market,required,string,chile_outbound|colombia_outbound|peru_outbound|mexico_outbound|argentina_outbound,Mercado emisor que registra el ingreso.
+remittance_incentive_viewed,incentive_id,required,string,first_send_free|promo_minders50,Id del incentivo (configuración). Nunca el código tecleado.
+remittance_incentive_viewed,incentive_type,required,string,first_remittance_fee_waiver|promo_code_fee_discount,Tipo de incentivo.
+remittance_incentive_viewed,incentive_eligibility,required,string,eligible|not_first_remittance|below_minimum|corridor_not_eligible|invalid_code|disabled,Resultado de la evaluación de elegibilidad.
+remittance_incentive_viewed,incentive_available,required,boolean,,Hay un incentivo visible y elegible para el intento.
+remittance_incentive_viewed,quote_id,optional,string,,Id de la cotización vigente. Cada cotización o recotización válida tiene un id nuevo.
+remittance_incentive_applied,remittance_flow_id,required,string,,"Id del intento de envío. Estable desde la calculadora hasta el resultado, incluso al editar o navegar entre pasos. Un intento nuevo (o repetir un envío) genera otro."
+remittance_incentive_applied,product_type,required,string,international_remittance,Producto de Minders Pay.
+remittance_incentive_applied,step_name,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso del journey en el que ocurre el evento.
+remittance_incentive_applied,step_number,required,number,1|2|3|4|5|6|7,Orden del paso: 1 calculadora · 2 beneficiario · 3 entrega · 4 pago · 5 confirmación · 6 procesamiento · 7 resultado.
+remittance_incentive_applied,entry_point,required,string,dashboard_quick_action|products_catalog|movements|remittance_history|operation_success|frequent_beneficiary|deep_link|public_link|resume|direct,Punto de entrada del intento.
+remittance_incentive_applied,is_first_remittance,required,boolean,,true si el usuario no tiene remesas completadas antes de esta. Distinto de la primera transacción general (first_transaction_completed).
+remittance_incentive_applied,is_simulated,required,boolean,true,Operación financiera simulada (siempre true en Minders Pay).
+remittance_incentive_applied,data_source,required,string,web_app|synthetic_generator,Origen del dato: interacción real en la app de demo o generador sintético.
+remittance_incentive_applied,experience_version,required,string,,Versión de la experiencia de envíos.
+remittance_incentive_applied,device_type,required,string,mobile|desktop,Layout en uso (viewport < 768 px = mobile). Complementa las propiedades nativas del SDK.
+remittance_incentive_applied,kyc_status,required,string,not_started|pending|manual_review|approved|rejected,Estado de verificación del usuario al momento del evento.
+remittance_incentive_applied,customer_type,required,string,new_account|existing_account|anonymous,"Cuenta creada con el registro actual, cliente existente o visitante sin cuenta."
+remittance_incentive_applied,origin_country,required,string,CL|CO|PE|AR|MX,País de origen (ISO 3166-1 alfa-2).
+remittance_incentive_applied,destination_country,required,string,CL|CO|PE|AR|MX|VE,País de destino (ISO 3166-1 alfa-2).
+remittance_incentive_applied,corridor,required,string,,"Corredor ORIGEN_DESTINO, p. ej. CL_CO."
+remittance_incentive_applied,source_currency,required,string,CLP|COP|PEN|ARS|MXN,Moneda de origen (ISO 4217).
+remittance_incentive_applied,destination_currency,required,string,CLP|COP|PEN|ARS|MXN|VES,Moneda de destino (ISO 4217).
+remittance_incentive_applied,market,required,string,chile_outbound|colombia_outbound|peru_outbound|mexico_outbound|argentina_outbound,Mercado emisor que registra el ingreso.
+remittance_incentive_applied,quote_id,required,string,,Id de la cotización vigente. Cada cotización o recotización válida tiene un id nuevo.
+remittance_incentive_applied,incentive_id,required,string,first_send_free|promo_minders50,Id del incentivo (configuración). Nunca el código tecleado.
+remittance_incentive_applied,incentive_type,required,string,first_remittance_fee_waiver|promo_code_fee_discount,Tipo de incentivo.
+remittance_incentive_applied,discount_amount,required,number,,Descuento por incentivo.
+remittance_incentive_applied,incentive_cost_usd,required,number,,discount_amount normalizado a USD (costo del incentivo).
+remittance_incentive_applied,incentive_applied,required,boolean,,El incentivo está aplicado en la cotización.
+remittance_incentive_rejected,remittance_flow_id,required,string,,"Id del intento de envío. Estable desde la calculadora hasta el resultado, incluso al editar o navegar entre pasos. Un intento nuevo (o repetir un envío) genera otro."
+remittance_incentive_rejected,product_type,required,string,international_remittance,Producto de Minders Pay.
+remittance_incentive_rejected,step_name,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso del journey en el que ocurre el evento.
+remittance_incentive_rejected,step_number,required,number,1|2|3|4|5|6|7,Orden del paso: 1 calculadora · 2 beneficiario · 3 entrega · 4 pago · 5 confirmación · 6 procesamiento · 7 resultado.
+remittance_incentive_rejected,entry_point,required,string,dashboard_quick_action|products_catalog|movements|remittance_history|operation_success|frequent_beneficiary|deep_link|public_link|resume|direct,Punto de entrada del intento.
+remittance_incentive_rejected,is_first_remittance,required,boolean,,true si el usuario no tiene remesas completadas antes de esta. Distinto de la primera transacción general (first_transaction_completed).
+remittance_incentive_rejected,is_simulated,required,boolean,true,Operación financiera simulada (siempre true en Minders Pay).
+remittance_incentive_rejected,data_source,required,string,web_app|synthetic_generator,Origen del dato: interacción real en la app de demo o generador sintético.
+remittance_incentive_rejected,experience_version,required,string,,Versión de la experiencia de envíos.
+remittance_incentive_rejected,device_type,required,string,mobile|desktop,Layout en uso (viewport < 768 px = mobile). Complementa las propiedades nativas del SDK.
+remittance_incentive_rejected,kyc_status,required,string,not_started|pending|manual_review|approved|rejected,Estado de verificación del usuario al momento del evento.
+remittance_incentive_rejected,customer_type,required,string,new_account|existing_account|anonymous,"Cuenta creada con el registro actual, cliente existente o visitante sin cuenta."
+remittance_incentive_rejected,origin_country,required,string,CL|CO|PE|AR|MX,País de origen (ISO 3166-1 alfa-2).
+remittance_incentive_rejected,destination_country,required,string,CL|CO|PE|AR|MX|VE,País de destino (ISO 3166-1 alfa-2).
+remittance_incentive_rejected,corridor,required,string,,"Corredor ORIGEN_DESTINO, p. ej. CL_CO."
+remittance_incentive_rejected,source_currency,required,string,CLP|COP|PEN|ARS|MXN,Moneda de origen (ISO 4217).
+remittance_incentive_rejected,destination_currency,required,string,CLP|COP|PEN|ARS|MXN|VES,Moneda de destino (ISO 4217).
+remittance_incentive_rejected,market,required,string,chile_outbound|colombia_outbound|peru_outbound|mexico_outbound|argentina_outbound,Mercado emisor que registra el ingreso.
+remittance_incentive_rejected,incentive_eligibility,required,string,eligible|not_first_remittance|below_minimum|corridor_not_eligible|invalid_code|disabled,Resultado de la evaluación de elegibilidad.
+remittance_incentive_rejected,error_code,required,string,,Código de error controlado (nunca texto libre).
+remittance_incentive_rejected,error_category,required,string,validation|limit|payment|processing|balance|incentive,Familia del error.
+remittance_incentive_rejected,incentive_id,optional,string,first_send_free|promo_minders50,Id del incentivo (configuración). Nunca el código tecleado.
+remittance_incentive_rejected,incentive_type,optional,string,first_remittance_fee_waiver|promo_code_fee_discount,Tipo de incentivo.
+remittance_incentive_rejected,error_field,optional,string,first_name|last_name|relationship|institution|account_type|account_number|wallet_number|cash_network|promo_code,"Campo con error (nombre técnico, no su valor)."
+remittance_saved_beneficiary_selected,remittance_flow_id,required,string,,"Id del intento de envío. Estable desde la calculadora hasta el resultado, incluso al editar o navegar entre pasos. Un intento nuevo (o repetir un envío) genera otro."
+remittance_saved_beneficiary_selected,product_type,required,string,international_remittance,Producto de Minders Pay.
+remittance_saved_beneficiary_selected,step_name,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso del journey en el que ocurre el evento.
+remittance_saved_beneficiary_selected,step_number,required,number,1|2|3|4|5|6|7,Orden del paso: 1 calculadora · 2 beneficiario · 3 entrega · 4 pago · 5 confirmación · 6 procesamiento · 7 resultado.
+remittance_saved_beneficiary_selected,entry_point,required,string,dashboard_quick_action|products_catalog|movements|remittance_history|operation_success|frequent_beneficiary|deep_link|public_link|resume|direct,Punto de entrada del intento.
+remittance_saved_beneficiary_selected,is_first_remittance,required,boolean,,true si el usuario no tiene remesas completadas antes de esta. Distinto de la primera transacción general (first_transaction_completed).
+remittance_saved_beneficiary_selected,is_simulated,required,boolean,true,Operación financiera simulada (siempre true en Minders Pay).
+remittance_saved_beneficiary_selected,data_source,required,string,web_app|synthetic_generator,Origen del dato: interacción real en la app de demo o generador sintético.
+remittance_saved_beneficiary_selected,experience_version,required,string,,Versión de la experiencia de envíos.
+remittance_saved_beneficiary_selected,device_type,required,string,mobile|desktop,Layout en uso (viewport < 768 px = mobile). Complementa las propiedades nativas del SDK.
+remittance_saved_beneficiary_selected,kyc_status,required,string,not_started|pending|manual_review|approved|rejected,Estado de verificación del usuario al momento del evento.
+remittance_saved_beneficiary_selected,customer_type,required,string,new_account|existing_account|anonymous,"Cuenta creada con el registro actual, cliente existente o visitante sin cuenta."
+remittance_saved_beneficiary_selected,origin_country,required,string,CL|CO|PE|AR|MX,País de origen (ISO 3166-1 alfa-2).
+remittance_saved_beneficiary_selected,destination_country,required,string,CL|CO|PE|AR|MX|VE,País de destino (ISO 3166-1 alfa-2).
+remittance_saved_beneficiary_selected,corridor,required,string,,"Corredor ORIGEN_DESTINO, p. ej. CL_CO."
+remittance_saved_beneficiary_selected,source_currency,required,string,CLP|COP|PEN|ARS|MXN,Moneda de origen (ISO 4217).
+remittance_saved_beneficiary_selected,destination_currency,required,string,CLP|COP|PEN|ARS|MXN|VES,Moneda de destino (ISO 4217).
+remittance_saved_beneficiary_selected,market,required,string,chile_outbound|colombia_outbound|peru_outbound|mexico_outbound|argentina_outbound,Mercado emisor que registra el ingreso.
+remittance_saved_beneficiary_selected,beneficiary_type,required,string,saved_beneficiary|new_beneficiary,Beneficiario guardado o nuevo.
+remittance_saved_beneficiary_selected,delivery_method,optional,string,bank_deposit|wallet|cash_pickup,Método de entrega.
+remittance_new_beneficiary_started,remittance_flow_id,required,string,,"Id del intento de envío. Estable desde la calculadora hasta el resultado, incluso al editar o navegar entre pasos. Un intento nuevo (o repetir un envío) genera otro."
+remittance_new_beneficiary_started,product_type,required,string,international_remittance,Producto de Minders Pay.
+remittance_new_beneficiary_started,step_name,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso del journey en el que ocurre el evento.
+remittance_new_beneficiary_started,step_number,required,number,1|2|3|4|5|6|7,Orden del paso: 1 calculadora · 2 beneficiario · 3 entrega · 4 pago · 5 confirmación · 6 procesamiento · 7 resultado.
+remittance_new_beneficiary_started,entry_point,required,string,dashboard_quick_action|products_catalog|movements|remittance_history|operation_success|frequent_beneficiary|deep_link|public_link|resume|direct,Punto de entrada del intento.
+remittance_new_beneficiary_started,is_first_remittance,required,boolean,,true si el usuario no tiene remesas completadas antes de esta. Distinto de la primera transacción general (first_transaction_completed).
+remittance_new_beneficiary_started,is_simulated,required,boolean,true,Operación financiera simulada (siempre true en Minders Pay).
+remittance_new_beneficiary_started,data_source,required,string,web_app|synthetic_generator,Origen del dato: interacción real en la app de demo o generador sintético.
+remittance_new_beneficiary_started,experience_version,required,string,,Versión de la experiencia de envíos.
+remittance_new_beneficiary_started,device_type,required,string,mobile|desktop,Layout en uso (viewport < 768 px = mobile). Complementa las propiedades nativas del SDK.
+remittance_new_beneficiary_started,kyc_status,required,string,not_started|pending|manual_review|approved|rejected,Estado de verificación del usuario al momento del evento.
+remittance_new_beneficiary_started,customer_type,required,string,new_account|existing_account|anonymous,"Cuenta creada con el registro actual, cliente existente o visitante sin cuenta."
+remittance_new_beneficiary_started,origin_country,required,string,CL|CO|PE|AR|MX,País de origen (ISO 3166-1 alfa-2).
+remittance_new_beneficiary_started,destination_country,required,string,CL|CO|PE|AR|MX|VE,País de destino (ISO 3166-1 alfa-2).
+remittance_new_beneficiary_started,corridor,required,string,,"Corredor ORIGEN_DESTINO, p. ej. CL_CO."
+remittance_new_beneficiary_started,source_currency,required,string,CLP|COP|PEN|ARS|MXN,Moneda de origen (ISO 4217).
+remittance_new_beneficiary_started,destination_currency,required,string,CLP|COP|PEN|ARS|MXN|VES,Moneda de destino (ISO 4217).
+remittance_new_beneficiary_started,market,required,string,chile_outbound|colombia_outbound|peru_outbound|mexico_outbound|argentina_outbound,Mercado emisor que registra el ingreso.
+remittance_beneficiary_validation_failed,remittance_flow_id,required,string,,"Id del intento de envío. Estable desde la calculadora hasta el resultado, incluso al editar o navegar entre pasos. Un intento nuevo (o repetir un envío) genera otro."
+remittance_beneficiary_validation_failed,product_type,required,string,international_remittance,Producto de Minders Pay.
+remittance_beneficiary_validation_failed,step_name,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso del journey en el que ocurre el evento.
+remittance_beneficiary_validation_failed,step_number,required,number,1|2|3|4|5|6|7,Orden del paso: 1 calculadora · 2 beneficiario · 3 entrega · 4 pago · 5 confirmación · 6 procesamiento · 7 resultado.
+remittance_beneficiary_validation_failed,entry_point,required,string,dashboard_quick_action|products_catalog|movements|remittance_history|operation_success|frequent_beneficiary|deep_link|public_link|resume|direct,Punto de entrada del intento.
+remittance_beneficiary_validation_failed,is_first_remittance,required,boolean,,true si el usuario no tiene remesas completadas antes de esta. Distinto de la primera transacción general (first_transaction_completed).
+remittance_beneficiary_validation_failed,is_simulated,required,boolean,true,Operación financiera simulada (siempre true en Minders Pay).
+remittance_beneficiary_validation_failed,data_source,required,string,web_app|synthetic_generator,Origen del dato: interacción real en la app de demo o generador sintético.
+remittance_beneficiary_validation_failed,experience_version,required,string,,Versión de la experiencia de envíos.
+remittance_beneficiary_validation_failed,device_type,required,string,mobile|desktop,Layout en uso (viewport < 768 px = mobile). Complementa las propiedades nativas del SDK.
+remittance_beneficiary_validation_failed,kyc_status,required,string,not_started|pending|manual_review|approved|rejected,Estado de verificación del usuario al momento del evento.
+remittance_beneficiary_validation_failed,customer_type,required,string,new_account|existing_account|anonymous,"Cuenta creada con el registro actual, cliente existente o visitante sin cuenta."
+remittance_beneficiary_validation_failed,origin_country,required,string,CL|CO|PE|AR|MX,País de origen (ISO 3166-1 alfa-2).
+remittance_beneficiary_validation_failed,destination_country,required,string,CL|CO|PE|AR|MX|VE,País de destino (ISO 3166-1 alfa-2).
+remittance_beneficiary_validation_failed,corridor,required,string,,"Corredor ORIGEN_DESTINO, p. ej. CL_CO."
+remittance_beneficiary_validation_failed,source_currency,required,string,CLP|COP|PEN|ARS|MXN,Moneda de origen (ISO 4217).
+remittance_beneficiary_validation_failed,destination_currency,required,string,CLP|COP|PEN|ARS|MXN|VES,Moneda de destino (ISO 4217).
+remittance_beneficiary_validation_failed,market,required,string,chile_outbound|colombia_outbound|peru_outbound|mexico_outbound|argentina_outbound,Mercado emisor que registra el ingreso.
+remittance_beneficiary_validation_failed,error_field,required,string,first_name|last_name|relationship|institution|account_type|account_number|wallet_number|cash_network|promo_code,"Campo con error (nombre técnico, no su valor)."
+remittance_beneficiary_validation_failed,error_code,required,string,,Código de error controlado (nunca texto libre).
+remittance_beneficiary_validation_failed,error_category,required,string,validation|limit|payment|processing|balance|incentive,Familia del error.
+remittance_beneficiary_validation_failed,delivery_method,optional,string,bank_deposit|wallet|cash_pickup,Método de entrega.
+remittance_beneficiary_saved,remittance_flow_id,required,string,,"Id del intento de envío. Estable desde la calculadora hasta el resultado, incluso al editar o navegar entre pasos. Un intento nuevo (o repetir un envío) genera otro."
+remittance_beneficiary_saved,product_type,required,string,international_remittance,Producto de Minders Pay.
+remittance_beneficiary_saved,step_name,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso del journey en el que ocurre el evento.
+remittance_beneficiary_saved,step_number,required,number,1|2|3|4|5|6|7,Orden del paso: 1 calculadora · 2 beneficiario · 3 entrega · 4 pago · 5 confirmación · 6 procesamiento · 7 resultado.
+remittance_beneficiary_saved,entry_point,required,string,dashboard_quick_action|products_catalog|movements|remittance_history|operation_success|frequent_beneficiary|deep_link|public_link|resume|direct,Punto de entrada del intento.
+remittance_beneficiary_saved,is_first_remittance,required,boolean,,true si el usuario no tiene remesas completadas antes de esta. Distinto de la primera transacción general (first_transaction_completed).
+remittance_beneficiary_saved,is_simulated,required,boolean,true,Operación financiera simulada (siempre true en Minders Pay).
+remittance_beneficiary_saved,data_source,required,string,web_app|synthetic_generator,Origen del dato: interacción real en la app de demo o generador sintético.
+remittance_beneficiary_saved,experience_version,required,string,,Versión de la experiencia de envíos.
+remittance_beneficiary_saved,device_type,required,string,mobile|desktop,Layout en uso (viewport < 768 px = mobile). Complementa las propiedades nativas del SDK.
+remittance_beneficiary_saved,kyc_status,required,string,not_started|pending|manual_review|approved|rejected,Estado de verificación del usuario al momento del evento.
+remittance_beneficiary_saved,customer_type,required,string,new_account|existing_account|anonymous,"Cuenta creada con el registro actual, cliente existente o visitante sin cuenta."
+remittance_beneficiary_saved,origin_country,required,string,CL|CO|PE|AR|MX,País de origen (ISO 3166-1 alfa-2).
+remittance_beneficiary_saved,destination_country,required,string,CL|CO|PE|AR|MX|VE,País de destino (ISO 3166-1 alfa-2).
+remittance_beneficiary_saved,corridor,required,string,,"Corredor ORIGEN_DESTINO, p. ej. CL_CO."
+remittance_beneficiary_saved,source_currency,required,string,CLP|COP|PEN|ARS|MXN,Moneda de origen (ISO 4217).
+remittance_beneficiary_saved,destination_currency,required,string,CLP|COP|PEN|ARS|MXN|VES,Moneda de destino (ISO 4217).
+remittance_beneficiary_saved,market,required,string,chile_outbound|colombia_outbound|peru_outbound|mexico_outbound|argentina_outbound,Mercado emisor que registra el ingreso.
+remittance_beneficiary_saved,delivery_method,required,string,bank_deposit|wallet|cash_pickup,Método de entrega.
+remittance_beneficiary_saved,institution_id,required,string,,Id de configuración de la institución (no es dato personal).
+remittance_bank_changed,remittance_flow_id,required,string,,"Id del intento de envío. Estable desde la calculadora hasta el resultado, incluso al editar o navegar entre pasos. Un intento nuevo (o repetir un envío) genera otro."
+remittance_bank_changed,product_type,required,string,international_remittance,Producto de Minders Pay.
+remittance_bank_changed,step_name,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso del journey en el que ocurre el evento.
+remittance_bank_changed,step_number,required,number,1|2|3|4|5|6|7,Orden del paso: 1 calculadora · 2 beneficiario · 3 entrega · 4 pago · 5 confirmación · 6 procesamiento · 7 resultado.
+remittance_bank_changed,entry_point,required,string,dashboard_quick_action|products_catalog|movements|remittance_history|operation_success|frequent_beneficiary|deep_link|public_link|resume|direct,Punto de entrada del intento.
+remittance_bank_changed,is_first_remittance,required,boolean,,true si el usuario no tiene remesas completadas antes de esta. Distinto de la primera transacción general (first_transaction_completed).
+remittance_bank_changed,is_simulated,required,boolean,true,Operación financiera simulada (siempre true en Minders Pay).
+remittance_bank_changed,data_source,required,string,web_app|synthetic_generator,Origen del dato: interacción real en la app de demo o generador sintético.
+remittance_bank_changed,experience_version,required,string,,Versión de la experiencia de envíos.
+remittance_bank_changed,device_type,required,string,mobile|desktop,Layout en uso (viewport < 768 px = mobile). Complementa las propiedades nativas del SDK.
+remittance_bank_changed,kyc_status,required,string,not_started|pending|manual_review|approved|rejected,Estado de verificación del usuario al momento del evento.
+remittance_bank_changed,customer_type,required,string,new_account|existing_account|anonymous,"Cuenta creada con el registro actual, cliente existente o visitante sin cuenta."
+remittance_bank_changed,origin_country,required,string,CL|CO|PE|AR|MX,País de origen (ISO 3166-1 alfa-2).
+remittance_bank_changed,destination_country,required,string,CL|CO|PE|AR|MX|VE,País de destino (ISO 3166-1 alfa-2).
+remittance_bank_changed,corridor,required,string,,"Corredor ORIGEN_DESTINO, p. ej. CL_CO."
+remittance_bank_changed,source_currency,required,string,CLP|COP|PEN|ARS|MXN,Moneda de origen (ISO 4217).
+remittance_bank_changed,destination_currency,required,string,CLP|COP|PEN|ARS|MXN|VES,Moneda de destino (ISO 4217).
+remittance_bank_changed,market,required,string,chile_outbound|colombia_outbound|peru_outbound|mexico_outbound|argentina_outbound,Mercado emisor que registra el ingreso.
+remittance_bank_changed,institution_id,required,string,,Id de configuración de la institución (no es dato personal).
+remittance_bank_changed,delivery_method,required,string,bank_deposit|wallet|cash_pickup,Método de entrega.
+remittance_bank_changed,previous_institution_id,optional,string,,Institución anterior.
+remittance_help_opened,remittance_flow_id,required,string,,"Id del intento de envío. Estable desde la calculadora hasta el resultado, incluso al editar o navegar entre pasos. Un intento nuevo (o repetir un envío) genera otro."
+remittance_help_opened,product_type,required,string,international_remittance,Producto de Minders Pay.
+remittance_help_opened,step_name,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso del journey en el que ocurre el evento.
+remittance_help_opened,step_number,required,number,1|2|3|4|5|6|7,Orden del paso: 1 calculadora · 2 beneficiario · 3 entrega · 4 pago · 5 confirmación · 6 procesamiento · 7 resultado.
+remittance_help_opened,entry_point,required,string,dashboard_quick_action|products_catalog|movements|remittance_history|operation_success|frequent_beneficiary|deep_link|public_link|resume|direct,Punto de entrada del intento.
+remittance_help_opened,is_first_remittance,required,boolean,,true si el usuario no tiene remesas completadas antes de esta. Distinto de la primera transacción general (first_transaction_completed).
+remittance_help_opened,is_simulated,required,boolean,true,Operación financiera simulada (siempre true en Minders Pay).
+remittance_help_opened,data_source,required,string,web_app|synthetic_generator,Origen del dato: interacción real en la app de demo o generador sintético.
+remittance_help_opened,experience_version,required,string,,Versión de la experiencia de envíos.
+remittance_help_opened,device_type,required,string,mobile|desktop,Layout en uso (viewport < 768 px = mobile). Complementa las propiedades nativas del SDK.
+remittance_help_opened,kyc_status,required,string,not_started|pending|manual_review|approved|rejected,Estado de verificación del usuario al momento del evento.
+remittance_help_opened,customer_type,required,string,new_account|existing_account|anonymous,"Cuenta creada con el registro actual, cliente existente o visitante sin cuenta."
+remittance_help_opened,origin_country,required,string,CL|CO|PE|AR|MX,País de origen (ISO 3166-1 alfa-2).
+remittance_help_opened,destination_country,required,string,CL|CO|PE|AR|MX|VE,País de destino (ISO 3166-1 alfa-2).
+remittance_help_opened,corridor,required,string,,"Corredor ORIGEN_DESTINO, p. ej. CL_CO."
+remittance_help_opened,source_currency,required,string,CLP|COP|PEN|ARS|MXN,Moneda de origen (ISO 4217).
+remittance_help_opened,destination_currency,required,string,CLP|COP|PEN|ARS|MXN|VES,Moneda de destino (ISO 4217).
+remittance_help_opened,market,required,string,chile_outbound|colombia_outbound|peru_outbound|mexico_outbound|argentina_outbound,Mercado emisor que registra el ingreso.
+remittance_help_opened,help_topic,required,string,fees|exchange_rate|delivery_times|beneficiary_data|payment_methods|limits,Tema de ayuda consultado.
+remittance_help_opened,pricing_experiment_variant,optional,string,control|treatment,Variante de remittance_pricing_transparency que vio el usuario.
+remittance_help_opened,pricing_variant_source,optional,string,experiment|fallback|qa_override,Origen de la variante. Excluir qa_override y fallback del análisis del experimento.
+remittance_step_back_clicked,remittance_flow_id,required,string,,"Id del intento de envío. Estable desde la calculadora hasta el resultado, incluso al editar o navegar entre pasos. Un intento nuevo (o repetir un envío) genera otro."
+remittance_step_back_clicked,product_type,required,string,international_remittance,Producto de Minders Pay.
+remittance_step_back_clicked,step_name,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso del journey en el que ocurre el evento.
+remittance_step_back_clicked,step_number,required,number,1|2|3|4|5|6|7,Orden del paso: 1 calculadora · 2 beneficiario · 3 entrega · 4 pago · 5 confirmación · 6 procesamiento · 7 resultado.
+remittance_step_back_clicked,entry_point,required,string,dashboard_quick_action|products_catalog|movements|remittance_history|operation_success|frequent_beneficiary|deep_link|public_link|resume|direct,Punto de entrada del intento.
+remittance_step_back_clicked,is_first_remittance,required,boolean,,true si el usuario no tiene remesas completadas antes de esta. Distinto de la primera transacción general (first_transaction_completed).
+remittance_step_back_clicked,is_simulated,required,boolean,true,Operación financiera simulada (siempre true en Minders Pay).
+remittance_step_back_clicked,data_source,required,string,web_app|synthetic_generator,Origen del dato: interacción real en la app de demo o generador sintético.
+remittance_step_back_clicked,experience_version,required,string,,Versión de la experiencia de envíos.
+remittance_step_back_clicked,device_type,required,string,mobile|desktop,Layout en uso (viewport < 768 px = mobile). Complementa las propiedades nativas del SDK.
+remittance_step_back_clicked,kyc_status,required,string,not_started|pending|manual_review|approved|rejected,Estado de verificación del usuario al momento del evento.
+remittance_step_back_clicked,customer_type,required,string,new_account|existing_account|anonymous,"Cuenta creada con el registro actual, cliente existente o visitante sin cuenta."
+remittance_step_back_clicked,origin_country,required,string,CL|CO|PE|AR|MX,País de origen (ISO 3166-1 alfa-2).
+remittance_step_back_clicked,destination_country,required,string,CL|CO|PE|AR|MX|VE,País de destino (ISO 3166-1 alfa-2).
+remittance_step_back_clicked,corridor,required,string,,"Corredor ORIGEN_DESTINO, p. ej. CL_CO."
+remittance_step_back_clicked,source_currency,required,string,CLP|COP|PEN|ARS|MXN,Moneda de origen (ISO 4217).
+remittance_step_back_clicked,destination_currency,required,string,CLP|COP|PEN|ARS|MXN|VES,Moneda de destino (ISO 4217).
+remittance_step_back_clicked,market,required,string,chile_outbound|colombia_outbound|peru_outbound|mexico_outbound|argentina_outbound,Mercado emisor que registra el ingreso.
+remittance_step_back_clicked,previous_step,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso anterior (o destino al regresar).
+remittance_step_back_clicked,time_in_step_ms,required,number,,Tiempo desde que se entró al paso hasta el evento.
+remittance_step_retried,remittance_flow_id,required,string,,"Id del intento de envío. Estable desde la calculadora hasta el resultado, incluso al editar o navegar entre pasos. Un intento nuevo (o repetir un envío) genera otro."
+remittance_step_retried,product_type,required,string,international_remittance,Producto de Minders Pay.
+remittance_step_retried,step_name,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso del journey en el que ocurre el evento.
+remittance_step_retried,step_number,required,number,1|2|3|4|5|6|7,Orden del paso: 1 calculadora · 2 beneficiario · 3 entrega · 4 pago · 5 confirmación · 6 procesamiento · 7 resultado.
+remittance_step_retried,entry_point,required,string,dashboard_quick_action|products_catalog|movements|remittance_history|operation_success|frequent_beneficiary|deep_link|public_link|resume|direct,Punto de entrada del intento.
+remittance_step_retried,is_first_remittance,required,boolean,,true si el usuario no tiene remesas completadas antes de esta. Distinto de la primera transacción general (first_transaction_completed).
+remittance_step_retried,is_simulated,required,boolean,true,Operación financiera simulada (siempre true en Minders Pay).
+remittance_step_retried,data_source,required,string,web_app|synthetic_generator,Origen del dato: interacción real en la app de demo o generador sintético.
+remittance_step_retried,experience_version,required,string,,Versión de la experiencia de envíos.
+remittance_step_retried,device_type,required,string,mobile|desktop,Layout en uso (viewport < 768 px = mobile). Complementa las propiedades nativas del SDK.
+remittance_step_retried,kyc_status,required,string,not_started|pending|manual_review|approved|rejected,Estado de verificación del usuario al momento del evento.
+remittance_step_retried,customer_type,required,string,new_account|existing_account|anonymous,"Cuenta creada con el registro actual, cliente existente o visitante sin cuenta."
+remittance_step_retried,origin_country,required,string,CL|CO|PE|AR|MX,País de origen (ISO 3166-1 alfa-2).
+remittance_step_retried,destination_country,required,string,CL|CO|PE|AR|MX|VE,País de destino (ISO 3166-1 alfa-2).
+remittance_step_retried,corridor,required,string,,"Corredor ORIGEN_DESTINO, p. ej. CL_CO."
+remittance_step_retried,source_currency,required,string,CLP|COP|PEN|ARS|MXN,Moneda de origen (ISO 4217).
+remittance_step_retried,destination_currency,required,string,CLP|COP|PEN|ARS|MXN|VES,Moneda de destino (ISO 4217).
+remittance_step_retried,market,required,string,chile_outbound|colombia_outbound|peru_outbound|mexico_outbound|argentina_outbound,Mercado emisor que registra el ingreso.
+remittance_step_retried,retry_count,required,number,,Reintentos acumulados en el intento.
+remittance_step_retried,error_code,required,string,,Código de error controlado (nunca texto libre).
+remittance_step_retried,remittance_id,optional,string,,"Id de la operación, creado al confirmar. Un reintento tras un fallo crea otro remittance_id dentro del mismo remittance_flow_id."
+remittance_step_retried,payment_method,optional,string,minders_balance|card|bank_transfer,Método de pago.
+remittance_payment_method_changed,remittance_flow_id,required,string,,"Id del intento de envío. Estable desde la calculadora hasta el resultado, incluso al editar o navegar entre pasos. Un intento nuevo (o repetir un envío) genera otro."
+remittance_payment_method_changed,product_type,required,string,international_remittance,Producto de Minders Pay.
+remittance_payment_method_changed,step_name,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso del journey en el que ocurre el evento.
+remittance_payment_method_changed,step_number,required,number,1|2|3|4|5|6|7,Orden del paso: 1 calculadora · 2 beneficiario · 3 entrega · 4 pago · 5 confirmación · 6 procesamiento · 7 resultado.
+remittance_payment_method_changed,entry_point,required,string,dashboard_quick_action|products_catalog|movements|remittance_history|operation_success|frequent_beneficiary|deep_link|public_link|resume|direct,Punto de entrada del intento.
+remittance_payment_method_changed,is_first_remittance,required,boolean,,true si el usuario no tiene remesas completadas antes de esta. Distinto de la primera transacción general (first_transaction_completed).
+remittance_payment_method_changed,is_simulated,required,boolean,true,Operación financiera simulada (siempre true en Minders Pay).
+remittance_payment_method_changed,data_source,required,string,web_app|synthetic_generator,Origen del dato: interacción real en la app de demo o generador sintético.
+remittance_payment_method_changed,experience_version,required,string,,Versión de la experiencia de envíos.
+remittance_payment_method_changed,device_type,required,string,mobile|desktop,Layout en uso (viewport < 768 px = mobile). Complementa las propiedades nativas del SDK.
+remittance_payment_method_changed,kyc_status,required,string,not_started|pending|manual_review|approved|rejected,Estado de verificación del usuario al momento del evento.
+remittance_payment_method_changed,customer_type,required,string,new_account|existing_account|anonymous,"Cuenta creada con el registro actual, cliente existente o visitante sin cuenta."
+remittance_payment_method_changed,origin_country,required,string,CL|CO|PE|AR|MX,País de origen (ISO 3166-1 alfa-2).
+remittance_payment_method_changed,destination_country,required,string,CL|CO|PE|AR|MX|VE,País de destino (ISO 3166-1 alfa-2).
+remittance_payment_method_changed,corridor,required,string,,"Corredor ORIGEN_DESTINO, p. ej. CL_CO."
+remittance_payment_method_changed,source_currency,required,string,CLP|COP|PEN|ARS|MXN,Moneda de origen (ISO 4217).
+remittance_payment_method_changed,destination_currency,required,string,CLP|COP|PEN|ARS|MXN|VES,Moneda de destino (ISO 4217).
+remittance_payment_method_changed,market,required,string,chile_outbound|colombia_outbound|peru_outbound|mexico_outbound|argentina_outbound,Mercado emisor que registra el ingreso.
+remittance_payment_method_changed,payment_method,required,string,minders_balance|card|bank_transfer,Método de pago.
+remittance_payment_method_changed,previous_payment_method,required,string,minders_balance|card|bank_transfer,Método de pago anterior.
+remittance_payment_validation_failed,remittance_flow_id,required,string,,"Id del intento de envío. Estable desde la calculadora hasta el resultado, incluso al editar o navegar entre pasos. Un intento nuevo (o repetir un envío) genera otro."
+remittance_payment_validation_failed,product_type,required,string,international_remittance,Producto de Minders Pay.
+remittance_payment_validation_failed,step_name,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso del journey en el que ocurre el evento.
+remittance_payment_validation_failed,step_number,required,number,1|2|3|4|5|6|7,Orden del paso: 1 calculadora · 2 beneficiario · 3 entrega · 4 pago · 5 confirmación · 6 procesamiento · 7 resultado.
+remittance_payment_validation_failed,entry_point,required,string,dashboard_quick_action|products_catalog|movements|remittance_history|operation_success|frequent_beneficiary|deep_link|public_link|resume|direct,Punto de entrada del intento.
+remittance_payment_validation_failed,is_first_remittance,required,boolean,,true si el usuario no tiene remesas completadas antes de esta. Distinto de la primera transacción general (first_transaction_completed).
+remittance_payment_validation_failed,is_simulated,required,boolean,true,Operación financiera simulada (siempre true en Minders Pay).
+remittance_payment_validation_failed,data_source,required,string,web_app|synthetic_generator,Origen del dato: interacción real en la app de demo o generador sintético.
+remittance_payment_validation_failed,experience_version,required,string,,Versión de la experiencia de envíos.
+remittance_payment_validation_failed,device_type,required,string,mobile|desktop,Layout en uso (viewport < 768 px = mobile). Complementa las propiedades nativas del SDK.
+remittance_payment_validation_failed,kyc_status,required,string,not_started|pending|manual_review|approved|rejected,Estado de verificación del usuario al momento del evento.
+remittance_payment_validation_failed,customer_type,required,string,new_account|existing_account|anonymous,"Cuenta creada con el registro actual, cliente existente o visitante sin cuenta."
+remittance_payment_validation_failed,origin_country,required,string,CL|CO|PE|AR|MX,País de origen (ISO 3166-1 alfa-2).
+remittance_payment_validation_failed,destination_country,required,string,CL|CO|PE|AR|MX|VE,País de destino (ISO 3166-1 alfa-2).
+remittance_payment_validation_failed,corridor,required,string,,"Corredor ORIGEN_DESTINO, p. ej. CL_CO."
+remittance_payment_validation_failed,source_currency,required,string,CLP|COP|PEN|ARS|MXN,Moneda de origen (ISO 4217).
+remittance_payment_validation_failed,destination_currency,required,string,CLP|COP|PEN|ARS|MXN|VES,Moneda de destino (ISO 4217).
+remittance_payment_validation_failed,market,required,string,chile_outbound|colombia_outbound|peru_outbound|mexico_outbound|argentina_outbound,Mercado emisor que registra el ingreso.
+remittance_payment_validation_failed,payment_method,required,string,minders_balance|card|bank_transfer,Método de pago.
+remittance_payment_validation_failed,error_code,required,string,,Código de error controlado (nunca texto libre).
+remittance_payment_validation_failed,error_category,required,string,validation|limit|payment|processing|balance|incentive,Familia del error.
+remittance_payment_validation_failed,amount_band,optional,string,0_50|51_100|101_500|501_1000|1001_5000|5000_plus|unknown,Banda de send_amount_usd (mismas bandas del tracking existente).
+remittance_insufficient_balance_shown,remittance_flow_id,required,string,,"Id del intento de envío. Estable desde la calculadora hasta el resultado, incluso al editar o navegar entre pasos. Un intento nuevo (o repetir un envío) genera otro."
+remittance_insufficient_balance_shown,product_type,required,string,international_remittance,Producto de Minders Pay.
+remittance_insufficient_balance_shown,step_name,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso del journey en el que ocurre el evento.
+remittance_insufficient_balance_shown,step_number,required,number,1|2|3|4|5|6|7,Orden del paso: 1 calculadora · 2 beneficiario · 3 entrega · 4 pago · 5 confirmación · 6 procesamiento · 7 resultado.
+remittance_insufficient_balance_shown,entry_point,required,string,dashboard_quick_action|products_catalog|movements|remittance_history|operation_success|frequent_beneficiary|deep_link|public_link|resume|direct,Punto de entrada del intento.
+remittance_insufficient_balance_shown,is_first_remittance,required,boolean,,true si el usuario no tiene remesas completadas antes de esta. Distinto de la primera transacción general (first_transaction_completed).
+remittance_insufficient_balance_shown,is_simulated,required,boolean,true,Operación financiera simulada (siempre true en Minders Pay).
+remittance_insufficient_balance_shown,data_source,required,string,web_app|synthetic_generator,Origen del dato: interacción real en la app de demo o generador sintético.
+remittance_insufficient_balance_shown,experience_version,required,string,,Versión de la experiencia de envíos.
+remittance_insufficient_balance_shown,device_type,required,string,mobile|desktop,Layout en uso (viewport < 768 px = mobile). Complementa las propiedades nativas del SDK.
+remittance_insufficient_balance_shown,kyc_status,required,string,not_started|pending|manual_review|approved|rejected,Estado de verificación del usuario al momento del evento.
+remittance_insufficient_balance_shown,customer_type,required,string,new_account|existing_account|anonymous,"Cuenta creada con el registro actual, cliente existente o visitante sin cuenta."
+remittance_insufficient_balance_shown,origin_country,required,string,CL|CO|PE|AR|MX,País de origen (ISO 3166-1 alfa-2).
+remittance_insufficient_balance_shown,destination_country,required,string,CL|CO|PE|AR|MX|VE,País de destino (ISO 3166-1 alfa-2).
+remittance_insufficient_balance_shown,corridor,required,string,,"Corredor ORIGEN_DESTINO, p. ej. CL_CO."
+remittance_insufficient_balance_shown,source_currency,required,string,CLP|COP|PEN|ARS|MXN,Moneda de origen (ISO 4217).
+remittance_insufficient_balance_shown,destination_currency,required,string,CLP|COP|PEN|ARS|MXN|VES,Moneda de destino (ISO 4217).
+remittance_insufficient_balance_shown,market,required,string,chile_outbound|colombia_outbound|peru_outbound|mexico_outbound|argentina_outbound,Mercado emisor que registra el ingreso.
+remittance_insufficient_balance_shown,payment_method,required,string,minders_balance|card|bank_transfer,Método de pago.
+remittance_insufficient_balance_shown,error_code,required,string,,Código de error controlado (nunca texto libre).
+remittance_insufficient_balance_shown,error_category,required,string,validation|limit|payment|processing|balance|incentive,Familia del error.
+remittance_insufficient_balance_shown,amount_band,required,string,0_50|51_100|101_500|501_1000|1001_5000|5000_plus|unknown,Banda de send_amount_usd (mismas bandas del tracking existente).
+remittance_insufficient_balance_shown,quote_id,optional,string,,Id de la cotización vigente. Cada cotización o recotización válida tiene un id nuevo.
+remittance_review_edited,remittance_flow_id,required,string,,"Id del intento de envío. Estable desde la calculadora hasta el resultado, incluso al editar o navegar entre pasos. Un intento nuevo (o repetir un envío) genera otro."
+remittance_review_edited,product_type,required,string,international_remittance,Producto de Minders Pay.
+remittance_review_edited,step_name,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso del journey en el que ocurre el evento.
+remittance_review_edited,step_number,required,number,1|2|3|4|5|6|7,Orden del paso: 1 calculadora · 2 beneficiario · 3 entrega · 4 pago · 5 confirmación · 6 procesamiento · 7 resultado.
+remittance_review_edited,entry_point,required,string,dashboard_quick_action|products_catalog|movements|remittance_history|operation_success|frequent_beneficiary|deep_link|public_link|resume|direct,Punto de entrada del intento.
+remittance_review_edited,is_first_remittance,required,boolean,,true si el usuario no tiene remesas completadas antes de esta. Distinto de la primera transacción general (first_transaction_completed).
+remittance_review_edited,is_simulated,required,boolean,true,Operación financiera simulada (siempre true en Minders Pay).
+remittance_review_edited,data_source,required,string,web_app|synthetic_generator,Origen del dato: interacción real en la app de demo o generador sintético.
+remittance_review_edited,experience_version,required,string,,Versión de la experiencia de envíos.
+remittance_review_edited,device_type,required,string,mobile|desktop,Layout en uso (viewport < 768 px = mobile). Complementa las propiedades nativas del SDK.
+remittance_review_edited,kyc_status,required,string,not_started|pending|manual_review|approved|rejected,Estado de verificación del usuario al momento del evento.
+remittance_review_edited,customer_type,required,string,new_account|existing_account|anonymous,"Cuenta creada con el registro actual, cliente existente o visitante sin cuenta."
+remittance_review_edited,origin_country,required,string,CL|CO|PE|AR|MX,País de origen (ISO 3166-1 alfa-2).
+remittance_review_edited,destination_country,required,string,CL|CO|PE|AR|MX|VE,País de destino (ISO 3166-1 alfa-2).
+remittance_review_edited,corridor,required,string,,"Corredor ORIGEN_DESTINO, p. ej. CL_CO."
+remittance_review_edited,source_currency,required,string,CLP|COP|PEN|ARS|MXN,Moneda de origen (ISO 4217).
+remittance_review_edited,destination_currency,required,string,CLP|COP|PEN|ARS|MXN|VES,Moneda de destino (ISO 4217).
+remittance_review_edited,market,required,string,chile_outbound|colombia_outbound|peru_outbound|mexico_outbound|argentina_outbound,Mercado emisor que registra el ingreso.
+remittance_review_edited,edited_section,required,string,amount|beneficiary|delivery_method|payment_method,Sección editada desde la confirmación.
+remittance_review_edited,quote_id,optional,string,,Id de la cotización vigente. Cada cotización o recotización válida tiene un id nuevo.
+remittance_continue_later_clicked,remittance_flow_id,required,string,,"Id del intento de envío. Estable desde la calculadora hasta el resultado, incluso al editar o navegar entre pasos. Un intento nuevo (o repetir un envío) genera otro."
+remittance_continue_later_clicked,product_type,required,string,international_remittance,Producto de Minders Pay.
+remittance_continue_later_clicked,step_name,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso del journey en el que ocurre el evento.
+remittance_continue_later_clicked,step_number,required,number,1|2|3|4|5|6|7,Orden del paso: 1 calculadora · 2 beneficiario · 3 entrega · 4 pago · 5 confirmación · 6 procesamiento · 7 resultado.
+remittance_continue_later_clicked,entry_point,required,string,dashboard_quick_action|products_catalog|movements|remittance_history|operation_success|frequent_beneficiary|deep_link|public_link|resume|direct,Punto de entrada del intento.
+remittance_continue_later_clicked,is_first_remittance,required,boolean,,true si el usuario no tiene remesas completadas antes de esta. Distinto de la primera transacción general (first_transaction_completed).
+remittance_continue_later_clicked,is_simulated,required,boolean,true,Operación financiera simulada (siempre true en Minders Pay).
+remittance_continue_later_clicked,data_source,required,string,web_app|synthetic_generator,Origen del dato: interacción real en la app de demo o generador sintético.
+remittance_continue_later_clicked,experience_version,required,string,,Versión de la experiencia de envíos.
+remittance_continue_later_clicked,device_type,required,string,mobile|desktop,Layout en uso (viewport < 768 px = mobile). Complementa las propiedades nativas del SDK.
+remittance_continue_later_clicked,kyc_status,required,string,not_started|pending|manual_review|approved|rejected,Estado de verificación del usuario al momento del evento.
+remittance_continue_later_clicked,customer_type,required,string,new_account|existing_account|anonymous,"Cuenta creada con el registro actual, cliente existente o visitante sin cuenta."
+remittance_continue_later_clicked,origin_country,required,string,CL|CO|PE|AR|MX,País de origen (ISO 3166-1 alfa-2).
+remittance_continue_later_clicked,destination_country,required,string,CL|CO|PE|AR|MX|VE,País de destino (ISO 3166-1 alfa-2).
+remittance_continue_later_clicked,corridor,required,string,,"Corredor ORIGEN_DESTINO, p. ej. CL_CO."
+remittance_continue_later_clicked,source_currency,required,string,CLP|COP|PEN|ARS|MXN,Moneda de origen (ISO 4217).
+remittance_continue_later_clicked,destination_currency,required,string,CLP|COP|PEN|ARS|MXN|VES,Moneda de destino (ISO 4217).
+remittance_continue_later_clicked,market,required,string,chile_outbound|colombia_outbound|peru_outbound|mexico_outbound|argentina_outbound,Mercado emisor que registra el ingreso.
+remittance_continue_later_clicked,abandonment_step,required,string,calculator|beneficiary|delivery_method|payment_method|review|processing|result|kyc,Paso en el que el usuario abandona o pausa.
+remittance_continue_later_clicked,time_in_step_ms,required,number,,Tiempo desde que se entró al paso hasta el evento.
+remittance_continue_later_clicked,quote_id,optional,string,,Id de la cotización vigente. Cada cotización o recotización válida tiene un id nuevo.
+remittance_continue_later_clicked,send_amount_usd,optional,number,,send_amount / tipo de referencia USD de la moneda de origen. Principal: NO es revenue.
+remittance_continue_later_clicked,amount_band,optional,string,0_50|51_100|101_500|501_1000|1001_5000|5000_plus|unknown,Banda de send_amount_usd (mismas bandas del tracking existente).
