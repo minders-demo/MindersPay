@@ -26,6 +26,8 @@ export const PUBLIC_SCREENS: Screen[] = [
   'kyc_review',
   'pin_create',
   'welcome',
+  // Cotización pública de envíos internacionales (no requiere sesión).
+  'remittance_calculator',
 ];
 
 function setSessionActive(active: boolean): void {

@@ -24,6 +24,7 @@ import {
 import { clearIntegrationEntries, type IntegrationEntry, type IntegrationStatus } from '../utils/integrationLog';
 import { logoutDemoSession, resumeSessionAfterLogin } from '../utils/session';
 import { useBrazeState, useIntegrationLog } from '../components/braze/useBrazeState';
+import { RemittanceQaPanel } from './remittances/RemittanceQaPanel';
 
 const STATUS_META: Record<IntegrationStatus, { label: string; className: string; icon: React.ReactNode }> = {
   local: { label: 'Registrado localmente', className: 'text-brand-gray', icon: <CircleDashed className="w-3.5 h-3.5" /> },
@@ -260,6 +261,8 @@ export function IntegrationConsoleScreen({ navigate }: { navigate: (s: Screen) =
           </div>
         </div>
       </section>
+
+      <RemittanceQaPanel />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
         {/* ── Amplitude ───────────────────────────────────── */}

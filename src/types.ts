@@ -50,22 +50,32 @@ export type Screen =
   | 'catalog'
   | 'profile'
   | 'pay_services'
-  | 'integration_console';
+  | 'integration_console'
+  // Envíos internacionales
+  | 'remittance_calculator'
+  | 'remittance_beneficiary'
+  | 'remittance_delivery'
+  | 'remittance_payment'
+  | 'remittance_review'
+  | 'remittance_processing'
+  | 'remittance_history';
 
 export interface TransferData {
   amount: string;
   recipient: string;
-  successType?: 'transfer' | 'pin' | 'credit' | 'pay_services' | 'mobile_topup' | 'topup';
+  successType?: 'transfer' | 'pin' | 'credit' | 'pay_services' | 'mobile_topup' | 'topup' | 'remittance';
   /** true cuando el usuario regresa desde la confirmación para editar la transferencia. */
   editing?: boolean;
   /** Cómo se diligenció el destinatario (solo navegación local, no se envía). */
   recipientMethod?: 'contact_selected' | 'manual_input';
+  /** Envíos internacionales: operación a mostrar en éxito o detalle. */
+  remittanceId?: string;
 }
 
 export interface Movement {
   id: string;
-  type: "transfer_out" | "transfer_in" | "purchase";
-  status: "completed" | "pending";
+  type: "transfer_out" | "transfer_in" | "purchase" | "remittance_out";
+  status: "completed" | "pending" | "processing" | "failed";
   amount: number;
   formattedAmount: string;
   recipientName: string;
@@ -75,4 +85,8 @@ export interface Movement {
   dateLabel: string;
   timeLabel: string;
   operationNumber: string;
+  /** Envíos internacionales: id de la remesa (abre su detalle). */
+  remittanceId?: string;
+  /** false si el movimiento no afecta el saldo en USD (p. ej. pagado con tarjeta). */
+  affectsBalance?: boolean;
 }

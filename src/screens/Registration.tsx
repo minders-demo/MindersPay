@@ -13,9 +13,45 @@ import {
   trackPinCreated,
   trackOnboardingCompleted,
   trackOnboardingCtaClicked,
+  trackKycErrorShown,
+  trackKycHelpOpened,
   identifyUserByPhone,
+  updateUserProperties,
 } from '../utils/amplitude';
 import { isValidE164Phone, normalizePhoneToE164 } from '../utils/userId';
+import { KYC_SCENARIOS } from '../remittances/config';
+import { getKycAttempt, getQaConfig, registerKycAttempt, shouldKycStageFail } from '../remittances/qa';
+import { consumeKycReturnScreen, markAccountCreated, setKycStatus } from '../remittances/kycStatus';
+import { consumeResumeScreen } from '../remittances/store';
+
+// ─── Escenarios KYC controlados (QA / demo) ─────────────────────────────────
+// Sin escenario configurado (por defecto) el KYC se comporta exactamente igual
+// que antes. Ver src/remittances/qa.ts.
+const KYC_ERROR_COPY: Record<string, { title: string; body: string; cta: string }> = {
+  document_invalid: { title: 'Documento no válido', body: 'El documento no corresponde a una identificación aceptada. Usa tu documento de identidad vigente.', cta: 'Tomar la foto otra vez' },
+  document_unreadable: { title: 'No pudimos leer tu documento', body: 'La foto salió con reflejos o desenfocada. Apóyalo sobre una superficie plana y con buena luz.', cta: 'Tomar la foto otra vez' },
+  selfie_blurry: { title: 'Tu selfie salió borrosa', body: 'Mantén el celular quieto, a la altura de tu rostro y en un lugar iluminado.', cta: 'Tomar la selfie otra vez' },
+  document_number_mismatch: { title: 'El número de documento no coincide', body: 'El número que ingresaste no coincide con el de la foto. Revisa tus datos e intenta de nuevo.', cta: 'Reintentar validación' },
+  validation_service_error: { title: 'No pudimos validar tu identidad', body: 'Hubo un problema temporal con el servicio de validación. Intenta de nuevo.', cta: 'Reintentar validación' },
+};
+
+function KycErrorPanel({ code, stage, onRetry }: { code: string; stage: 'document' | 'selfie' | 'validation'; onRetry: () => void }) {
+  const copy = KYC_ERROR_COPY[code] ?? KYC_ERROR_COPY.validation_service_error;
+  const [helpOpen, setHelpOpen] = useState(false);
+  return (
+    <div className="bg-red-400/10 border border-red-400/20 rounded-2xl p-6 mb-8 text-left" role="alert" data-guide-anchor="kyc-error" id="kyc-error">
+      <p className="text-white font-semibold mb-1">{copy.title}</p>
+      <p className="text-sm text-brand-gray mb-4">{copy.body}</p>
+      {helpOpen && <p className="text-xs text-brand-gray mb-4">Consejo: evita fondos con patrones, quita fundas o protectores y asegúrate de que se vean las cuatro esquinas.</p>}
+      <div className="flex gap-3">
+        <button onClick={onRetry} className="flex-1 h-11 bg-brand-orange hover:bg-orange-600 text-white rounded-xl font-semibold text-sm">{copy.cta}</button>
+        {!helpOpen && (
+          <button onClick={() => { setHelpOpen(true); trackKycHelpOpened(stage, code, getKycAttempt(stage)); }} className="h-11 px-4 bg-brand-card border border-brand-border text-white rounded-xl text-sm font-semibold">Ayuda</button>
+        )}
+      </div>
+    </div>
+  );
+}
 
 export function RegisterPhoneScreen({ navigate }: { navigate: (s: Screen) => void }) {
   // Prefill opcional desde la Integration Console ("Nuevo usuario de demostración").
@@ -57,6 +93,12 @@ export function RegisterPhoneScreen({ navigate }: { navigate: (s: Screen) => voi
 
     // Después de identificar: el celular se guarda en el perfil correcto de Braze.
     updateUser({ phone: fullPhone });
+
+    // Hito "cuenta creada" (aditivo): fecha de creación, una sola vez.
+    const accountCreatedAt = markAccountCreated();
+    if (accountCreatedAt) {
+      updateUserProperties({ setOnce: { account_created_at: accountCreatedAt } });
+    }
 
     trackPhoneSubmitted(normalizedCountryCode || 'full_phone_input');
     navigate('register_data');
@@ -233,9 +275,25 @@ export function RegisterDataScreen({ navigate }: { navigate: (s: Screen) => void
 }
 
 export function KycDocScreen({ navigate }: { navigate: (s: Screen) => void }) {
+  const [errorCode, setErrorCode] = useState<string | null>(null);
+
   useEffect(() => {
     trackKycDocumentViewed();
+    // KYC iniciado: estado pendiente (aditivo, lifecycle).
+    if (setKycStatus('pending')) updateUserProperties({ set: { kyc_status: 'pending' } });
   }, []);
+
+  const handleContinue = () => {
+    if (shouldKycStageFail('document')) {
+      const code = KYC_SCENARIOS[getQaConfig().kycScenario].errorCode ?? 'document_invalid';
+      registerKycAttempt('document');
+      setErrorCode(code);
+      trackKycErrorShown(code, code === 'document_unreadable' ? 'document_image_quality' : 'document_not_accepted', 0, 'document');
+      return;
+    }
+    trackKycDocumentUploaded('front', getKycAttempt('document'));
+    navigate('kyc_selfie');
+  };
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-brand-bg overflow-hidden">
@@ -249,14 +307,16 @@ export function KycDocScreen({ navigate }: { navigate: (s: Screen) => void }) {
             <p className="text-brand-gray text-sm">Necesitamos una foto del frente y dorso de tu DNI para cumplir con las regulaciones financieras.</p>
           </header>
           
-          <div className="bg-brand-sidebar border border-brand-border rounded-2xl p-6 mb-8">
+          {errorCode && <KycErrorPanel code={errorCode} stage="document" onRetry={() => setErrorCode(null)} />}
+
+          <div className="bg-brand-sidebar border border-brand-border rounded-2xl p-6 mb-8" data-amp-block="">
             <div className="aspect-[1.58/1] bg-brand-card border-2 border-dashed border-brand-gray/30 rounded-xl flex flex-col items-center justify-center text-brand-gray hover:border-brand-orange hover:text-brand-orange transition-colors cursor-pointer group">
               <svg className="w-8 h-8 mb-2 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
               <span className="text-sm font-medium">Tomar foto del frente</span>
             </div>
           </div>
           
-          <button onClick={() => { trackKycDocumentUploaded('front'); navigate('kyc_selfie'); }} className="w-full h-11 bg-brand-orange hover:bg-orange-600 text-white rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2">
+          <button onClick={handleContinue} disabled={Boolean(errorCode)} className="w-full h-11 bg-brand-orange hover:bg-orange-600 disabled:opacity-40 disabled:cursor-not-allowed text-white rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2">
             Continuar
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
           </button>
@@ -267,9 +327,22 @@ export function KycDocScreen({ navigate }: { navigate: (s: Screen) => void }) {
 }
 
 export function KycSelfieScreen({ navigate }: { navigate: (s: Screen) => void }) {
+  const [errorCode, setErrorCode] = useState<string | null>(null);
+
   useEffect(() => {
     trackKycSelfieViewed();
   }, []);
+
+  const handleContinue = () => {
+    if (shouldKycStageFail('selfie')) {
+      registerKycAttempt('selfie');
+      setErrorCode('selfie_blurry');
+      trackKycErrorShown('selfie_blurry', 'selfie_image_quality', 0, 'selfie');
+      return;
+    }
+    trackKycSelfieUploaded(getKycAttempt('selfie'));
+    navigate('kyc_review');
+  };
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-brand-bg overflow-hidden">
@@ -283,14 +356,16 @@ export function KycSelfieScreen({ navigate }: { navigate: (s: Screen) => void })
             <p className="text-brand-gray text-sm">Asegúrate de estar en un lugar bien iluminado y de que tu rostro se vea claramente.</p>
           </header>
           
-          <div className="bg-brand-sidebar border border-brand-border rounded-2xl p-6 mb-8">
+          {errorCode && <KycErrorPanel code={errorCode} stage="selfie" onRetry={() => setErrorCode(null)} />}
+
+          <div className="bg-brand-sidebar border border-brand-border rounded-2xl p-6 mb-8" data-amp-block="">
             <div className="w-48 h-48 mx-auto bg-brand-card border-2 border-dashed border-brand-gray/30 rounded-full flex flex-col items-center justify-center text-brand-gray hover:border-brand-orange hover:text-brand-orange transition-colors cursor-pointer group">
               <svg className="w-8 h-8 mb-2 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
               <span className="text-sm font-medium">Tomar selfie</span>
             </div>
           </div>
           
-          <button onClick={() => { trackKycSelfieUploaded(); navigate('kyc_review'); }} className="w-full h-11 bg-brand-orange hover:bg-orange-600 text-white rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2">
+          <button onClick={handleContinue} disabled={Boolean(errorCode)} className="w-full h-11 bg-brand-orange hover:bg-orange-600 disabled:opacity-40 disabled:cursor-not-allowed text-white rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2">
             Continuar
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
           </button>
@@ -301,9 +376,44 @@ export function KycSelfieScreen({ navigate }: { navigate: (s: Screen) => void })
 }
 
 export function KycReviewScreen({ navigate }: { navigate: (s: Screen) => void }) {
+  const scenario = getQaConfig().kycScenario;
+  const [outcome, setOutcome] = useState<null | { kind: 'error'; code: string } | { kind: 'manual_review' } | { kind: 'rejected' }>(null);
+
   useEffect(() => {
     trackKycValidationStarted();
   }, []);
+
+  /** Después del KYC: vuelve al envío si se inició desde ahí; si no, sigue el registro. */
+  const continueAfterKyc = () => {
+    const returnTo = consumeKycReturnScreen() as Screen | null;
+    navigate(returnTo ?? 'pin_create');
+  };
+
+  const handleValidate = () => {
+    const retryCount = getKycAttempt('validation');
+    if (shouldKycStageFail('validation')) {
+      registerKycAttempt('validation');
+      if (scenario === 'manual_review') {
+        trackKycValidationResult('manual_review', retryCount);
+        setKycStatus('manual_review');
+        setOutcome({ kind: 'manual_review' });
+        return;
+      }
+      if (scenario === 'rejected') {
+        trackKycValidationResult('failed', retryCount, 'identity_not_verified');
+        setKycStatus('rejected');
+        setOutcome({ kind: 'rejected' });
+        return;
+      }
+      const code = KYC_SCENARIOS[scenario].errorCode ?? 'validation_service_error';
+      trackKycErrorShown(code, code === 'document_number_mismatch' ? 'document_number_mismatch' : 'validation_service_unavailable', retryCount, 'validation');
+      setOutcome({ kind: 'error', code });
+      return;
+    }
+    trackKycValidationResult('success', retryCount);
+    setKycStatus('approved');
+    continueAfterKyc();
+  };
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-brand-bg overflow-hidden">
@@ -333,9 +443,31 @@ export function KycReviewScreen({ navigate }: { navigate: (s: Screen) => void })
             </div>
           </div>
           
-          <button onClick={() => { trackKycValidationResult('success'); navigate('pin_create'); }} className="w-full mt-12 h-11 bg-brand-card hover:bg-brand-border border border-brand-border text-white rounded-xl font-semibold text-sm transition-all">
-            Simular validación exitosa
-          </button>
+          {outcome?.kind === 'error' && (
+            <div className="mt-8">
+              <KycErrorPanel code={outcome.code} stage="validation" onRetry={() => { setOutcome(null); handleValidate(); }} />
+            </div>
+          )}
+          {outcome?.kind === 'manual_review' && (
+            <div className="mt-8 bg-yellow-400/10 border border-yellow-400/20 rounded-2xl p-6 text-left" role="status">
+              <p className="text-white font-semibold mb-1">Tu verificación quedó en revisión</p>
+              <p className="text-sm text-brand-gray mb-4">Un analista revisará tus documentos. Puedes seguir configurando tu cuenta; te avisaremos cuando esté aprobada.</p>
+              <button onClick={continueAfterKyc} className="w-full h-11 bg-brand-orange hover:bg-orange-600 text-white rounded-xl font-semibold text-sm">Continuar</button>
+            </div>
+          )}
+          {outcome?.kind === 'rejected' && (
+            <div className="mt-8 bg-red-400/10 border border-red-400/20 rounded-2xl p-6 text-left" role="alert" data-guide-anchor="kyc-error">
+              <p className="text-white font-semibold mb-1">No pudimos verificar tu identidad</p>
+              <p className="text-sm text-brand-gray mb-4">Vuelve a intentarlo con fotos nítidas de tu documento y una selfie bien iluminada.</p>
+              <button onClick={() => navigate('kyc_doc')} className="w-full h-11 bg-brand-orange hover:bg-orange-600 text-white rounded-xl font-semibold text-sm">Reintentar verificación</button>
+            </div>
+          )}
+
+          {!outcome && (
+            <button onClick={handleValidate} className="w-full mt-12 h-11 bg-brand-card hover:bg-brand-border border border-brand-border text-white rounded-xl font-semibold text-sm transition-all">
+              {scenario === 'none' ? 'Simular validación exitosa' : 'Simular validación'}
+            </button>
+          )}
         </div>
       </main>
     </div>
@@ -423,7 +555,7 @@ export function WelcomeScreen({ navigate }: { navigate: (s: Screen) => void }) {
         <h1 className="text-4xl font-bold text-white tracking-tight mb-4">¡Hola, {user.firstName}!</h1>
         <p className="text-brand-gray text-lg mb-12">Tu cuenta de Minders Pay está lista para usar. Comienza a disfrutar de todas las ventajas de tu nueva billetera.</p>
         
-        <button onClick={() => { trackOnboardingCtaClicked(); navigate('dashboard'); }} className="w-full h-14 bg-brand-orange hover:bg-orange-600 text-white rounded-xl font-bold text-base transition-all shadow-lg shadow-brand-orange/20">
+        <button onClick={() => { trackOnboardingCtaClicked(); navigate((consumeResumeScreen() as Screen | null) ?? 'dashboard'); }} className="w-full h-14 bg-brand-orange hover:bg-orange-600 text-white rounded-xl font-bold text-base transition-all shadow-lg shadow-brand-orange/20">
           Ir a mi cuenta
         </button>
       </div>

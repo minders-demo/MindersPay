@@ -55,6 +55,13 @@ import { ProfileScreen } from './screens/Profile';
 import { PayServicesScreen } from './screens/PayServices';
 import { DashboardLayout } from './components/Layout';
 import { IntegrationConsoleScreen } from './screens/IntegrationConsole';
+import { RemittanceCalculatorScreen } from './screens/remittances/RemittanceCalculator';
+import { RemittanceBeneficiaryScreen } from './screens/remittances/RemittanceBeneficiary';
+import { RemittanceDeliveryScreen } from './screens/remittances/RemittanceDelivery';
+import { RemittancePaymentScreen } from './screens/remittances/RemittancePayment';
+import { RemittanceReviewScreen } from './screens/remittances/RemittanceReview';
+import { RemittanceProcessingScreen } from './screens/remittances/RemittanceProcessing';
+import { RemittanceHistoryScreen } from './screens/remittances/RemittanceHistory';
 
 // --- Hash Routing Helpers ---
 
@@ -71,6 +78,9 @@ const VALID_SCREENS: Screen[] = [
   'credit_offer', 'pocket_detail', 'create_pocket', 'savings_hub',
   'referrals', 'benefits', 'ai_support', 'security', 'catalog', 'profile',
   'pay_services', 'integration_console',
+  'remittance_calculator', 'remittance_beneficiary', 'remittance_delivery',
+  'remittance_payment', 'remittance_review', 'remittance_processing',
+  'remittance_history',
 ];
 
 /** Pantallas del embudo de transferencia (salir de ellas = abandono explícito). */
@@ -217,6 +227,16 @@ function MainContent() {
       case 'profile': return <DashboardLayout current="profile" navigate={navigate}><ProfileScreen navigate={navigate} /></DashboardLayout>;
       case 'pay_services': return <DashboardLayout current="pay_services" navigate={navigate}><PayServicesScreen navigate={navigate} /></DashboardLayout>;
       case 'integration_console': return <DashboardLayout current="integration_console" navigate={navigate}><IntegrationConsoleScreen navigate={navigate} /></DashboardLayout>;
+      // Envíos internacionales. La calculadora también es pública (sin sesión).
+      case 'remittance_calculator': return hasActiveSession()
+        ? <DashboardLayout current="remittance_calculator" navigate={navigate}><RemittanceCalculatorScreen navigate={navigate} /></DashboardLayout>
+        : <RemittanceCalculatorScreen navigate={navigate} />;
+      case 'remittance_beneficiary': return <DashboardLayout current="remittance_beneficiary" navigate={navigate}><RemittanceBeneficiaryScreen navigate={navigate} /></DashboardLayout>;
+      case 'remittance_delivery': return <DashboardLayout current="remittance_delivery" navigate={navigate}><RemittanceDeliveryScreen navigate={navigate} /></DashboardLayout>;
+      case 'remittance_payment': return <DashboardLayout current="remittance_payment" navigate={navigate}><RemittancePaymentScreen navigate={navigate} /></DashboardLayout>;
+      case 'remittance_review': return <DashboardLayout current="remittance_review" navigate={navigate}><RemittanceReviewScreen navigate={navigate} /></DashboardLayout>;
+      case 'remittance_processing': return <DashboardLayout current="remittance_processing" navigate={navigate}><RemittanceProcessingScreen navigate={navigate} data={transferData} /></DashboardLayout>;
+      case 'remittance_history': return <DashboardLayout current="remittance_history" navigate={navigate}><RemittanceHistoryScreen navigate={navigate} /></DashboardLayout>;
       default: return <LoginScreen navigate={navigate} />;
     }
   };

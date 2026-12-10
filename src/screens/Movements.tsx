@@ -1,13 +1,14 @@
 import React, { useEffect, useRef } from 'react';
-import { Screen, Movement } from '../types';
+import { Screen, Movement, TransferData } from '../types';
 import { useMovements } from '../context/MovementsContext';
 import { formatUSD } from '../utils/format';
 import { trackMovementsViewed } from '../utils/amplitude';
 
-export function MovementsScreen({ navigate }: { navigate: (s: Screen) => void }) {
+export function MovementsScreen({ navigate }: { navigate: (s: Screen, d?: TransferData) => void }) {
   const { transactions } = useMovements();
   const ingresos = transactions.filter(m => m.type === 'transfer_in').reduce((acc, m) => acc + m.amount, 0);
-  const egresos = transactions.filter(m => m.type === 'transfer_out' || m.type === 'purchase').reduce((acc, m) => acc + m.amount, 0);
+  // Envíos al exterior: solo cuentan los débitos reales del saldo en USD.
+  const egresos = transactions.filter(m => m.type === 'transfer_out' || m.type === 'purchase' || (m.type === 'remittance_out' && m.affectsBalance)).reduce((acc, m) => acc + m.amount, 0);
   const balance = ingresos - egresos;
   const hasTracked = useRef(false);
 
@@ -89,9 +90,9 @@ export function MovementsScreen({ navigate }: { navigate: (s: Screen) => void })
           <h3 className="text-xs font-bold text-brand-gray uppercase tracking-[0.1em] mb-4">Movimientos Recientes</h3>
           <div className="bg-brand-sidebar border border-brand-border rounded-[14px] overflow-hidden shadow-lg">
             {transactions.map((item) => (
-              <div key={item.id} onClick={() => navigate('transaction_detail')} className="flex items-center justify-between p-4 hover:bg-brand-card/50 transition-colors cursor-pointer border-b border-brand-border/30 last:border-0">
+              <div key={item.id} onClick={() => item.remittanceId ? navigate('transaction_detail', { amount: String(item.amount), recipient: item.recipientName, remittanceId: item.remittanceId }) : navigate('transaction_detail')} className="flex items-center justify-between p-4 hover:bg-brand-card/50 transition-colors cursor-pointer border-b border-brand-border/30 last:border-0">
                 <div className="flex items-center gap-4">
-                  <div className={`w-10 h-10 rounded-full bg-brand-card flex items-center justify-center ${item.type === 'transfer_out' ? 'text-brand-orange' : item.type === 'transfer_in' ? 'text-green-400' : 'text-brand-gray'}`}>
+                  <div className={`w-10 h-10 rounded-full bg-brand-card flex items-center justify-center ${item.type === 'transfer_out' || item.type === 'remittance_out' ? 'text-brand-orange' : item.type === 'transfer_in' ? 'text-green-400' : 'text-brand-gray'}`}>
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 2v20 m5-17l-5-3-5 3 m5 14l-5 3-5-3"></path><rect width="12" height="12" x="6" y="6" rx="2"></rect></svg>
                   </div>
                   <div>
@@ -100,8 +101,8 @@ export function MovementsScreen({ navigate }: { navigate: (s: Screen) => void })
                   </div>
                 </div>
                 <div className="text-right">
-                  <p className={`text-sm font-mono font-bold ${item.type === 'transfer_out' || item.type === 'purchase' ? 'text-red-400' : 'text-green-400'}`}>{item.formattedAmount}</p>
-                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-green-400/15 text-green-400 text-[11px] font-medium mt-1">{item.status === 'completed' ? 'Completado' : 'Pendiente'}</span>
+                  <p className={`text-sm font-mono font-bold ${item.status === 'failed' ? 'text-brand-gray line-through' : item.type === 'transfer_out' || item.type === 'purchase' || item.type === 'remittance_out' ? 'text-red-400' : 'text-green-400'}`}>{item.formattedAmount}</p>
+                  <span className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-medium mt-1 ${item.status === 'completed' ? 'bg-green-400/15 text-green-400' : item.status === 'failed' ? 'bg-red-400/15 text-red-400' : 'bg-yellow-400/15 text-yellow-400'}`}>{item.status === 'completed' ? 'Completado' : item.status === 'failed' ? 'Fallido' : item.status === 'processing' ? 'En proceso' : 'Pendiente'}</span>
                 </div>
               </div>
             ))}

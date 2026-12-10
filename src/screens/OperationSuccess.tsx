@@ -8,12 +8,13 @@ import {
   trackPayServiceCompleted,
   trackMobileTopupCompleted,
 } from '../utils/amplitude';
+import { RemittanceSuccessView } from './remittances/RemittanceHistory';
 
 export function OperationSuccessScreen({
   navigate,
   data,
 }: {
-  navigate: (s: Screen) => void;
+  navigate: (s: Screen, d?: TransferData) => void;
   data?: TransferData;
 }) {
   const { getLatestTransaction } = useMovements();
@@ -105,6 +106,12 @@ export function OperationSuccessScreen({
       hasTracked.current = true;
     }
   }, []);
+
+  // Envíos internacionales: comprobante propio. El tracking de esta pantalla
+  // no aplica (remittance_completed se registra al terminar el procesamiento).
+  if (successType === 'remittance') {
+    return <RemittanceSuccessView navigate={navigate} remittanceId={data?.remittanceId} />;
+  }
 
   const getOperationTitle = () => {
     if (isPayServicesSuccess) {

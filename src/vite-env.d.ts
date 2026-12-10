@@ -14,7 +14,12 @@ interface ImportMetaEnv {
   readonly VITE_BRAZE_ALLOW_USER_JS?: string;
   /** 'true' activa el logging del SDK de Braze en la consola del navegador. */
   readonly VITE_BRAZE_LOGGING?: string;
+  /** Versión del build enviada como app_version (por defecto, package.json). */
+  readonly VITE_APP_VERSION?: string;
 }
+
+/** Inyectado por vite.config.ts (define). */
+declare const __APP_VERSION__: string;
 
 interface ImportMeta {
   readonly env: ImportMetaEnv;

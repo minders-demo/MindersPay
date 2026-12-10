@@ -1,5 +1,6 @@
 import React from 'react';
 import { Screen } from '../types';
+import { setEntryPoint } from '../remittances/store';
 
 export function ProductsScreen({ navigate }: { navigate: (s: Screen) => void }) {
   return (
@@ -20,6 +21,16 @@ export function ProductsScreen({ navigate }: { navigate: (s: Screen) => void }) 
           <h3 className="text-xl font-bold text-white mb-2">Tarjetas</h3>
           <p className="text-sm text-brand-gray mb-6 flex-1">Gestiona tus tarjetas físicas y virtuales. Bloquea, desbloquea y revisa tus límites al instante.</p>
           <button onClick={() => navigate('cards')} className="w-full h-11 bg-brand-card hover:bg-brand-border border border-brand-border rounded-xl text-sm font-semibold text-white transition-colors">Ver mis tarjetas</button>
+        </div>
+
+        {/* Envíos internacionales */}
+        <div className="bg-brand-sidebar border border-brand-border rounded-[20px] p-6 shadow-lg flex flex-col">
+          <div className="w-12 h-12 bg-brand-orange/10 rounded-2xl flex items-center justify-center text-brand-orange mb-6">
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0zM3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 014 9 15 15 0 01-4 9 15 15 0 01-4-9 15 15 0 014-9z"></path></svg>
+          </div>
+          <h3 className="text-xl font-bold text-white mb-2">Envíos al exterior</h3>
+          <p className="text-sm text-brand-gray mb-6 flex-1">Envía dinero a Colombia, Perú, Venezuela, México, Argentina y Chile. Ves el tipo de cambio y el costo total antes de enviar.</p>
+          <button onClick={() => { setEntryPoint('products_catalog'); navigate('remittance_calculator'); }} className="w-full h-11 bg-brand-card hover:bg-brand-border border border-brand-border rounded-xl text-sm font-semibold text-white transition-colors">Enviar al exterior</button>
         </div>
 
         {/* Créditos */}

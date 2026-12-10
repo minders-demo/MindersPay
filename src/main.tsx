@@ -4,6 +4,13 @@ import App from './App.tsx';
 import './index.css';
 import { initAmplitude, fetchFeatureVariants, restoreIdentity } from './utils/amplitude';
 import { initBraze } from './utils/braze';
+import { applyQaFromUrl } from './remittances/qa';
+import { installIdentityListener } from './remittances/store';
+
+// Envíos internacionales: escenarios QA recibidos por URL (no-op si no hay) y
+// transferencia del intento anónimo al usuario cuando se identifica.
+applyQaFromUrl();
+installIdentityListener();
 
 // Inicializar Amplitude
 initAmplitude();

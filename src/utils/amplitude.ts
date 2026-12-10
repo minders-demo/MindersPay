@@ -22,12 +22,16 @@ import {
   logIntegration,
   updateIntegrationEntry,
 } from './integrationLog';
+import { amountBand } from './amountBand';
+import { REMITTANCE_EVENT_NAMES } from '../remittances/trackingPlan';
 
 // ─── Configuración ───────────────────────────────────────────────────────────
 const AMPLITUDE_API_KEY = '84ace0d2f36082f53ba6988af698a0b6';
 const AMPLITUDE_DEPLOYMENT_KEY = 'client-e5i3wQyD63cEbl6DpKNbGDhq4sg3Xmfh';
 const EVENT_SCHEMA_VERSION = '1.0.0';
-const APP_VERSION = '0.0.0';
+// Versión del build: VITE_APP_VERSION o, por defecto, "version" de package.json
+// ('0.0.0'), para no alterar el valor que ya reciben los eventos existentes.
+const APP_VERSION = __APP_VERSION__;
 const SYNTHETIC_DATA = true;
 const DEBUG_TRACKING = false;
 
@@ -37,6 +41,8 @@ type EventProperties = Record<string, unknown>;
 
 type AmplitudeIdentify = {
   set: (key: string, value: Primitive) => AmplitudeIdentify;
+  setOnce: (key: string, value: Primitive) => AmplitudeIdentify;
+  add: (key: string, value: number) => AmplitudeIdentify;
 };
 
 type AmplitudeGlobal = {
@@ -84,6 +90,7 @@ const APPROVED_EVENTS = [
   'kyc_validation_started',
   'kyc_validation_result',
   'kyc_error_shown',
+  'kyc_help_opened',
 
   // Transferencias
   'transfer_started',
@@ -119,7 +126,13 @@ const APPROVED_EVENTS = [
 ] as const;
 
 type ApprovedEventName = (typeof APPROVED_EVENTS)[number];
-const APPROVED_EVENT_SET = new Set<string>(APPROVED_EVENTS);
+
+// Envíos internacionales: el catálogo y la matriz de propiedades viven en
+// src/remittances/trackingPlan.ts y se suman aquí a la barrera central.
+const APPROVED_EVENT_SET = new Set<string>([
+  ...APPROVED_EVENTS,
+  ...REMITTANCE_EVENT_NAMES,
+]);
 
 const CREDIT_EVENTS = new Set<string>([
   'Credit Simulation Started',
@@ -333,17 +346,6 @@ function flowDurationSeconds(flowName: string): number | undefined {
   if (!flow) return undefined;
 
   return Math.max(0, Math.round((Date.now() - flow.startedAt) / 1000));
-}
-
-function amountBand(amount: number): string {
-  if (!Number.isFinite(amount) || amount < 0) return 'unknown';
-  if (amount <= 50) return '0_50';
-  if (amount <= 100) return '51_100';
-  if (amount <= 500) return '101_500';
-  if (amount <= 1000) return '501_1000';
-  if (amount <= 5000) return '1001_5000';
-
-  return '5000_plus';
 }
 
 function cleanProperties(properties: EventProperties): EventProperties {
@@ -910,7 +912,8 @@ export function trackKycDocumentViewed(): void {
 }
 
 export function trackKycDocumentUploaded(
-  side: 'front' | 'back'
+  side: 'front' | 'back',
+  retryCount = 0
 ): void {
   safeTrack('kyc_document_uploaded', {
     ...flowContext('onboarding'),
@@ -930,7 +933,7 @@ export function trackKycDocumentUploaded(
 
     status: 'uploaded',
 
-    retry_count: 0,
+    retry_count: retryCount,
 
     product_area: 'kyc',
   });
@@ -955,7 +958,7 @@ export function trackKycSelfieViewed(): void {
   });
 }
 
-export function trackKycSelfieUploaded(): void {
+export function trackKycSelfieUploaded(retryCount = 0): void {
   safeTrack('kyc_selfie_uploaded', {
     ...flowContext('onboarding'),
 
@@ -968,7 +971,7 @@ export function trackKycSelfieUploaded(): void {
 
     status: 'uploaded',
 
-    retry_count: 0,
+    retry_count: retryCount,
 
     product_area: 'kyc',
   });
@@ -997,7 +1000,9 @@ export function trackKycValidationResult(
   status:
     | 'success'
     | 'failed'
-    | 'manual_review'
+    | 'manual_review',
+  retryCount = 0,
+  reasonOverride?: string
 ): void {
   const mappedStatus =
     status === 'success'
@@ -1020,11 +1025,12 @@ export function trackKycValidationResult(
     status: mappedStatus,
 
     reason:
-      status === 'success'
+      reasonOverride ??
+      (status === 'success'
         ? 'validation_passed'
-        : 'validation_not_passed',
+        : 'validation_not_passed'),
 
-    retry_count: 0,
+    retry_count: retryCount,
 
     product_area: 'kyc',
   });
@@ -1033,20 +1039,35 @@ export function trackKycValidationResult(
     kyc_status: mappedStatus,
     registration_step: 'kyc_completed',
   });
+
+  // Aditivo (lifecycle): fecha de aprobación, solo la primera vez.
+  if (mappedStatus === 'approved') {
+    updateUserProperties({
+      setOnce: { kyc_approved_at: new Date().toISOString() },
+    });
+  }
 }
+
+const KYC_STAGE_STEPS = {
+  document: { step_name: 'kyc_document', step_order: 3 },
+  selfie: { step_name: 'kyc_selfie', step_order: 4 },
+  validation: { step_name: 'kyc_validation', step_order: 5 },
+} as const;
 
 export function trackKycErrorShown(
   errorCode: string,
   reason: string,
-  retryCount = 0
+  retryCount = 0,
+  // Aditivo: etapa en la que se muestra el error. Por defecto, la validación
+  // (comportamiento y propiedades históricas sin cambios).
+  stage: keyof typeof KYC_STAGE_STEPS = 'validation'
 ): void {
   safeTrack('kyc_error_shown', {
     ...flowContext('onboarding'),
 
-    step_name: 'kyc_validation',
-    step_order: 5,
+    ...KYC_STAGE_STEPS[stage],
 
-    kyc_stage: 'validation',
+    kyc_stage: stage,
 
     provider: 'demo_kyc',
 
@@ -1055,6 +1076,29 @@ export function trackKycErrorShown(
 
     error_code: errorCode,
     reason,
+
+    retry_count: retryCount,
+
+    product_area: 'kyc',
+  });
+}
+
+/** Aditivo: el usuario abre la ayuda contextual desde un error de KYC. */
+export function trackKycHelpOpened(
+  stage: keyof typeof KYC_STAGE_STEPS,
+  errorCode: string,
+  retryCount = 0
+): void {
+  safeTrack('kyc_help_opened', {
+    ...flowContext('onboarding'),
+
+    ...KYC_STAGE_STEPS[stage],
+
+    kyc_stage: stage,
+
+    provider: 'demo_kyc',
+
+    error_code: errorCode,
 
     retry_count: retryCount,
 
@@ -1505,6 +1549,77 @@ export function trackPocketCreated(
 ): void {}
 
 export function trackProfileViewed(): void {}
+
+// =============================================================================
+// API GOBERNADA PARA MÓDULOS (envíos internacionales)
+//
+// Pasa por la misma barrera central (allowlist, propiedades comunes, Braze,
+// Integration Console). La matriz evento × propiedad de remesas se aplica en
+// src/remittances/analytics.ts antes de llegar aquí.
+// =============================================================================
+
+export function trackGovernedEvent(
+  eventName: string,
+  properties: EventProperties
+): void {
+  safeTrack(eventName, properties);
+}
+
+export type UserPropertyOperations = {
+  set?: Record<string, Primitive | undefined>;
+  setOnce?: Record<string, Primitive | undefined>;
+  add?: Record<string, number | undefined>;
+};
+
+/**
+ * Identify con operaciones set / setOnce / add. Los acumulados (add) se usan
+ * solo después de una operación completada y con guardas de idempotencia.
+ */
+export function updateUserProperties(
+  operations: UserPropertyOperations
+): void {
+  const amplitude = getAmplitude();
+  const entries = {
+    set: Object.entries(operations.set ?? {}).filter(([, v]) => v !== undefined) as [string, Primitive][],
+    setOnce: Object.entries(operations.setOnce ?? {}).filter(([, v]) => v !== undefined) as [string, Primitive][],
+    add: Object.entries(operations.add ?? {}).filter(([, v]) => typeof v === 'number' && Number.isFinite(v)) as [string, number][],
+  };
+  if (entries.set.length + entries.setOnce.length + entries.add.length === 0) return;
+
+  if (!amplitude || !amplitudeInitialized) {
+    logIntegration({
+      system: 'amplitude',
+      kind: 'identity',
+      name: 'identify',
+      props: Object.fromEntries([...entries.set, ...entries.setOnce, ...entries.add]),
+      status: 'not_sent',
+      detail: 'Amplitude no está inicializado.',
+    });
+    return;
+  }
+
+  try {
+    const identify = new amplitude.Identify();
+    entries.set.forEach(([k, v]) => identify.set(k, v));
+    entries.setOnce.forEach(([k, v]) => identify.setOnce(k, v));
+    entries.add.forEach(([k, v]) => identify.add(k, v));
+    amplitude.identify(identify);
+    logIntegration({
+      system: 'amplitude',
+      kind: 'identity',
+      name: 'identify',
+      props: {
+        ...Object.fromEntries(entries.set.map(([k, v]) => [`$set.${k}`, v])),
+        ...Object.fromEntries(entries.setOnce.map(([k, v]) => [`$setOnce.${k}`, v])),
+        ...Object.fromEntries(entries.add.map(([k, v]) => [`$add.${k}`, v])),
+      },
+      status: 'sdk_queued',
+      detail: 'amplitude.identify() invocado.',
+    });
+  } catch (error) {
+    console.error('[MindersAmp] 🔴 Error en identify', error);
+  }
+}
 
 // =============================================================================
 // SOPORTE PARA LA INTEGRACIÓN (sin efectos sobre el tracking)
