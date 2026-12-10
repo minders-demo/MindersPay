@@ -408,7 +408,7 @@ function safeTrack(
   });
 
   // Distribución independiente (Tracking Layer → Braze).
-  // Braze aplica su propia allowlist de 8 eventos y no depende de Amplitude:
+  // Braze aplica su propia allowlist (BRAZE_EVENT_ALLOWLIST) y no depende de Amplitude:
   // si Amplitude no está disponible, Braze sigue recibiendo sus eventos.
   try {
     brazeLogEvent(eventName, payload);

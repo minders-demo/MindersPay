@@ -19,7 +19,7 @@ Tracking Layer  ── src/utils/amplitude.ts  (safeTrack · identifyUser)
         ├──► Amplitude (sin cambios: mismo payload, mismos eventos)
         │
         └──► src/utils/braze.ts
-               ├─ allowlist de 8 eventos + selección de propiedades
+               ├─ allowlist de 14 eventos + selección de propiedades
                ├─ 6 custom attributes con reglas de negocio
                ├─ identidad (external_id = user_id de Amplitude)
                └─ canales: IAM · Content Cards · Banners · Web Push · Email
@@ -102,7 +102,7 @@ Tracking Layer  ── src/utils/amplitude.ts  (safeTrack · identifyUser)
 
 Ver `BRAZE_TRACKING_PLAN.md`. Resumen:
 
-- Allowlist de **8 eventos**, cada uno con sus propiedades priorizadas.
+- Allowlist de **14 eventos** (8 originales + `kyc_validation_result` y 5 de envíos internacionales), cada uno con sus propiedades priorizadas. Ver BRAZE_TRACKING_PLAN.md.
 - **6 custom attributes**, que solo se envían cuando cambia el valor (`setCustomUserAttribute`).
 - `first_transaction_completed` se envía **una sola vez por usuario y navegador**.
 - `activation_started` llega a Braze una vez por sesión del navegador y nunca para usuarios ya activados. Amplitude lo sigue recibiendo en cada visita al dashboard.
@@ -125,7 +125,7 @@ Ver `BRAZE_TRACKING_PLAN.md`. Resumen:
 |---|---|
 | **In-App Messages** | `automaticallyShowInAppMessages()`: modal, slide-up, full screen y HTML (este último solo con `VITE_BRAZE_ALLOW_USER_JS=true`). z-index del SDK (9001+) por encima del layout. Ningún IAM se construye en React. |
 | **Content Cards** | `subscribeToContentCardsEvents()` (SDK ≥ 7). UI propia con imagen, título, descripción, CTA, URL, no leída, vencimiento y dismiss. Impresión cuando la tarjeta es visible (≥ 50 %, `IntersectionObserver`), una vez por carga. Clic con `logContentCardClick`, dismiss con `logCardDismissal`. Las tarjetas de control no se muestran, solo registran impresión. |
-| **Banners** | `subscribeToBannersEvents()` + `requestBannersRefresh()` + `insertBanner()`. Placements `minders_home`, `minders_transfer` y `minders_benefits`. Sin Banner no se renderiza contenedor (altura 0). |
+| **Banners** | `subscribeToBannersEvents()` + `requestBannersRefresh()` + `insertBanner()`. Placements `minders_home`, `minders_transfer`, `minders_benefits` y `minders_remittances` (calculadora de envíos al exterior). Sin Banner no se renderiza contenedor (altura 0). |
 | **Web Push** | `public/service-worker.js` → `/MindersPay/service-worker.js`, scope `/MindersPay/`. El SW oficial de Braze abre `"/"` cuando el push no trae URL, y en GitHub Pages eso es la landing del dominio. Por eso el SW de Minders Pay envuelve el listener `notificationclick` de Braze y redirige esos casos a `/MindersPay/#/dashboard`; el clic se sigue registrando en Braze. Usa `skipWaiting`/`clients.claim` para que las nuevas versiones apliquen de inmediato. El permiso solo se pide con clic en *Perfil → Configuración → Activar notificaciones* o en la consola. |
 | **Email** | `setEmail` (junto con `setFirstName`, `setLastName` y `setPhoneNumber`) en el registro y en cada edición de Perfil. Envío y suscripción se gestionan en Braze. |
 
