@@ -22,6 +22,7 @@ La prueba E2E **bloquea** Amplitude, Experiment y Braze y reemplaza `window.ampl
 | # | Caso | Esperado | Auto |
 |---|---|---|---|
 | F1 | Dashboard → "Enviar al exterior" | Abre la calculadora con `entry_point = dashboard_quick_action` | E2E |
+| F1b | Menú lateral → "Envíos al exterior" (debajo de "Mover dinero") | Abre la calculadora (`sidebar`); queda activo en todo el journey | E2E |
 | F2 | Productos → "Enviar al exterior" | Tarjeta visible; abre la calculadora (`products_catalog`) | E2E+ |
 | F3 | Cambiar origen/destino | Solo destinos habilitados; AR→CL y MX→VE no aparecen | U + E2E |
 | F4 | Monto bajo el mínimo / sobre el máximo | Mensaje de límite y botón deshabilitado | U + E2E |

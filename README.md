@@ -39,7 +39,7 @@ La consola técnica está en **Perfil → Configuración → Minders Pay | Integ
 
 ## Envíos internacionales (remesas)
 
-Acceso: Dashboard → **Enviar al exterior**, Productos → **Envíos al exterior** o `#/remittance_calculator` (pública, sin sesión). Todo es simulado (tipos de cambio, comisiones, procesamiento y KYC).
+Acceso: Dashboard → **Enviar al exterior**, menú lateral → **Envíos al exterior**, Productos → **Envíos al exterior** o `#/remittance_calculator` (pública, sin sesión). Todo es simulado (tipos de cambio, comisiones, procesamiento y KYC).
 
 | Documento | Contenido |
 |---|---|

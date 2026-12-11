@@ -7,7 +7,7 @@ Documentos relacionados: [AMPLITUDE_TRACKING_PLAN.md](AMPLITUDE_TRACKING_PLAN.md
 ## 1. Journey
 
 ```
-Dashboard ("Enviar al exterior") · Productos · deep link · cotización pública
+Dashboard ("Enviar al exterior") · menú lateral ("Envíos al exterior") · Productos · deep link · cotización pública
         │
         ▼
 1 Calculadora ──► (sin sesión: registro / login + KYC, el intento se conserva)
@@ -71,7 +71,7 @@ tests/remittances.test.ts      pruebas unitarias (npm test)
 | `types.ts` | `Screen` amplía rutas; `TransferData.successType` admite `'remittance'` y `remittanceId`; `Movement` admite `remittance_out`, estados `processing`/`failed` y `affectsBalance`. |
 | `Dashboard.tsx` | Acción rápida **Enviar al exterior** (al final, sin reordenar). "Transferir" intacto. |
 | `Products.tsx` | Tarjeta **Envíos al exterior** en el catálogo de productos. |
-| `Layout.tsx` | "Mover dinero"/"Mover" se marcan activos en pantallas de remesas. |
+| `Layout.tsx` | Menú lateral (Principal): **Envíos al exterior** debajo de "Mover dinero", activo en todas las pantallas de remesas (`entry_point = sidebar`). En mobile, "Mover" se marca activo en esas pantallas. |
 | `MovementsContext.tsx` | Proyecta el ledger de remesas como movimientos y deriva el débito del saldo. |
 | `Movements.tsx`, `TransactionDetail.tsx`, `OperationSuccess.tsx` | Soporte de remesas (detalle, estados, comprobante). Sin cambios para el resto de operaciones. |
 | `Registration.tsx` | Escenarios KYC controlados (solo con QA), "cuenta creada", retorno al envío. Sin QA el comportamiento es idéntico. |

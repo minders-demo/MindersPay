@@ -147,7 +147,7 @@ Versiones estructuradas: [`tracking-plan/minders_pay_tracking_plan.json`](tracki
 | `product_type` | Sí | string | international_remittance |
 | `step_name` | Sí | string | calculator, beneficiary, delivery_method, payment_method, review, processing, result, kyc |
 | `step_number` | Sí | number | 1, 2, 3, 4, 5, 6, 7 |
-| `entry_point` | Sí | string | dashboard_quick_action, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
+| `entry_point` | Sí | string | dashboard_quick_action, sidebar, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
 | `is_first_remittance` | Sí | boolean | — |
 | `is_simulated` | Sí | boolean | true |
 | `data_source` | Sí | string | web_app, synthetic_generator |
@@ -218,7 +218,7 @@ Versiones estructuradas: [`tracking-plan/minders_pay_tracking_plan.json`](tracki
 | `product_type` | Sí | string | international_remittance |
 | `step_name` | Sí | string | calculator, beneficiary, delivery_method, payment_method, review, processing, result, kyc |
 | `step_number` | Sí | number | 1, 2, 3, 4, 5, 6, 7 |
-| `entry_point` | Sí | string | dashboard_quick_action, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
+| `entry_point` | Sí | string | dashboard_quick_action, sidebar, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
 | `is_first_remittance` | Sí | boolean | — |
 | `is_simulated` | Sí | boolean | true |
 | `data_source` | Sí | string | web_app, synthetic_generator |
@@ -335,7 +335,7 @@ Versiones estructuradas: [`tracking-plan/minders_pay_tracking_plan.json`](tracki
 | `product_type` | Sí | string | international_remittance |
 | `step_name` | Sí | string | calculator, beneficiary, delivery_method, payment_method, review, processing, result, kyc |
 | `step_number` | Sí | number | 1, 2, 3, 4, 5, 6, 7 |
-| `entry_point` | Sí | string | dashboard_quick_action, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
+| `entry_point` | Sí | string | dashboard_quick_action, sidebar, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
 | `is_first_remittance` | Sí | boolean | — |
 | `is_simulated` | Sí | boolean | true |
 | `data_source` | Sí | string | web_app, synthetic_generator |
@@ -462,7 +462,7 @@ Versiones estructuradas: [`tracking-plan/minders_pay_tracking_plan.json`](tracki
 | `product_type` | Sí | string | international_remittance |
 | `step_name` | Sí | string | calculator, beneficiary, delivery_method, payment_method, review, processing, result, kyc |
 | `step_number` | Sí | number | 1, 2, 3, 4, 5, 6, 7 |
-| `entry_point` | Sí | string | dashboard_quick_action, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
+| `entry_point` | Sí | string | dashboard_quick_action, sidebar, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
 | `is_first_remittance` | Sí | boolean | — |
 | `is_simulated` | Sí | boolean | true |
 | `data_source` | Sí | string | web_app, synthetic_generator |
@@ -535,7 +535,7 @@ Versiones estructuradas: [`tracking-plan/minders_pay_tracking_plan.json`](tracki
 | `product_type` | Sí | string | international_remittance |
 | `step_name` | Sí | string | calculator, beneficiary, delivery_method, payment_method, review, processing, result, kyc |
 | `step_number` | Sí | number | 1, 2, 3, 4, 5, 6, 7 |
-| `entry_point` | Sí | string | dashboard_quick_action, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
+| `entry_point` | Sí | string | dashboard_quick_action, sidebar, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
 | `is_first_remittance` | Sí | boolean | — |
 | `is_simulated` | Sí | boolean | true |
 | `data_source` | Sí | string | web_app, synthetic_generator |
@@ -612,7 +612,7 @@ Versiones estructuradas: [`tracking-plan/minders_pay_tracking_plan.json`](tracki
 | `product_type` | Sí | string | international_remittance |
 | `step_name` | Sí | string | calculator, beneficiary, delivery_method, payment_method, review, processing, result, kyc |
 | `step_number` | Sí | number | 1, 2, 3, 4, 5, 6, 7 |
-| `entry_point` | Sí | string | dashboard_quick_action, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
+| `entry_point` | Sí | string | dashboard_quick_action, sidebar, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
 | `is_first_remittance` | Sí | boolean | — |
 | `is_simulated` | Sí | boolean | true |
 | `data_source` | Sí | string | web_app, synthetic_generator |
@@ -687,7 +687,7 @@ Versiones estructuradas: [`tracking-plan/minders_pay_tracking_plan.json`](tracki
 | `product_type` | Sí | string | international_remittance |
 | `step_name` | Sí | string | calculator, beneficiary, delivery_method, payment_method, review, processing, result, kyc |
 | `step_number` | Sí | number | 1, 2, 3, 4, 5, 6, 7 |
-| `entry_point` | Sí | string | dashboard_quick_action, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
+| `entry_point` | Sí | string | dashboard_quick_action, sidebar, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
 | `is_first_remittance` | Sí | boolean | — |
 | `is_simulated` | Sí | boolean | true |
 | `data_source` | Sí | string | web_app, synthetic_generator |
@@ -804,7 +804,7 @@ Versiones estructuradas: [`tracking-plan/minders_pay_tracking_plan.json`](tracki
 | `product_type` | Sí | string | international_remittance |
 | `step_name` | Sí | string | calculator, beneficiary, delivery_method, payment_method, review, processing, result, kyc |
 | `step_number` | Sí | number | 1, 2, 3, 4, 5, 6, 7 |
-| `entry_point` | Sí | string | dashboard_quick_action, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
+| `entry_point` | Sí | string | dashboard_quick_action, sidebar, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
 | `is_first_remittance` | Sí | boolean | — |
 | `is_simulated` | Sí | boolean | true |
 | `data_source` | Sí | string | web_app, synthetic_generator |
@@ -937,7 +937,7 @@ Versiones estructuradas: [`tracking-plan/minders_pay_tracking_plan.json`](tracki
 | `product_type` | Sí | string | international_remittance |
 | `step_name` | Sí | string | calculator, beneficiary, delivery_method, payment_method, review, processing, result, kyc |
 | `step_number` | Sí | number | 1, 2, 3, 4, 5, 6, 7 |
-| `entry_point` | Sí | string | dashboard_quick_action, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
+| `entry_point` | Sí | string | dashboard_quick_action, sidebar, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
 | `is_first_remittance` | Sí | boolean | — |
 | `is_simulated` | Sí | boolean | true |
 | `data_source` | Sí | string | web_app, synthetic_generator |
@@ -1012,7 +1012,7 @@ Versiones estructuradas: [`tracking-plan/minders_pay_tracking_plan.json`](tracki
 | `product_type` | Sí | string | international_remittance |
 | `step_name` | Sí | string | calculator, beneficiary, delivery_method, payment_method, review, processing, result, kyc |
 | `step_number` | Sí | number | 1, 2, 3, 4, 5, 6, 7 |
-| `entry_point` | Sí | string | dashboard_quick_action, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
+| `entry_point` | Sí | string | dashboard_quick_action, sidebar, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
 | `is_first_remittance` | Sí | boolean | — |
 | `is_simulated` | Sí | boolean | true |
 | `data_source` | Sí | string | web_app, synthetic_generator |
@@ -1147,7 +1147,7 @@ Versiones estructuradas: [`tracking-plan/minders_pay_tracking_plan.json`](tracki
 | `product_type` | Sí | string | international_remittance |
 | `step_name` | Sí | string | calculator, beneficiary, delivery_method, payment_method, review, processing, result, kyc |
 | `step_number` | Sí | number | 1, 2, 3, 4, 5, 6, 7 |
-| `entry_point` | Sí | string | dashboard_quick_action, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
+| `entry_point` | Sí | string | dashboard_quick_action, sidebar, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
 | `is_first_remittance` | Sí | boolean | — |
 | `is_simulated` | Sí | boolean | true |
 | `data_source` | Sí | string | web_app, synthetic_generator |
@@ -1258,7 +1258,7 @@ Versiones estructuradas: [`tracking-plan/minders_pay_tracking_plan.json`](tracki
 | `product_type` | Sí | string | international_remittance |
 | `step_name` | Sí | string | calculator, beneficiary, delivery_method, payment_method, review, processing, result, kyc |
 | `step_number` | Sí | number | 1, 2, 3, 4, 5, 6, 7 |
-| `entry_point` | Sí | string | dashboard_quick_action, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
+| `entry_point` | Sí | string | dashboard_quick_action, sidebar, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
 | `is_first_remittance` | Sí | boolean | — |
 | `is_simulated` | Sí | boolean | true |
 | `data_source` | Sí | string | web_app, synthetic_generator |
@@ -1345,7 +1345,7 @@ Versiones estructuradas: [`tracking-plan/minders_pay_tracking_plan.json`](tracki
 | `product_type` | Sí | string | international_remittance |
 | `step_name` | Sí | string | calculator, beneficiary, delivery_method, payment_method, review, processing, result, kyc |
 | `step_number` | Sí | number | 1, 2, 3, 4, 5, 6, 7 |
-| `entry_point` | Sí | string | dashboard_quick_action, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
+| `entry_point` | Sí | string | dashboard_quick_action, sidebar, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
 | `is_first_remittance` | Sí | boolean | — |
 | `is_simulated` | Sí | boolean | true |
 | `data_source` | Sí | string | web_app, synthetic_generator |
@@ -1432,7 +1432,7 @@ Versiones estructuradas: [`tracking-plan/minders_pay_tracking_plan.json`](tracki
 | `product_type` | Sí | string | international_remittance |
 | `step_name` | Sí | string | calculator, beneficiary, delivery_method, payment_method, review, processing, result, kyc |
 | `step_number` | Sí | number | 1, 2, 3, 4, 5, 6, 7 |
-| `entry_point` | Sí | string | dashboard_quick_action, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
+| `entry_point` | Sí | string | dashboard_quick_action, sidebar, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
 | `is_first_remittance` | Sí | boolean | — |
 | `is_simulated` | Sí | boolean | true |
 | `data_source` | Sí | string | web_app, synthetic_generator |
@@ -1501,7 +1501,7 @@ Versiones estructuradas: [`tracking-plan/minders_pay_tracking_plan.json`](tracki
 | `product_type` | Sí | string | international_remittance |
 | `step_name` | Sí | string | calculator, beneficiary, delivery_method, payment_method, review, processing, result, kyc |
 | `step_number` | Sí | number | 1, 2, 3, 4, 5, 6, 7 |
-| `entry_point` | Sí | string | dashboard_quick_action, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
+| `entry_point` | Sí | string | dashboard_quick_action, sidebar, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
 | `is_first_remittance` | Sí | boolean | — |
 | `is_simulated` | Sí | boolean | true |
 | `data_source` | Sí | string | web_app, synthetic_generator |
@@ -1570,7 +1570,7 @@ Versiones estructuradas: [`tracking-plan/minders_pay_tracking_plan.json`](tracki
 | `product_type` | Sí | string | international_remittance |
 | `step_name` | Sí | string | calculator, beneficiary, delivery_method, payment_method, review, processing, result, kyc |
 | `step_number` | Sí | number | 1, 2, 3, 4, 5, 6, 7 |
-| `entry_point` | Sí | string | dashboard_quick_action, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
+| `entry_point` | Sí | string | dashboard_quick_action, sidebar, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
 | `is_first_remittance` | Sí | boolean | — |
 | `is_simulated` | Sí | boolean | true |
 | `data_source` | Sí | string | web_app, synthetic_generator |
@@ -1637,7 +1637,7 @@ Versiones estructuradas: [`tracking-plan/minders_pay_tracking_plan.json`](tracki
 | `product_type` | Sí | string | international_remittance |
 | `step_name` | Sí | string | calculator, beneficiary, delivery_method, payment_method, review, processing, result, kyc |
 | `step_number` | Sí | number | 1, 2, 3, 4, 5, 6, 7 |
-| `entry_point` | Sí | string | dashboard_quick_action, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
+| `entry_point` | Sí | string | dashboard_quick_action, sidebar, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
 | `is_first_remittance` | Sí | boolean | — |
 | `is_simulated` | Sí | boolean | true |
 | `data_source` | Sí | string | web_app, synthetic_generator |
@@ -1708,7 +1708,7 @@ Versiones estructuradas: [`tracking-plan/minders_pay_tracking_plan.json`](tracki
 | `product_type` | Sí | string | international_remittance |
 | `step_name` | Sí | string | calculator, beneficiary, delivery_method, payment_method, review, processing, result, kyc |
 | `step_number` | Sí | number | 1, 2, 3, 4, 5, 6, 7 |
-| `entry_point` | Sí | string | dashboard_quick_action, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
+| `entry_point` | Sí | string | dashboard_quick_action, sidebar, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
 | `is_first_remittance` | Sí | boolean | — |
 | `is_simulated` | Sí | boolean | true |
 | `data_source` | Sí | string | web_app, synthetic_generator |
@@ -1827,7 +1827,7 @@ Versiones estructuradas: [`tracking-plan/minders_pay_tracking_plan.json`](tracki
 | `product_type` | Sí | string | international_remittance |
 | `step_name` | Sí | string | calculator, beneficiary, delivery_method, payment_method, review, processing, result, kyc |
 | `step_number` | Sí | number | 1, 2, 3, 4, 5, 6, 7 |
-| `entry_point` | Sí | string | dashboard_quick_action, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
+| `entry_point` | Sí | string | dashboard_quick_action, sidebar, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
 | `is_first_remittance` | Sí | boolean | — |
 | `is_simulated` | Sí | boolean | true |
 | `data_source` | Sí | string | web_app, synthetic_generator |
@@ -1900,7 +1900,7 @@ Versiones estructuradas: [`tracking-plan/minders_pay_tracking_plan.json`](tracki
 | `product_type` | Sí | string | international_remittance |
 | `step_name` | Sí | string | calculator, beneficiary, delivery_method, payment_method, review, processing, result, kyc |
 | `step_number` | Sí | number | 1, 2, 3, 4, 5, 6, 7 |
-| `entry_point` | Sí | string | dashboard_quick_action, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
+| `entry_point` | Sí | string | dashboard_quick_action, sidebar, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
 | `is_first_remittance` | Sí | boolean | — |
 | `is_simulated` | Sí | boolean | true |
 | `data_source` | Sí | string | web_app, synthetic_generator |
@@ -1973,7 +1973,7 @@ Versiones estructuradas: [`tracking-plan/minders_pay_tracking_plan.json`](tracki
 | `product_type` | Sí | string | international_remittance |
 | `step_name` | Sí | string | calculator, beneficiary, delivery_method, payment_method, review, processing, result, kyc |
 | `step_number` | Sí | number | 1, 2, 3, 4, 5, 6, 7 |
-| `entry_point` | Sí | string | dashboard_quick_action, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
+| `entry_point` | Sí | string | dashboard_quick_action, sidebar, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
 | `is_first_remittance` | Sí | boolean | — |
 | `is_simulated` | Sí | boolean | true |
 | `data_source` | Sí | string | web_app, synthetic_generator |
@@ -2042,7 +2042,7 @@ Versiones estructuradas: [`tracking-plan/minders_pay_tracking_plan.json`](tracki
 | `product_type` | Sí | string | international_remittance |
 | `step_name` | Sí | string | calculator, beneficiary, delivery_method, payment_method, review, processing, result, kyc |
 | `step_number` | Sí | number | 1, 2, 3, 4, 5, 6, 7 |
-| `entry_point` | Sí | string | dashboard_quick_action, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
+| `entry_point` | Sí | string | dashboard_quick_action, sidebar, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
 | `is_first_remittance` | Sí | boolean | — |
 | `is_simulated` | Sí | boolean | true |
 | `data_source` | Sí | string | web_app, synthetic_generator |
@@ -2115,7 +2115,7 @@ Versiones estructuradas: [`tracking-plan/minders_pay_tracking_plan.json`](tracki
 | `product_type` | Sí | string | international_remittance |
 | `step_name` | Sí | string | calculator, beneficiary, delivery_method, payment_method, review, processing, result, kyc |
 | `step_number` | Sí | number | 1, 2, 3, 4, 5, 6, 7 |
-| `entry_point` | Sí | string | dashboard_quick_action, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
+| `entry_point` | Sí | string | dashboard_quick_action, sidebar, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
 | `is_first_remittance` | Sí | boolean | — |
 | `is_simulated` | Sí | boolean | true |
 | `data_source` | Sí | string | web_app, synthetic_generator |
@@ -2180,7 +2180,7 @@ Versiones estructuradas: [`tracking-plan/minders_pay_tracking_plan.json`](tracki
 | `product_type` | Sí | string | international_remittance |
 | `step_name` | Sí | string | calculator, beneficiary, delivery_method, payment_method, review, processing, result, kyc |
 | `step_number` | Sí | number | 1, 2, 3, 4, 5, 6, 7 |
-| `entry_point` | Sí | string | dashboard_quick_action, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
+| `entry_point` | Sí | string | dashboard_quick_action, sidebar, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
 | `is_first_remittance` | Sí | boolean | — |
 | `is_simulated` | Sí | boolean | true |
 | `data_source` | Sí | string | web_app, synthetic_generator |
@@ -2251,7 +2251,7 @@ Versiones estructuradas: [`tracking-plan/minders_pay_tracking_plan.json`](tracki
 | `product_type` | Sí | string | international_remittance |
 | `step_name` | Sí | string | calculator, beneficiary, delivery_method, payment_method, review, processing, result, kyc |
 | `step_number` | Sí | number | 1, 2, 3, 4, 5, 6, 7 |
-| `entry_point` | Sí | string | dashboard_quick_action, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
+| `entry_point` | Sí | string | dashboard_quick_action, sidebar, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
 | `is_first_remittance` | Sí | boolean | — |
 | `is_simulated` | Sí | boolean | true |
 | `data_source` | Sí | string | web_app, synthetic_generator |
@@ -2324,7 +2324,7 @@ Versiones estructuradas: [`tracking-plan/minders_pay_tracking_plan.json`](tracki
 | `product_type` | Sí | string | international_remittance |
 | `step_name` | Sí | string | calculator, beneficiary, delivery_method, payment_method, review, processing, result, kyc |
 | `step_number` | Sí | number | 1, 2, 3, 4, 5, 6, 7 |
-| `entry_point` | Sí | string | dashboard_quick_action, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
+| `entry_point` | Sí | string | dashboard_quick_action, sidebar, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
 | `is_first_remittance` | Sí | boolean | — |
 | `is_simulated` | Sí | boolean | true |
 | `data_source` | Sí | string | web_app, synthetic_generator |
@@ -2397,7 +2397,7 @@ Versiones estructuradas: [`tracking-plan/minders_pay_tracking_plan.json`](tracki
 | `product_type` | Sí | string | international_remittance |
 | `step_name` | Sí | string | calculator, beneficiary, delivery_method, payment_method, review, processing, result, kyc |
 | `step_number` | Sí | number | 1, 2, 3, 4, 5, 6, 7 |
-| `entry_point` | Sí | string | dashboard_quick_action, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
+| `entry_point` | Sí | string | dashboard_quick_action, sidebar, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
 | `is_first_remittance` | Sí | boolean | — |
 | `is_simulated` | Sí | boolean | true |
 | `data_source` | Sí | string | web_app, synthetic_generator |
@@ -2462,7 +2462,7 @@ Versiones estructuradas: [`tracking-plan/minders_pay_tracking_plan.json`](tracki
 | `product_type` | Sí | string | international_remittance |
 | `step_name` | Sí | string | calculator, beneficiary, delivery_method, payment_method, review, processing, result, kyc |
 | `step_number` | Sí | number | 1, 2, 3, 4, 5, 6, 7 |
-| `entry_point` | Sí | string | dashboard_quick_action, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
+| `entry_point` | Sí | string | dashboard_quick_action, sidebar, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
 | `is_first_remittance` | Sí | boolean | — |
 | `is_simulated` | Sí | boolean | true |
 | `data_source` | Sí | string | web_app, synthetic_generator |
@@ -2523,7 +2523,7 @@ Versiones estructuradas: [`tracking-plan/minders_pay_tracking_plan.json`](tracki
 | `product_type` | Sí | string | international_remittance |
 | `step_name` | Sí | string | calculator, beneficiary, delivery_method, payment_method, review, processing, result, kyc |
 | `step_number` | Sí | number | 1, 2, 3, 4, 5, 6, 7 |
-| `entry_point` | Sí | string | dashboard_quick_action, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
+| `entry_point` | Sí | string | dashboard_quick_action, sidebar, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
 | `is_first_remittance` | Sí | boolean | — |
 | `is_simulated` | Sí | boolean | true |
 | `data_source` | Sí | string | web_app, synthetic_generator |
@@ -2592,7 +2592,7 @@ Versiones estructuradas: [`tracking-plan/minders_pay_tracking_plan.json`](tracki
 | `product_type` | Sí | string | international_remittance |
 | `step_name` | Sí | string | calculator, beneficiary, delivery_method, payment_method, review, processing, result, kyc |
 | `step_number` | Sí | number | 1, 2, 3, 4, 5, 6, 7 |
-| `entry_point` | Sí | string | dashboard_quick_action, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
+| `entry_point` | Sí | string | dashboard_quick_action, sidebar, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
 | `is_first_remittance` | Sí | boolean | — |
 | `is_simulated` | Sí | boolean | true |
 | `data_source` | Sí | string | web_app, synthetic_generator |
@@ -2657,7 +2657,7 @@ Versiones estructuradas: [`tracking-plan/minders_pay_tracking_plan.json`](tracki
 | `product_type` | Sí | string | international_remittance |
 | `step_name` | Sí | string | calculator, beneficiary, delivery_method, payment_method, review, processing, result, kyc |
 | `step_number` | Sí | number | 1, 2, 3, 4, 5, 6, 7 |
-| `entry_point` | Sí | string | dashboard_quick_action, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
+| `entry_point` | Sí | string | dashboard_quick_action, sidebar, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
 | `is_first_remittance` | Sí | boolean | — |
 | `is_simulated` | Sí | boolean | true |
 | `data_source` | Sí | string | web_app, synthetic_generator |
@@ -2724,7 +2724,7 @@ Versiones estructuradas: [`tracking-plan/minders_pay_tracking_plan.json`](tracki
 | `product_type` | Sí | string | international_remittance |
 | `step_name` | Sí | string | calculator, beneficiary, delivery_method, payment_method, review, processing, result, kyc |
 | `step_number` | Sí | number | 1, 2, 3, 4, 5, 6, 7 |
-| `entry_point` | Sí | string | dashboard_quick_action, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
+| `entry_point` | Sí | string | dashboard_quick_action, sidebar, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
 | `is_first_remittance` | Sí | boolean | — |
 | `is_simulated` | Sí | boolean | true |
 | `data_source` | Sí | string | web_app, synthetic_generator |
@@ -2791,7 +2791,7 @@ Versiones estructuradas: [`tracking-plan/minders_pay_tracking_plan.json`](tracki
 | `product_type` | Sí | string | international_remittance |
 | `step_name` | Sí | string | calculator, beneficiary, delivery_method, payment_method, review, processing, result, kyc |
 | `step_number` | Sí | number | 1, 2, 3, 4, 5, 6, 7 |
-| `entry_point` | Sí | string | dashboard_quick_action, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
+| `entry_point` | Sí | string | dashboard_quick_action, sidebar, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
 | `is_first_remittance` | Sí | boolean | — |
 | `is_simulated` | Sí | boolean | true |
 | `data_source` | Sí | string | web_app, synthetic_generator |
@@ -2856,7 +2856,7 @@ Versiones estructuradas: [`tracking-plan/minders_pay_tracking_plan.json`](tracki
 | `product_type` | Sí | string | international_remittance |
 | `step_name` | Sí | string | calculator, beneficiary, delivery_method, payment_method, review, processing, result, kyc |
 | `step_number` | Sí | number | 1, 2, 3, 4, 5, 6, 7 |
-| `entry_point` | Sí | string | dashboard_quick_action, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
+| `entry_point` | Sí | string | dashboard_quick_action, sidebar, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
 | `is_first_remittance` | Sí | boolean | — |
 | `is_simulated` | Sí | boolean | true |
 | `data_source` | Sí | string | web_app, synthetic_generator |
@@ -2925,7 +2925,7 @@ Versiones estructuradas: [`tracking-plan/minders_pay_tracking_plan.json`](tracki
 | `product_type` | Sí | string | international_remittance |
 | `step_name` | Sí | string | calculator, beneficiary, delivery_method, payment_method, review, processing, result, kyc |
 | `step_number` | Sí | number | 1, 2, 3, 4, 5, 6, 7 |
-| `entry_point` | Sí | string | dashboard_quick_action, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
+| `entry_point` | Sí | string | dashboard_quick_action, sidebar, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
 | `is_first_remittance` | Sí | boolean | — |
 | `is_simulated` | Sí | boolean | true |
 | `data_source` | Sí | string | web_app, synthetic_generator |
@@ -2990,7 +2990,7 @@ Versiones estructuradas: [`tracking-plan/minders_pay_tracking_plan.json`](tracki
 | `product_type` | Sí | string | international_remittance |
 | `step_name` | Sí | string | calculator, beneficiary, delivery_method, payment_method, review, processing, result, kyc |
 | `step_number` | Sí | number | 1, 2, 3, 4, 5, 6, 7 |
-| `entry_point` | Sí | string | dashboard_quick_action, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
+| `entry_point` | Sí | string | dashboard_quick_action, sidebar, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
 | `is_first_remittance` | Sí | boolean | — |
 | `is_simulated` | Sí | boolean | true |
 | `data_source` | Sí | string | web_app, synthetic_generator |
@@ -3059,7 +3059,7 @@ Versiones estructuradas: [`tracking-plan/minders_pay_tracking_plan.json`](tracki
 | `product_type` | Sí | string | international_remittance |
 | `step_name` | Sí | string | calculator, beneficiary, delivery_method, payment_method, review, processing, result, kyc |
 | `step_number` | Sí | number | 1, 2, 3, 4, 5, 6, 7 |
-| `entry_point` | Sí | string | dashboard_quick_action, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
+| `entry_point` | Sí | string | dashboard_quick_action, sidebar, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
 | `is_first_remittance` | Sí | boolean | — |
 | `is_simulated` | Sí | boolean | true |
 | `data_source` | Sí | string | web_app, synthetic_generator |
@@ -3130,7 +3130,7 @@ Versiones estructuradas: [`tracking-plan/minders_pay_tracking_plan.json`](tracki
 | `product_type` | Sí | string | international_remittance |
 | `step_name` | Sí | string | calculator, beneficiary, delivery_method, payment_method, review, processing, result, kyc |
 | `step_number` | Sí | number | 1, 2, 3, 4, 5, 6, 7 |
-| `entry_point` | Sí | string | dashboard_quick_action, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
+| `entry_point` | Sí | string | dashboard_quick_action, sidebar, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
 | `is_first_remittance` | Sí | boolean | — |
 | `is_simulated` | Sí | boolean | true |
 | `data_source` | Sí | string | web_app, synthetic_generator |
@@ -3195,7 +3195,7 @@ Versiones estructuradas: [`tracking-plan/minders_pay_tracking_plan.json`](tracki
 | `product_type` | Sí | string | international_remittance |
 | `step_name` | Sí | string | calculator, beneficiary, delivery_method, payment_method, review, processing, result, kyc |
 | `step_number` | Sí | number | 1, 2, 3, 4, 5, 6, 7 |
-| `entry_point` | Sí | string | dashboard_quick_action, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
+| `entry_point` | Sí | string | dashboard_quick_action, sidebar, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct |
 | `is_first_remittance` | Sí | boolean | — |
 | `is_simulated` | Sí | boolean | true |
 | `data_source` | Sí | string | web_app, synthetic_generator |
@@ -3256,7 +3256,7 @@ Versiones estructuradas: [`tracking-plan/minders_pay_tracking_plan.json`](tracki
 | `remittance_id` ⚑ | string | identification | — | — | Id de la operación, creado al confirmar. Un reintento tras un fallo crea otro remittance_id dentro del mismo remittance_flow_id. |
 | `source_remittance_id` ⚑ | string | identification | — | — | remittance_id del envío anterior que se repite. |
 | `product_type` | string | identification | — | international_remittance | Producto de Minders Pay. |
-| `entry_point` | string | identification | — | dashboard_quick_action, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct | Punto de entrada del intento. |
+| `entry_point` | string | identification | — | dashboard_quick_action, sidebar, products_catalog, movements, remittance_history, operation_success, frequent_beneficiary, deep_link, public_link, resume, direct | Punto de entrada del intento. |
 | `step_name` | string | identification | — | calculator, beneficiary, delivery_method, payment_method, review, processing, result, kyc | Paso del journey en el que ocurre el evento. |
 | `step_number` | number | identification | — | 1, 2, 3, 4, 5, 6, 7 | Orden del paso: 1 calculadora · 2 beneficiario · 3 entrega · 4 pago · 5 confirmación · 6 procesamiento · 7 resultado. |
 | `is_first_remittance` | boolean | identification | — | — | true si el usuario no tiene remesas completadas antes de esta. Distinto de la primera transacción general (first_transaction_completed). |

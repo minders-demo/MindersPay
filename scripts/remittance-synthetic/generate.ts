@@ -740,7 +740,7 @@ function simulateUser(index: number) {
     }
     if (persona === 'multiproduct' && chance(0.6)) otherProduct(s);
     const repeat = u.completed > 0 && chance(cfg.recurrence.repeatShare);
-    const entry = repeat ? weighted<string>({ remittance_history: 0.4, operation_success: 0.2, movements: 0.4 }) : weighted<string>({ dashboard_quick_action: 0.6, products_catalog: 0.15, deep_link: 0.15, direct: 0.1 });
+    const entry = repeat ? weighted<string>({ remittance_history: 0.4, operation_success: 0.2, movements: 0.4 }) : weighted<string>({ dashboard_quick_action: 0.45, sidebar: 0.15, products_catalog: 0.15, deep_link: 0.15, direct: 0.1 });
     attempt(s, { repeat, entryPoint: entry });
     if (u.completed >= inactiveAfter) break;
     // Reactivación: un periodo largo sin actividad y regreso.

@@ -1,8 +1,9 @@
 import React from 'react';
 import { 
-  Home, Send, Briefcase, PieChart, User, Settings, LogOut, Bell, Gift, Star, ShieldCheck, MessageSquare, ShoppingBag
+  Home, Send, Briefcase, PieChart, User, Settings, LogOut, Bell, Gift, Star, ShieldCheck, MessageSquare, ShoppingBag, Globe
 } from 'lucide-react';
 import { Screen } from '../types';
+import { setEntryPoint } from '../remittances/store';
 import { useUser } from '../context/UserContext';
 import { logoutDemoSession } from '../utils/session';
 
@@ -30,7 +31,10 @@ export function DashboardLayout({ children, current, navigate }: { children: Rea
                 <NavItem icon={<Home />} label="Inicio" active={current === 'dashboard'} onClick={() => navigate('dashboard')} />
               </li>
               <li>
-                <NavItem icon={<Send />} label="Mover dinero" active={current === 'transfer' || current.startsWith('topup') || current.startsWith('remittance')} onClick={() => navigate('transfer')} />
+                <NavItem icon={<Send />} label="Mover dinero" active={current === 'transfer' || current.startsWith('topup')} onClick={() => navigate('transfer')} />
+              </li>
+              <li>
+                <NavItem icon={<Globe />} label="Envíos al exterior" active={current.startsWith('remittance')} onClick={() => { setEntryPoint('sidebar'); navigate('remittance_calculator'); }} />
               </li>
               <li>
                 <NavItem icon={<svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>} label="Movimientos" active={current === 'movements'} onClick={() => navigate('movements')} />

@@ -26,6 +26,7 @@ export interface PropertyDefinition {
 
 export const ENTRY_POINTS = [
   'dashboard_quick_action',
+  'sidebar',
   'products_catalog',
   'movements',
   'remittance_history',

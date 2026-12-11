@@ -3780,6 +3780,7 @@
       "description": "Punto de entrada del intento.",
       "allowed_values": [
         "dashboard_quick_action",
+        "sidebar",
         "products_catalog",
         "movements",
         "remittance_history",

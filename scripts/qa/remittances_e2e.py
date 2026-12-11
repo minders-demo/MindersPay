@@ -339,6 +339,22 @@ def main() -> int:
         check(tnames[-3:] == ["transfer_recipient_filled", "transfer_confirmed", "first_transaction_completed"], f"Eventos de transferencia sin cambios: {tnames[-3:]}")
         check(page.locator("text=¡Operación Exitosa!").count() == 1, "Pantalla de éxito existente intacta")
 
+        # Menú lateral → Envíos al exterior
+        mark = len(calls(page))
+        page.goto(f"{base}/#/dashboard")
+        page.wait_for_timeout(300)
+        page.locator("aside button:has-text('Envíos al exterior')").click()
+        page.wait_for_url(re.compile(r"remittance_calculator"))
+        page.wait_for_selector("[data-variant]")
+        page.wait_for_timeout(300)
+        sv = [e for e in events(page, since=mark) if e["name"] == "remittance_calculator_viewed"]
+        check(len(sv) == 1 and sv[0]["props"]["entry_point"] == "sidebar", "Menú lateral abre la calculadora (entry_point = sidebar)")
+        active = page.locator("aside button:has-text('Envíos al exterior')").get_attribute("class") or ""
+        mover = page.locator("aside button:has-text('Mover dinero')").get_attribute("class") or ""
+        check("text-brand-orange" in active and "text-brand-orange" not in mover, "'Envíos al exterior' activo y 'Mover dinero' no")
+        if args.screens:
+            page.screenshot(path=os.path.join(args.screens, "17_sidebar.png"))
+
         # QA panel visible
         page.goto(f"{base}/#/integration_console")
         page.wait_for_timeout(400)
