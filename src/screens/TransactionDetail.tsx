@@ -1,8 +1,14 @@
 import React from 'react';
 import { Screen, TransferData } from '../types';
 import { formatUSD } from '../utils/format';
+import { RemittanceDetailView } from './remittances/RemittanceHistory';
 
-export function TransactionDetailScreen({ navigate, data }: { navigate: (s: Screen) => void, data?: TransferData }) {
+export function TransactionDetailScreen({ navigate, data }: { navigate: (s: Screen, d?: TransferData) => void, data?: TransferData }) {
+  // Envíos internacionales: detalle propio de la remesa.
+  if (data?.remittanceId) {
+    return <RemittanceDetailView navigate={navigate} remittanceId={data.remittanceId} />;
+  }
+
   return (
     <div className="min-h-[calc(100vh-64px)] flex items-center justify-center p-4">
       <div className="w-full max-w-[520px] relative z-10">

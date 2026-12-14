@@ -1,5 +1,7 @@
 # Minders Pay · Tracking plan de Braze
 
+> Actualizado con envíos internacionales: 6 eventos y 3 atributos nuevos (ver §1 "Eventos agregados" y §2). Banner nuevo opcional: placement `minders_remittances` (calculadora).
+
 Fuente única: `BRAZE_EVENT_ALLOWLIST` y `BRAZE_ATTRIBUTE_KEYS` en `src/utils/braze.ts`.
 Los nombres y valores son exactamente los de la implementación existente de Amplitude. No se inventa ninguna propiedad.
 
@@ -18,7 +20,24 @@ Los nombres y valores son exactamente los de la implementación existente de Amp
 
 **Bandas de monto** (lógica existente `amountBand()`): `0_50`, `51_100`, `101_500`, `501_1000`, `1001_5000`, `5000_plus`, `unknown`.
 
-Ningún otro evento de Amplitude se envía a Braze: KYC, PIN, login, pagos, crédito ni inversión.
+### Eventos agregados (envíos internacionales y KYC)
+
+Solo los hitos útiles para engagement; la taxonomía conductual completa queda en Amplitude.
+
+| Evento | Se dispara en | Propiedades enviadas a Braze | Caso de engagement |
+|---|---|---|---|
+| `kyc_validation_result` | Resultado del KYC (aprobado, rechazado, revisión manual) | `status`, `reason`, `retry_count` | KYC rechazado → recordatorio de reintento; revisión manual → aviso de aprobación. |
+| `remittance_started` | "Continuar" en la calculadora | `remittance_flow_id`, `corridor`, `origin_country`, `destination_country`, `amount_band`, `entry_point`, `is_first_remittance` | Entrada al Canvas de recuperación de envío. |
+| `remittance_continue_later_clicked` | "Continuar más tarde" (pasos 2–5) | `remittance_flow_id`, `corridor`, `abandonment_step`, `amount_band` | Abandono explícito con intención de volver. |
+| `remittance_cancelled` | "Cancelar envío" o "Empezar de nuevo" | `remittance_flow_id`, `corridor`, `abandonment_step`, `cancel_reason`, `amount_band` | Abandono explícito. |
+| `remittance_incentive_applied` | Incentivo aplicado | `remittance_flow_id`, `incentive_id`, `incentive_type`, `corridor` | Seguimiento de promociones. |
+| `remittance_completed` | Procesamiento exitoso | `remittance_id`, `corridor`, `destination_country`, `delivery_method`, `payment_method`, `amount_band`, `send_amount_usd`, `is_first_remittance`, `remittance_sequence` | Conversión (sale del Canvas), bienvenida tras el primer envío, recurrencia. |
+
+- **No** se envían a Braze montos en moneda local, revenue, nombres ni datos del beneficiario.
+- `remittance_completed` se registra una sola vez por `remittance_id` (guarda persistente del módulo).
+- Las remesas **no** emiten `first_transaction_completed`: el Canvas *DEMO 101 - First Transaction Recovery* no cambia de comportamiento.
+
+Ningún otro evento de Amplitude se envía a Braze: resto de KYC, PIN, login, pagos, crédito, inversión ni los eventos conductuales de remesas.
 
 ### Reglas de envío propias de Braze
 
@@ -47,6 +66,9 @@ Ningún otro evento de Amplitude se envía a Braze: KYC, PIN, login, pagos, cré
 | `activation_phase` | String | `activation_started` → `started` · primera transacción → `activated` | |
 | `activation_transaction_type` | String | Primera transacción | `transfer`, `pay_services`, `mobile_topup` |
 | `account_type` | String | `onboarding_started` (o el primer evento que lo informe) | `personal` |
+| `lifetime_remittance_count` | Number | Cada `remittance_completed` | 1, 2, 3… (ledger local) |
+| `last_remittance_at` | **Date** | Cada `remittance_completed` | Fecha de la última remesa (para reactivación: "más de 30 días") |
+| `preferred_corridor` | String | Cada `remittance_completed` | Corredor más frecuente, p. ej. `CL_CO` |
 
 ### Reglas
 
@@ -54,7 +76,7 @@ Ningún otro evento de Amplitude se envía a Braze: KYC, PIN, login, pagos, cré
 - Un usuario ya onboarded no retrocede de `registration_step`.
 - `activation_phase = started` nunca sobrescribe a un usuario `activated`. Login, recarga o volver al dashboard no tocan la activación.
 - Con `is_activated = true`, las transacciones siguientes no modifican `activation_transaction_type`.
-- `kyc_status` (Amplitude) no se envía a Braze.
+- `kyc_status` (Amplitude) no se envía a Braze como atributo; el resultado del KYC llega como evento `kyc_validation_result`.
 
 ### Atributos estándar (perfil)
 

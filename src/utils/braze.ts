@@ -34,7 +34,7 @@ const ENABLED_BY_BUILD = (ENV.VITE_BRAZE_ENABLED ?? '').trim().toLowerCase() ===
 const ALLOW_USER_JS = (ENV.VITE_BRAZE_ALLOW_USER_JS ?? 'true').trim().toLowerCase() !== 'false';
 const SDK_LOGGING = (ENV.VITE_BRAZE_LOGGING ?? '').trim().toLowerCase() === 'true';
 const BASE_URL = ENV.BASE_URL || '/';
-const APP_VERSION = '0.0.0';
+const APP_VERSION = __APP_VERSION__;
 
 export const BRAZE_SERVICE_WORKER_PATH = `${BASE_URL}service-worker.js`;
 export const BRAZE_SERVICE_WORKER_SCOPE = BASE_URL;
@@ -61,6 +61,17 @@ export const BRAZE_EVENT_ALLOWLIST: Readonly<Record<string, readonly string[]>> 
   transfer_confirmed: ['transfer_id', 'transfer_currency', 'transfer_amount_band', 'transaction_status'],
   transfer_cancelled: ['transfer_id', 'cancel_reason', 'transaction_status'],
   first_transaction_completed: ['transaction_type', 'transaction_currency', 'amount_band', 'completion_status'],
+
+  // KYC rechazado / en revisión (casos de engagement de recuperación).
+  kyc_validation_result: ['status', 'reason', 'retry_count'],
+
+  // Envíos internacionales: solo los hitos útiles para engagement. La taxonomía
+  // completa de comportamiento queda únicamente en Amplitude.
+  remittance_started: ['remittance_flow_id', 'corridor', 'origin_country', 'destination_country', 'amount_band', 'entry_point', 'is_first_remittance'],
+  remittance_continue_later_clicked: ['remittance_flow_id', 'corridor', 'abandonment_step', 'amount_band'],
+  remittance_cancelled: ['remittance_flow_id', 'corridor', 'abandonment_step', 'cancel_reason', 'amount_band'],
+  remittance_incentive_applied: ['remittance_flow_id', 'incentive_id', 'incentive_type', 'corridor'],
+  remittance_completed: ['remittance_id', 'corridor', 'destination_country', 'delivery_method', 'payment_method', 'amount_band', 'send_amount_usd', 'is_first_remittance', 'remittance_sequence'],
 };
 
 export const BRAZE_ATTRIBUTE_KEYS = [
@@ -70,16 +81,24 @@ export const BRAZE_ATTRIBUTE_KEYS = [
   'activation_phase',
   'activation_transaction_type',
   'account_type',
+  // Envíos internacionales (se actualizan solo tras una remesa completada).
+  'lifetime_remittance_count',
+  'last_remittance_at',
+  'preferred_corridor',
 ] as const;
 
+/** Atributos que se envían a Braze como fecha (Date) y se guardan como ISO string. */
+const DATE_ATTRIBUTES = new Set<string>(['last_remittance_at']);
+
 type BrazeAttributeKey = (typeof BRAZE_ATTRIBUTE_KEYS)[number];
-type BrazeAttributeValue = string | boolean;
+type BrazeAttributeValue = string | boolean | number;
 export type BrazeAttributes = Partial<Record<BrazeAttributeKey, BrazeAttributeValue>>;
 
 export const BRAZE_BANNER_PLACEMENTS = [
   'minders_home',
   'minders_transfer',
   'minders_benefits',
+  'minders_remittances',
 ] as const;
 export type BrazeBannerPlacement = (typeof BRAZE_BANNER_PLACEMENTS)[number];
 
@@ -727,7 +746,8 @@ function applyAttributes(patch: BrazeAttributes, reason: string): void {
     const value = patch[attribute];
     if (value === undefined || state[attribute] === value) return; // Solo cambios efectivos.
 
-    const ok = safe(() => user.setCustomUserAttribute(attribute, value), false);
+    const sdkValue = DATE_ATTRIBUTES.has(attribute) && typeof value === 'string' ? new Date(value) : value;
+    const ok = safe(() => user.setCustomUserAttribute(attribute, sdkValue), false);
     const entryId = logIntegration({
       system: 'braze',
       kind: 'attribute',
@@ -814,6 +834,27 @@ export function brazeSyncIdentifyProperties(properties: Record<string, unknown>)
     if (Object.keys(patch).length > 0) applyAttributes(patch, 'Sincronizado desde la Tracking Layer (identify).');
   } catch (error) {
     console.error('[MindersBraze] Error sincronizando atributos', error);
+  }
+}
+
+/**
+ * Envíos internacionales: atributos de engagement tras una remesa completada.
+ * Usa la misma regla de "solo cambios efectivos" de applyAttributes.
+ */
+export function brazeSyncRemittanceAttributes(attributes: {
+  lifetime_remittance_count: number;
+  last_remittance_at: string;
+  preferred_corridor?: string;
+}): void {
+  try {
+    const patch: BrazeAttributes = {
+      lifetime_remittance_count: attributes.lifetime_remittance_count,
+      last_remittance_at: attributes.last_remittance_at,
+    };
+    if (attributes.preferred_corridor) patch.preferred_corridor = attributes.preferred_corridor;
+    applyAttributes(patch, 'Regla: remesa completada (envíos internacionales).');
+  } catch (error) {
+    console.error('[MindersBraze] Error sincronizando atributos de remesas', error);
   }
 }
 

@@ -7,6 +7,7 @@ import {
 } from '../utils/amplitude';
 import { looksLikePhone } from '../utils/userId';
 import { consumePendingDeepLink, prepareLogin, resumeSessionAfterLogin } from '../utils/session';
+import { consumeResumeScreen } from '../remittances/store';
 
 export function LoginScreen({ navigate }: { navigate: (s: Screen) => void }) {
   const [identifier, setIdentifier] = useState('');
@@ -27,7 +28,8 @@ export function LoginScreen({ navigate }: { navigate: (s: Screen) => void }) {
     resumeSessionAfterLogin();
 
     trackLoginSubmitted(method);
-    navigate(consumePendingDeepLink() ?? 'dashboard');
+    // Un envío al exterior iniciado sin sesión se retoma después del login.
+    navigate(consumePendingDeepLink() ?? (consumeResumeScreen() as Screen | null) ?? 'dashboard');
   };
 
   return (

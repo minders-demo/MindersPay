@@ -18,6 +18,8 @@ import { BrazeBanner } from '../components/braze/BrazeBanner';
 
 import { BrazeContentCards } from '../components/braze/BrazeContentCards';
 
+import { setEntryPoint } from '../remittances/store';
+
 export function DashboardScreen({
   navigate,
 }: {
@@ -68,6 +70,11 @@ export function DashboardScreen({
       label,
       screen
     );
+
+    // Envíos internacionales: el punto de entrada viaja con el intento.
+    if (screen === 'remittance_calculator') {
+      setEntryPoint('dashboard_quick_action');
+    }
 
     navigate(screen);
   };
@@ -307,6 +314,26 @@ export function DashboardScreen({
             ),
             label: 'Extraer',
             screen: 'transfer' as Screen,
+          },
+
+          {
+            icon: (
+              <svg
+                className="w-7 h-7"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M21 12a9 9 0 11-18 0 9 9 0 0118 0zM3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 014 9 15 15 0 01-4 9 15 15 0 01-4-9 15 15 0 014-9z"
+                />
+              </svg>
+            ),
+            label: 'Enviar al exterior',
+            screen: 'remittance_calculator' as Screen,
           },
 
         ].map((item, i) => (

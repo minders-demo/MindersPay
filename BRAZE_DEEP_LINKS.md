@@ -19,11 +19,24 @@ Las rutas son las rutas hash existentes. Agrega `utm_source=braze` (y opcionalme
 | Créditos | `https://minders-demo.github.io/MindersPay/?utm_source=braze#/credit_offer` |
 | Inversiones | `https://minders-demo.github.io/MindersPay/?utm_source=braze#/investment_hub` |
 
+## Envíos internacionales
+
+| Pantalla | URL funcional |
+|---|---|
+| Calculadora (pública: funciona sin sesión) | `https://minders-demo.github.io/MindersPay/?utm_source=braze&utm_medium=push&utm_campaign=remittances#/remittance_calculator` |
+| Calculadora con corredor y monto | `https://minders-demo.github.io/MindersPay/?utm_source=braze&utm_campaign=remittances_cl_pe#/remittance_calculator?corridor=CL_PE&amount=150000` |
+| Historial de envíos | `https://minders-demo.github.io/MindersPay/?utm_source=braze#/remittance_history` |
+
+- `corridor` = `ORIGEN_DESTINO` de un corredor habilitado (`CL_CO`, `CL_PE`, `CL_VE`, `CL_AR`, `CL_MX`, `CO_MX`, `CO_PE`, `CO_VE`, `CO_CL`, `PE_CO`, `PE_VE`, `PE_CL`, `MX_CO`). `amount` en moneda de origen. Si el corredor no existe o está deshabilitado, se ignora.
+- El intento se registra con `entry_point = deep_link`. Si el usuario tenía un envío sin terminar, la calculadora le ofrece retomarlo.
+- Los pasos intermedios (`#/remittance_beneficiary`, `#/remittance_review`, …) no son destinos de campaña: sin un intento iniciado redirigen a la calculadora.
+- Para recuperar un abandono (`remittance_continue_later_clicked` / `remittance_cancelled`), enlazar a la calculadora: ofrece **Retomar envío**.
+
 ## Otras rutas disponibles
 
 `#/movements`, `#/finance`, `#/cards`, `#/pay_services`, `#/mobile_topup`, `#/savings_hub`, `#/insurance_hub`, `#/market_hub`, `#/cdt_digital`, `#/daily_yield`, `#/referrals`, `#/catalog`, `#/profile`, `#/security`, `#/ai_support`, `#/integration_console`.
 
-Rutas públicas (sin sesión): `#/login`, `#/register_phone`.
+Rutas públicas (sin sesión): `#/login`, `#/register_phone`, `#/remittance_calculator`.
 
 ## Comportamiento
 
